@@ -159,11 +159,12 @@
   .exwrap .tag { opacity: 1; }
   .exfoot { height: 40px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); }
   .exfoot svg { display: block; }
-  #exLock circle { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
-  #exTap { animation: tapPulse 1200ms ease-in-out infinite; opacity: .8; color: var(--zone-ink); }
-  @keyframes tapPulse { 50% { opacity: .35; } }
-  #exFinger { color: var(--zone-ink); }
-  #exFinger[hidden], #exTap[hidden], #exLock[hidden] { display: none; }
+  /* 탭해서 계속 (v1.2): 손가락 하나 + 손끝 물결. 처음 0.8초(닫기 잠금)는 흐리게 */
+  #exTap { color: var(--zone-ink); transition: opacity 200ms; }
+  #exTap .tr { fill: none; stroke: currentColor; stroke-width: 2; transform-origin: 18.7px 7.4px; animation: tapRing 1200ms ease-out infinite; }
+  #exTap.locked { opacity: .3; }
+  #exTap.locked .tr { animation: none; opacity: 0; }
+  @keyframes tapRing { 0% { transform: scale(.5); opacity: .9; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 
   /* 오버레이 (hungry-bear와 같은 CSS) */
   .overlay {
@@ -202,6 +203,11 @@
   .caps figure { margin: 0; flex: 1 1 0; min-width: 0; height: 56px; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 12px; border: 2px solid transparent; background: var(--panel); }
   .caps figure.on { border-color: var(--accent); }
   .caps svg { width: 100%; max-width: 96px; height: 44px; }
+  #ovStart .howline { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); text-align: center; word-break: keep-all; }
+  body.low #ovStart .howline { font-size: 13px; }
+  #ovStart .howline.lowonly { display: none; }
+  body.low #ovStart .howline.lowonly { display: block; }
+  body.low #ovStart .demo-col .howline { display: none; }
   .startrow { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
   #startBtn { height: 56px; min-width: 220px; }
   .bestline { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
@@ -232,20 +238,25 @@
   .rend .gd { color: var(--good-ink); }
   .rend .why { font-size: 13px; color: var(--muted); font-weight: 700; }
   #strip { width: 100%; height: 64px; display: block; cursor: default; }
-  .counts { display: flex; gap: 14px; align-items: center; }
-  .counts span { display: inline-flex; align-items: center; gap: 4px; }
-  .counts svg { width: 14px; height: 14px; }
+  .counts { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; }
+  .counts .ck { display: inline-flex; align-items: center; gap: 4px; }
+  .counts svg { width: 16px; height: 16px; flex: none; }
   .counts b { font-size: 20px; }
+  .counts i { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .counts .cfail { display: inline-flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; padding: 2px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--grid); }
+  .counts .eq { font-weight: 800; color: var(--muted); }
+  .counts .hlost { fill: none; stroke: var(--danger); stroke-width: 2; stroke-dasharray: 3 2.4; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .stat { background: var(--panel); border: 1px solid var(--grid); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .stat .sl { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .stat .sl { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 5px; word-break: keep-all; }
   .stat .sl svg { width: 16px; height: 16px; flex: none; }
   .stat .sv { display: flex; align-items: baseline; gap: 3px; }
   .stat .sv b { font-size: 22px; line-height: 1.1; }
   .stat .sv span { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .stat .sh { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  .stat .sh { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.3; word-break: keep-all; }
+  .nw { white-space: nowrap; }
   .worst { background: var(--panel); border: 1px solid var(--grid); border-left: 3px solid var(--danger); border-radius: 10px; padding: 6px 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; cursor: default; }
-  .worst canvas { width: 120px; height: 72px; flex: none; border-radius: 8px; display: block; }
+  .worst > svg { width: 28px; height: 28px; flex: none; }
   .worst .wl { font-size: 12px; color: var(--muted); font-weight: 700; display: block; }
   .worst .num { font-size: 14px; }
   .recline { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
@@ -288,7 +299,7 @@
     .overlay, .overlay > *, .badge, .explain, .excard { animation: none; }
     button:active { transform: none; }
     .hearts .hit { animation: none; }
-    #exTap { animation: none; }
+    #exTap .tr { animation: none; opacity: .6; }
   }
 </style>
 </head>
@@ -355,9 +366,7 @@
           <div class="tag" id="exTag"><svg id="exTagIc" hidden><use href="#icRotSq"/></svg><b class="num" id="exNum"></b><span class="u" id="exU"></span></div>
         </div>
         <div class="exfoot">
-          <svg id="exFinger" width="96" height="40" viewBox="0 0 96 40" hidden><g id="exFingerG"><use href="#icFinger" x="0" y="0" width="40" height="40"/></g></svg>
-          <svg id="exLock" width="22" height="22" viewBox="0 0 22 22"><circle id="exLockArc" cx="11" cy="11" r="9" transform="rotate(-90 11 11)"/></svg>
-          <svg id="exTap" width="64" height="36" viewBox="0 0 64 36" hidden><use href="#icTarget" x="34" y="6" width="24" height="24"/><use href="#icFinger" x="2" y="0" width="36" height="36"/></svg>
+          <svg id="exTap" class="locked" width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><circle class="tr" cx="18.7" cy="7.4" r="7"/><use href="#icFinger" x="0" y="0" width="40" height="40"/></svg>
         </div>
       </div>
     </div>
@@ -381,10 +390,19 @@
               <path d="M58 30 L92 19.6" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round"/>
               <path d="M60 29.4 L50 32.4 L48.8 28.8 L58.8 25.8 Z" fill="#d5dbe3" stroke="#5b6472" stroke-width="1"/>
             </svg></figure>
+            <figure id="cap4"><svg viewBox="0 0 96 44">
+              <g><animateTransform attributeName="transform" type="translate" values="0 -4;0 4;0 -4" dur="1.8s" repeatCount="indefinite"/>
+                <rect x="26" y="6" width="22" height="20" rx="3" fill="var(--body)" stroke="var(--edge)" stroke-width="1.6"/>
+                <rect x="26" y="26" width="22" height="7" fill="var(--rot)" stroke="var(--rot-edge)" stroke-width="1.6"/></g>
+              <path d="M60 9 V35 M55.5 13.5 L60 8.5 L64.5 13.5 M55.5 30.5 L60 35.5 L64.5 30.5" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M84.5 17 A7 7 0 1 1 78 10" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M75.5 6.5 L79 10 L75 13" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg></figure>
             <figure id="cap2"><svg viewBox="0 0 96 44">
-              <path d="M2 41 L24 41" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="41" r="2.4" fill="none" stroke="var(--mark)" stroke-width="1.6"/>
-              <g transform="translate(1 -1) scale(.7)" style="color:var(--zone-ink)"><use href="#icFinger" width="48" height="48"/></g>
-              <path d="M34 30 V8 M29.5 13 L34 7.5 L38.5 13" fill="none" stroke="var(--mark)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 41 H35" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="18" cy="41" rx="6" ry="1.8" fill="none" stroke="var(--mark)" stroke-width="1.6" opacity=".9"/>
+              <ellipse cx="18" cy="41" rx="12" ry="3.2" fill="none" stroke="var(--mark)" stroke-width="1.4" opacity=".45"/>
+              <g transform="translate(33.2 39.8) rotate(180) scale(.68)" style="color:var(--zone-ink)"><use href="#icFinger" width="48" height="48"/></g>
               <path d="M41 23 H48 M45.5 20 L48.5 23 L45.5 26" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <rect x="66" y="2" width="18" height="18" rx="4" fill="var(--body)" stroke="var(--edge)" stroke-width="1.6"/>
               <rect x="68" y="27" width="18" height="12" fill="var(--rot)" stroke="var(--rot-edge)" stroke-width="1.6" transform="rotate(18 77 33)"/>
@@ -399,8 +417,10 @@
               <path d="M60 16 L74 30 M74 16 L60 30" stroke="var(--warn)" stroke-width="3.4" stroke-linecap="round"/>
             </svg></figure>
           </div>
+          <p class="howline">끌어서 칼을 기울이고, 손을 떼면 싹둑</p>
         </div>
         <div class="side-col">
+          <p class="howline lowonly">끌어서 칼을 기울이고, 손을 떼면 싹둑</p>
           <div class="startrow">
             <button class="primary" id="startBtn" type="button">시작</button>
             <span class="kbd">Enter</span>
@@ -447,15 +467,19 @@
         <div class="rcol">
           <canvas id="strip" role="img" aria-label="마디 띠"></canvas>
           <div class="counts" id="counts">
-            <span><svg aria-hidden="true"><use href="#icCheck"/></svg><b class="num" id="cPerf">0</b></span>
-            <span><svg aria-hidden="true"><use href="#icHalf"/></svg><b class="num" id="cGood">0</b></span>
-            <span id="cFailW"><svg aria-hidden="true"><use href="#icCross"/></svg><b class="num" id="cFail">0</b></span>
+            <span class="ck"><svg aria-hidden="true"><use href="#icCheck"/></svg><b class="num" id="cPerf">0</b><i>완벽</i></span>
+            <span class="ck"><svg aria-hidden="true"><use href="#icHalf"/></svg><b class="num" id="cGood">0</b><i>좋음</i></span>
+            <span class="cfail" id="cFailW"><span class="ck"><svg class="hlost" aria-hidden="true"><use href="#icHeart"/></svg><b class="num" id="cFail">0</b></span><span class="eq" id="cEq">=</span>
+              <span class="ck" id="cMissW"><svg aria-hidden="true"><use href="#icWedge"/></svg><b class="num" id="cMiss">0</b><i>어긋남</i></span>
+              <span class="ck" id="cRotW"><svg aria-hidden="true"><use href="#icRotSq"/></svg><b class="num" id="cRot">0</b><i>무름</i></span>
+              <span class="ck" id="cWitherW"><svg aria-hidden="true" style="color:var(--muted)"><use href="#icHour"/></svg><b class="num" id="cWither">0</b><i>말라 버림</i></span>
+            </span>
           </div>
           <div class="stats">
-            <div class="stat"><span class="sl"><svg aria-hidden="true"><use href="#icWedge"/></svg>칼과 면의 각도 차이 평균</span><span class="sv"><b class="num" id="sAng">0.0</b><span>°</span></span><span class="sh">0°에 가까울수록 잘 붙어요</span></div>
-            <div class="stat"><span class="sl"><svg aria-hidden="true"><use href="#icBound"/></svg>자른 곳과 갈색의 거리 평균</span><span class="sv"><b class="num" id="sMar">0.0</b><span>mm</span></span><span class="sh">가까울수록 길게 붙어요 (닿으면 무름)</span></div>
+            <div class="stat"><span class="sl"><svg aria-hidden="true"><use href="#icWedge"/></svg>각도 차이 평균</span><span class="sv"><b class="num" id="sAng">0.0</b><span>°</span></span><span class="sh">0°에 가까울수록 잘 붙어요</span></div>
+            <div class="stat"><span class="sl"><svg aria-hidden="true"><use href="#icBound"/></svg>갈색과 거리 평균</span><span class="sv"><b class="num" id="sMar">0.0</b><span>mm</span></span><span class="sh">가까울수록 길게 붙어요 · <span class="nw">닿으면 무름</span></span></div>
           </div>
-          <div class="worst" id="worst"><canvas id="worstCv" aria-hidden="true"></canvas><span><span class="wl">가장 아까운 한 칼</span><span id="worstTxt"></span></span></div>
+          <div class="worst" id="worst"><svg id="worstIc" aria-hidden="true"><use href="#icBound"/></svg><span><span class="wl" id="worstL">가장 짧게 붙은 마디</span><span id="worstTxt"></span></span></div>
           <div class="recline" id="recLine"></div>
         </div>
       </div>
@@ -1113,13 +1137,14 @@ var Engine = (function () {
   Run.prototype.closeExplain = function (t) { if (this.phase !== 'explain') return; this.phase = 'prep'; this.pt = t; this.t = t; };
   Run.prototype.scionAt = function (tau) { return scion(this.row, this.sway, tau); };
   // 자르기 (입력 경로가 부름). t = 게임 시각(s). 겨누기가 아니면 null
-  Run.prototype.cut = function (t, phi) {
+  //   ov = { u, alpha }: 화면에 마지막으로 그린 접수 높이·흔들림 (v1.2, 끌기만). 시듦 판정은 t(뗀 시각) 기준 그대로
+  Run.prototype.cut = function (t, phi, ov) {
     if (this.phase !== 'aim') return null;
     if (t < this.aimStart) t = this.aimStart;
     var tau = t - this.aimStart;
     if (tau >= this.row.L) return null;
     phi = clamp(rInt(phi), -KNIFE_MAX, KNIFE_MAX);
-    var sc = this.scionAt(tau), j = judgeRow(this.row, phi, this.theta, sc.u, sc.alpha);
+    var sc = ov ? ov : this.scionAt(tau), j = judgeRow(this.row, phi, this.theta, sc.u, sc.alpha);
     var rec = { seg: this.seg, kind: j.kind, phi: phi, theta: this.theta, d: this.d, e: j.e, u: sc.u, alpha: sc.alpha, s: j.s, margin: j.margin, h: j.h, added: j.added, bonus: 0, tau: tau, B: this.row.B, t: t };
     this._apply(rec);
     this.phase = 'fall'; this.pt = t; if (t > this.t) this.t = t;
@@ -1240,7 +1265,7 @@ var Engine = (function () {
   Ctl.prototype.down = function (x, y, t, pid) {
     if (this.dragging) return false;
     if (this.hold) this.keyUp(this.hold.key, t);
-    this.dragging = true; this.pid = pid; this.S = { x: x, y: y, t: t }; this.samples = [this.S]; this.armedPrev = false; this.lastInputT = t; this.frameT = null;
+    this.dragging = true; this.pid = pid; this.S = { x: x, y: y, t: t }; this.samples = [this.S]; this.armedPrev = false; this.lastInputT = t; this.frame = null;
     this._h('down');
     return true;
   };
@@ -1250,18 +1275,26 @@ var Engine = (function () {
     if (t < last.t) t = last.t;
     this.samples.push({ x: x, y: y, t: t });
   };
-  // 화면이 이 끌기의 칼선을 그린 마지막 시각(게임이 매 프레임 알려 줌). 자를 각도는 이 시각 기준 = 놓기 직전 보인 선 (v1.1)
-  Ctl.prototype.markFrame = function (t) { if (this.dragging) this.frameT = t; };
+  // 화면이 이 끌기의 칼선을 그린 마지막 프레임(게임이 매 프레임 알려 줌) (v1.2)
+  //   f = { t: 게임 시각, seg, aimStart, phase, phi(실선이면 각도, 점선이면 null), u, alpha(겨누기 프레임만) }
+  //   자를 때는 이 프레임에 그린 각도·접수 높이·흔들림을 그대로 쓴다 = "화면에 마지막으로 보인 칼선 = 판정".
+  //   터치 pointerup의 timeStamp는 마지막 그린 프레임보다 앞설 수 있으므로(15~36ms) 앞뒤 순서는 따지지 않고,
+  //   뗀 시각과 100ms 넘게 떨어진(탭 숨김·멈춤 등으로 화면이 갱신되지 않은) 프레임만 버린다.
+  var FRAME_STALE = 0.1;
+  Ctl.prototype.markFrame = function (f) { if (this.dragging) this.frame = f; };
   Ctl.prototype.up = function (x, y, t, pid) {
     if (!this.dragging || pid !== this.pid) return null;
-    var ft = this.frameT, a = null;
-    if (ft != null && ft <= t && t - ft < 0.1) a = this.angleAt(ft);   // 마지막으로 그린 프레임의 각도
-    if (a == null) a = this.angleAt(t);                                  // 한 번도 실선으로 그리지 못한 아주 빠른 긋기
-    this.frameT = null;
+    var f = this.frame, a = null, ov = null, run = this.run;
+    if (f && Math.abs(t - f.t) <= FRAME_STALE && f.seg === run.seg && f.aimStart === run.aimStart && (f.phase === 'aim' || f.phase === 'pre')) {
+      a = f.phi;                                                         // 마지막으로 그린 실선의 각도
+      if (a != null && f.phase === 'aim') ov = { u: f.u, alpha: f.alpha }; // 그 프레임의 접수 높이·흔들림
+    }
+    if (a == null) a = this.angleAt(t);                                  // 실선을 한 번도 못 그린 아주 빠른 긋기·오래된 프레임
+    this.frame = null;
     this.dragging = false; this.pid = null; this.armedPrev = false; this.lastInputT = t;
     if (a == null) { this._h('cancel', 'tap'); return null; }
     this.knife = a; this.raw = a;
-    if (this.run.phase === 'aim') { var rec = this.run.cut(t, a); if (rec) { this._h('cut', rec); return rec; } }
+    if (run.phase === 'aim') { var rec = run.cut(t, a, ov); if (rec) { this._h('cut', rec); return rec; } }
     this._h('ignored');
     return null;
   };
@@ -1375,8 +1408,8 @@ var Engine = (function () {
   var DEMO_FACES = [{ d: 0, sway: 1 }, { d: 10, sway: 1 }, { d: -8, sway: 1 }, { d: 0, sway: 1 }, { d: 0, sway: 1 }];
   // 박자별: 누를 때 τ, 끌기 시작점·끝점(가상 데모 화면 360×324 px), 끌기 끝 τ, 뗄 때 τ
   var DEMO_BEATS = [
-    { down: 0.10, x0: 112, y0: 278, x1: 232, y1: 278, moveEnd: 0.50, up: 0.90 },
-    { down: 0.10, x0: 112, y0: 290, x1: 112 + 120 * Math.cos(10 * Math.PI / 180), y1: 290 - 120 * Math.sin(10 * Math.PI / 180), moveEnd: 0.50, up: 0.90 },
+    { down: 0.10, x0: 112, y0: 278, x1: 232, y1: 278, moveEnd: 0.50, up: 1.40 },
+    { down: 0.10, x0: 112, y0: 290, x1: 112 + 120 * Math.cos(10 * Math.PI / 180), y1: 290 - 120 * Math.sin(10 * Math.PI / 180), moveEnd: 0.50, up: 1.30 },
     { down: 0.08, x0: 112, y0: 250, x1: 112 + 120 * Math.cos(30 * Math.PI / 180), y1: 250 + 120 * Math.sin(30 * Math.PI / 180), moveEnd: 0.42, up: 0.62 },
     { down: 0.05, x0: 112, y0: 278, x1: 232, y1: 278, moveEnd: 0.32, up: 0.577 },
     { down: 0.05, x0: 112, y0: 278, x1: 232, y1: 278, moveEnd: 0.32, up: 0.75 }
@@ -1810,14 +1843,21 @@ var Draw = (function () {
     }
     ctx.restore();
   }
-  // 들어 올리는 손가락(떼면 자른다): 작은 손가락 + 위 화살표 (v1.1)
+  // 떼면 자른다 (v1.2): 옆에서 본 화면(가로선) 위로 손가락이 떨어지는 그림. 위 화살표 없음(위로 밀기로 읽혀서)
+  //   k 0..1 반복: 0~0.35 화면에 닿아 있음 → 0.35~0.6 손가락이 떨어지며 틈이 생김 → 접점에서 작은 원이 퍼지며 사라짐
+  //   (x, y) = 접점(화면선 위 손끝 자리)
   function drawLift(ctx, P, x, y, k, a) {
-    var up = 5 * (0.5 - 0.5 * Math.cos(k * 2 * Math.PI));
-    ctx.save(); ctx.globalAlpha = a == null ? 0.9 : a;
-    drawFinger(ctx, P, x, y - up, ctx.globalAlpha, false, 0.42);
-    ctx.strokeStyle = P.hand; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    var ax = x + 15, ay = y + 14 - up;
-    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, ay - 18); ctx.moveTo(ax - 5, ay - 12); ctx.lineTo(ax, ay - 18); ctx.lineTo(ax + 5, ay - 12); ctx.stroke();
+    var A = a == null ? 0.9 : a, up = k < 0.35 ? 0 : k < 0.6 ? 9 * EASE.out((k - 0.35) / 0.25) : 9;
+    ctx.save(); ctx.globalAlpha = A; ctx.lineCap = 'round';
+    ctx.strokeStyle = P.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 20, y); ctx.lineTo(x + 20, y); ctx.stroke();
+    if (k >= 0.35) {   // 접점이 사라지는 원
+      var rk = clamp((k - 0.35) / 0.5, 0, 1);
+      ctx.strokeStyle = P.hand; ctx.lineWidth = 1.6; ctx.globalAlpha = A * (1 - rk);
+      ctx.beginPath(); ctx.ellipse(x, y, 3 + 13 * rk, 1 + 3.5 * rk, 0, 0, 7); ctx.stroke();
+    } else { ctx.fillStyle = P.hand; ctx.globalAlpha = A * 0.8; ctx.beginPath(); ctx.ellipse(x, y, 3.5, 1.4, 0, 0, 7); ctx.fill(); }
+    ctx.restore();
+    ctx.save(); ctx.translate(x, y - up); ctx.rotate(Math.PI);   // 손끝이 아래(화면 쪽)
+    drawFinger(ctx, P, 0, 3, A, false, 0.42);
     ctx.restore();
   }
   // 남은 시간 고리: left 0..1(줄어드는 호), warn = 마지막 1초 (v1.1)
@@ -1831,8 +1871,15 @@ var Draw = (function () {
     ctx.restore();
   }
   // 접수가 스스로 오르내림 표시(작은 위아래 화살표)
-  function drawBob(ctx, P, x, y, h, a) {
-    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // strong (v1.2, 시작 화면 데모에서 손가락이 멈춰 있을 때): 굵게 + 옆에 작은 반복 화살표(= 저절로)
+  function drawBob(ctx, P, x, y, h, a, strong) {
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = P.ink; ctx.lineWidth = strong ? 3 : 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (strong) {
+      var rx = x + 16, ry = y - h / 2 + 4, R = 6;
+      ctx.beginPath(); ctx.arc(rx, ry, R, -Math.PI * 0.6, Math.PI * 1.15); ctx.stroke();
+      var ex = rx + R * Math.cos(-Math.PI * 0.6), ey = ry + R * Math.sin(-Math.PI * 0.6);
+      ctx.beginPath(); ctx.moveTo(ex - 4, ey - 3); ctx.lineTo(ex, ey); ctx.lineTo(ex - 3.5, ey + 3.5); ctx.stroke();
+    }
     ctx.beginPath(); ctx.moveTo(x, y - h / 2); ctx.lineTo(x, y + h / 2);
     ctx.moveTo(x - 4, y - h / 2 + 5); ctx.lineTo(x, y - h / 2); ctx.lineTo(x + 4, y - h / 2 + 5);
     ctx.moveTo(x - 4, y + h / 2 - 5); ctx.lineTo(x, y + h / 2); ctx.lineTo(x + 4, y + h / 2 - 5); ctx.stroke();
@@ -2146,7 +2193,7 @@ var Scene = (function () {
       var tau2 = ph === 'aim' ? tg - run.aimStart : 0, rem = run.row.L - tau2, warnT = ph === 'aim' && rem <= 1;
       var tp = loc(r + 26, G0 - 16);
       Dr.drawTimer(ctx, P, tp[0], tp[1], Math.max(11, Math.min(18, r * 0.55)), ph === 'aim' ? rem / run.row.L : 1, warnT, warnT ? 0.5 + 0.5 * Math.sin(real * 2 * Math.PI * 2) : 0);
-      if (ph === 'aim' && o.hints && o.hints.bob) { var bp = loc(r + 18, (G0 + sc.u * m) / 2 + 10); Dr.drawBob(ctx, P, bp[0], bp[1], 30, 0.45); }
+      if (ph === 'aim' && o.hints && o.hints.bob) { var bp = loc(r + 18, (G0 + sc.u * m) / 2 + 10); var bst = !!(o.demoFinger && o.demoFinger.still); Dr.drawBob(ctx, P, bp[0], bp[1], bst ? 36 : 30, bst ? 0.95 : 0.45, bst); }
     }
     if (sc && o.hints && o.hints.brownX) {   // 4마디: 갈색 위 ✕
       var bc = sc.u + sc.B / 2, aa = cv(sc.alpha), yOffX = ph === 'pre' ? -(1 - (1 - Math.pow(1 - clamp((tg - run.pt) / 0.45, 0, 1), 3))) * (L.Ky + 100 * m) : 0;
@@ -2165,7 +2212,7 @@ var Scene = (function () {
     }
     if (kn && ph === 'aim' && ctl.dragging && armed && o.hints && o.hints.lift) {   // 1~3마디: 떼면 잘린다(들어 올리는 손가락)
       var lx = kn.P1[0] + 6, ly = kn.P1[1] + 12; if (lx > L.rulerX - 40) lx = L.rulerX - 40;
-      Dr.drawLift(ctx, P, lx, ly, (real % 0.9) / 0.9, 0.95);
+      Dr.drawLift(ctx, P, lx, ly + 22, (real % 1.4) / 1.4, 0.95);
     }
     Dr.drawKTicks(ctx, P, L);
     // 자른 뒤 연출
@@ -2673,8 +2720,7 @@ var Scene = (function () {
     var W = Math.max(220, Math.min(L.SW - 40, 360)), H = Math.round(W * 0.72);
     exCv.width = Math.round(W * dpr); exCv.height = Math.round(H * dpr); exCv.style.width = W + 'px'; exCv.style.height = H + 'px';
     G.explain = { rec: rec, kind: rec.kind, W: W, H: H, at: now(), lockUntil: now() + 800 };
-    $('explain').hidden = false; $('exLock').toggleAttribute('hidden', false); $('exTap').toggleAttribute('hidden', true);
-    $('exFinger').toggleAttribute('hidden', rec.kind !== 'wither');
+    $('explain').hidden = false; $('exTap').classList.add('locked');
     hideTags(); $('ready').hidden = true; $('keys').hidden = true;
     explainFrame();
   }
@@ -2694,17 +2740,13 @@ var Scene = (function () {
       anchor = [o.deep[0] + 26, o.deep[1] + 20];
       $('exNum').textContent = fmtDepth(rec.s - rec.u); $('exU').textContent = 'mm'; $('exTagIc').toggleAttribute('hidden', false); tag.toggleAttribute('hidden', false);
     } else {
-      var c = (tt % 1.2) / 1.2, cutK = 0;
-      if (!rm) { var dragging = !!rec.wasDragging, g = $('exFingerG'), fx = 0, fy = 0, op = 1;
-        if (dragging) { fx = 40; if (c > 0.35 && c < 0.6) { fy = -8 * (c - 0.35) / 0.25; op = 1 - (c - 0.35) / 0.4; } else if (c >= 0.6) { fy = -8; op = 0.35; } cutK = c > 0.35 && c < 0.55 ? 1 - (c - 0.35) / 0.2 : 0; }
-        else { fx = Math.min(1, c / 0.4) * 40; if (c > 0.45 && c < 0.7) { fy = -8 * (c - 0.45) / 0.25; op = 1 - (c - 0.45) / 0.4; } else if (c >= 0.7) { fy = -8; op = 0.35; } cutK = c > 0.45 && c < 0.65 ? 1 - (c - 0.45) / 0.2 : 0; }
-        g.setAttribute('transform', 'translate(' + (8 + fx).toFixed(1) + ' ' + fy.toFixed(1) + ')'); g.setAttribute('opacity', op.toFixed(2)); }
+      var c = (tt % 1.2) / 1.2, cutK = 0;   // v1.2: 아래 손가락 그림은 없애고 칼선 번쩍임만 반복
+      if (!rm) cutK = c > 0.45 && c < 0.65 ? 1 - (c - 0.45) / 0.2 : 0;
       Dr.drawExplainWither(exCtx, P, W, H, cutK);
       tag.toggleAttribute('hidden', true);
     }
     if (anchor) { var tw = tag.offsetWidth || 50, th = tag.offsetHeight || 26; tag.style.transform = 'translate(' + Math.round(Dr.clamp(anchor[0] - tw / 2, 2, W - tw - 2)) + 'px,' + Math.round(Dr.clamp(anchor[1] - th / 2, 2, H - th - 2)) + 'px)'; }
-    var arc = $('exLockArc'), Lc = 2 * Math.PI * 9; arc.setAttribute('stroke-dasharray', (Lc * lockK).toFixed(1) + ' ' + Lc.toFixed(1));
-    if (lockK >= 1) { $('exLock').toggleAttribute('hidden', true); $('exTap').toggleAttribute('hidden', false); }
+    if (lockK >= 1) $('exTap').classList.remove('locked');
   }
   function closeExplain() {
     var ex = G.explain; if (!ex || G.mode !== 'explain') return;
@@ -2788,7 +2830,10 @@ var Scene = (function () {
     var tg = gameNow();
     if (G.mode === 'paused') { ctx.fillStyle = P.well; ctx.fillRect(0, 0, L.SW, L.SH); return; }
     var hn = hintsNow(tg), rm = reduced();
-    if (G.ctl && G.ctl.dragging) G.ctl.markFrame(tg);
+    if (G.ctl && G.ctl.dragging) {   // 이번 프레임에 그릴 칼선·접수 값 저장 (Scene.draw와 같은 식) (v1.2)
+      var fph = run.phase, fa = G.ctl.armedAt(tg), fsc = fph === 'aim' ? run.scionAt(tg - run.aimStart) : null;
+      G.ctl.markFrame({ t: tg, seg: run.seg, aimStart: run.aimStart, phase: fph, phi: fa ? G.ctl.knifeAt(tg) : null, u: fsc ? fsc.u : null, alpha: fsc ? fsc.alpha : null });
+    }
     var readyLike = run.phase === 'ready' || run.phase === 'prep' || G.mode === 'resume';
     var out = Scene.draw(ctx, P, L, run, G.ctl, tg, G.vis, { reduced: rm, real: now() / 1000, hints: hn, finger: G.hint.finger, readyZone: readyLike });
     // 꼬리표·떠오르는 숫자 (DOM, 숫자·아이콘만)
@@ -2855,20 +2900,25 @@ var Scene = (function () {
     re.innerHTML = html;
     $('newRec').hidden = !r.isNew;
     $('cPerf').textContent = r.perfect; $('cGood').textContent = r.good;
-    var nf = r.fails.miss + r.fails.rot + r.fails.wither; $('cFail').textContent = nf; $('cFailW').hidden = nf === 0;
+    // 실패 = 잃은 하트 (v1.2): 💔 n = 어긋남 + 무름 + 말라 버림 (0인 종류는 숨김)
+    var nf = r.fails.miss + r.fails.rot + r.fails.wither; $('cFail').textContent = nf; $('cEq').hidden = nf === 0;
+    [['miss', 'cMiss'], ['rot', 'cRot'], ['wither', 'cWither']].forEach(function (q) { $(q[1]).textContent = r.fails[q[0]]; $(q[1] + 'W').hidden = !r.fails[q[0]]; });
     $('sAng').textContent = r.avgAngleErr == null ? '-' : fmt1(r.avgAngleErr);
     $('sMar').textContent = r.avgMargin == null ? '-' : fmt1(r.avgMargin);
-    var w = r.worst, wt = '';
+    // 짚어 주는 한 칼 (v1.2): 그림 대신 아이콘 + 상황별 제목 + 숫자 문구
+    var w = r.worst, wt = '', wl = '', wi = '';
     if (w) {
-      if (r.end === 'finish') wt = '<span class="num">' + w.seg + '</span>마디 — <span class="num">' + fmt1(w.h) + '</span>mm 붙음 · 갈색과 거리 <span class="num">' + fmt1(w.margin) + '</span>mm';
-      else if (r.end === 'tilt') wt = '<span class="num">' + w.seg + '</span>마디 ' + KIND_KO[w.kind] + ' — <span class="num">' + fmtAng(w.e || 0) + '</span>° 비뚤게' + (w.kind === 'good' ? ' 붙어' : '') + ' 탑이 <span class="num">' + fmt1(Math.abs(w.tiltAfter)) + '</span>° 기욺';
-      else wt = '<span class="num">' + w.seg + '</span>마디 ' + KIND_KO[w.kind] + (w.kind === 'rot' ? ' — 갈색에 <span class="num">' + fmtDepth(w.depth) + '</span>mm' : w.kind === 'miss' ? ' — <span class="num">' + fmtAng(w.e) + '</span>° 비뚤게' : '');
+      if (r.end === 'finish') { wl = '가장 짧게 붙은 마디'; wi = 'icBound'; wt = '<span class="num">' + w.seg + '</span>마디 — <span class="num">' + fmt1(w.h) + '</span>mm 붙음 · 갈색에서 <span class="num">' + fmt1(w.margin) + '</span>mm 위를 자름'; }
+      else if (r.end === 'tilt') { wl = '탑을 쓰러뜨린 칼'; wi = 'icLevel'; wt = '<span class="num">' + w.seg + '</span>마디 ' + KIND_KO[w.kind] + ' — <span class="num">' + fmtAng(w.e || 0) + '</span>° 비뚤게' + (w.kind === 'good' ? ' 붙어' : '') + ' 탑이 <span class="num">' + fmt1(Math.abs(w.tiltAfter)) + '</span>° 기욺'; }
+      else { wl = '마지막 하트를 잃은 칼'; wi = w.kind === 'rot' ? 'icRotSq' : w.kind === 'miss' ? 'icWedge' : 'icHour';
+        wt = '<span class="num">' + w.seg + '</span>마디 ' + KIND_KO[w.kind] + (w.kind === 'rot' ? ' — 갈색에 <span class="num">' + fmtDepth(w.depth) + '</span>mm 닿음' : w.kind === 'miss' ? ' — <span class="num">' + fmtAng(w.e) + '</span>° 비뚤게' : ' — 시간 안에 못 자름'); }
     }
-    $('worstTxt').innerHTML = wt; $('worst').hidden = !w;
+    $('worstTxt').innerHTML = wt; $('worstL').textContent = wl; $('worst').hidden = !w;
+    if (wi) { $('worstIc').querySelector('use').setAttribute('href', '#' + wi); $('worstIc').style.color = wi === 'icHour' ? 'var(--muted)' : ''; }
     $('worst').style.borderLeftColor = w ? (w.kind === 'perfect' ? 'var(--body)' : w.kind === 'good' ? 'var(--good)' : w.kind === 'miss' ? 'var(--warn)' : w.kind === 'rot' ? 'var(--rot)' : 'var(--dry)') : '';
     var rl = $('recLine');
     rl.innerHTML = '<svg aria-hidden="true"><use href="#icRuler"/></svg>최고 <b class="num">' + cmStr(r.best || 0) + '</b>cm';
-    requestAnimationFrame(function () { drawMini(r); drawStrip(r); drawWorst(r); });
+    requestAnimationFrame(function () { drawMini(r); drawStrip(r); });
   }
   function drawMini(r) {
     var c = $('miniCv'); if (document.body.classList.contains('low')) return;
@@ -2908,30 +2958,29 @@ var Scene = (function () {
         x.fillStyle = P.rot; x.fillRect(x0, base - 10, cw, 10);
         x.save(); x.beginPath(); x.rect(x0, base - 10, cw, 10); x.clip(); x.strokeStyle = P.rotHatch; x.lineWidth = 1.2; for (var q = -10; q < cw; q += 4) { x.beginPath(); x.moveTo(x0 + q, base); x.lineTo(x0 + q + 10, base - 10); x.stroke(); } x.restore();
       } else { x.strokeStyle = P.dry; x.lineWidth = 1.2; x.setLineDash([2, 2]); x.strokeRect(x0 + 0.6, base - bh * 0.5, cw - 1.2, bh * 0.5 - 0.6); x.setLineDash([]); }
+      if (s.kind === 'miss' || s.kind === 'rot' || s.kind === 'wither') stripIcon(x, s.kind, x0 + cw / 2, base - (s.kind === 'wither' ? bh * 0.5 : 12) - Math.min(12, cw + 2) / 2 - 3, Math.min(12, cw + 2));   // v1.2: 실패 종류 아이콘(집계 범례와 같은 그림)
       if (i + 1 === worstSeg) { x.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e4572e'; x.lineWidth = 2; x.strokeRect(x0 - 1, 1, cw + 2, base); }
       if (G.flashSeg === i + 1) { x.fillStyle = 'rgba(228,87,46,.25)'; x.fillRect(x0 - 1, 0, cw + 2, base + 1); }
     }
     if (lab) { x.fillStyle = P.muted; x.font = '10px system-ui, -apple-system, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'bottom'; [10, 20, 30].forEach(function (n) { x.fillText(String(n), (n - 1) * (cw + gap) + cw / 2, H); }); }
     c.setAttribute('aria-label', '마디 띠: 완벽 ' + cnt.perfect + ', 좋음 ' + cnt.good + ', 어긋남 ' + cnt.miss + ', 무름 ' + cnt.rot + ', 말라 버림 ' + cnt.wither);
   }
-  function drawWorst(r) {
-    var c = $('worstCv'), W = 120, H = 72, x = c.getContext('2d'), w = r.worst; if (!w) return;
-    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    x.fillStyle = P.well; x.fillRect(0, 0, W, H);
-    if (r.end === 'tilt') {
-      var lg = r.tiltLog, n = lg.length, mx = W - 8;
-      x.strokeStyle = P.grid; x.lineWidth = 1; x.beginPath(); x.moveTo(4, H / 2); x.lineTo(W - 4, H / 2); x.stroke();
-      x.strokeStyle = P.warn; x.setLineDash([3, 3]); [10, -10].forEach(function (v) { var y = H / 2 - v * (H / 2 - 6) / 11; x.beginPath(); x.moveTo(4, y); x.lineTo(W - 4, y); x.stroke(); }); x.setLineDash([]);
-      x.strokeStyle = P.ink; x.lineWidth = 2; x.beginPath(); lg.forEach(function (v, i) { var px = 4 + (n > 1 ? i / (n - 1) : 0) * mx, py = H / 2 - Dr.clamp(v, -11, 11) * (H / 2 - 6) / 11; if (i) x.lineTo(px, py); else x.moveTo(px, py); }); x.stroke();
-    } else if (w.kind === 'miss') Dr.drawExplainMiss(x, P, W, H, w.theta, w.phi, 0, false);
-    else if (w.kind === 'rot') Dr.drawExplainRot(x, P, W, H, w.u, w.alpha, w.phi, w.B, E.brownSeg);
-    else if (w.kind === 'wither') Dr.drawExplainWither(x, P, W, H, 0);
-    else {   // 완주: 가장 짧게 붙은 마디 — 칼선과 갈색 경계 사이 여유
-      var m = H / 64, L2 = { Kx: W / 2, Ky: H * 0.4, mm: m, r: 18 * m };
-      Dr.drawScion(x, P, L2, { u: w.u, alpha: 0, B: w.B }, { noClamp: true });
-      x.strokeStyle = P.knife; x.lineWidth = 2.5; x.beginPath(); var a = Dr.cv(w.phi - w.alpha); x.moveTo(L2.Kx - Math.cos(a) * 26 * m, L2.Ky - Math.sin(a) * 26 * m); x.lineTo(L2.Kx + Math.cos(a) * 26 * m, L2.Ky + Math.sin(a) * 26 * m); x.stroke();
-      x.strokeStyle = P.ok; x.lineWidth = 2; x.beginPath(); x.moveTo(L2.Kx + L2.r + 6, L2.Ky); x.lineTo(L2.Kx + L2.r + 6, L2.Ky + w.u * m); x.stroke();
+  // 띠 위 작은 실패 아이콘: 어긋남 = 쐐기(icWedge), 무름 = 빗금 네모(icRotSq), 말라 버림 = 모래시계(icHour)
+  function stripIcon(x, kind, cx, cy, sz) {
+    var h = sz / 2;
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+    if (kind === 'miss') {
+      x.fillStyle = P.warnFill; x.beginPath(); x.moveTo(cx - h, cy + h * 0.6); x.lineTo(cx + h, cy + h * 0.6); x.lineTo(cx + h, cy - h * 0.6); x.closePath(); x.fill();
+      x.strokeStyle = P.ok; x.lineWidth = 1.6; x.beginPath(); x.moveTo(cx - h, cy + h * 0.6); x.lineTo(cx + h, cy + h * 0.6); x.stroke();
+      x.strokeStyle = P.ink; x.beginPath(); x.moveTo(cx - h, cy + h * 0.6); x.lineTo(cx + h, cy - h * 0.6); x.stroke();
+    } else if (kind === 'rot') {
+      x.fillStyle = P.rot; x.strokeStyle = P.rotEdge || P.rotHatch; x.lineWidth = 1; x.fillRect(cx - h, cy - h * 0.8, sz, sz * 0.8); x.strokeRect(cx - h, cy - h * 0.8, sz, sz * 0.8);
+      x.strokeStyle = P.rotHatch; x.beginPath(); x.moveTo(cx - h * 0.6, cy + h * 0.7); x.lineTo(cx + h * 0.2, cy - h * 0.7); x.moveTo(cx, cy + h * 0.7); x.lineTo(cx + h * 0.8, cy - h * 0.5); x.stroke();
+    } else {
+      x.strokeStyle = P.muted; x.lineWidth = 1.4; x.beginPath();
+      x.moveTo(cx - h * 0.7, cy - h); x.lineTo(cx + h * 0.7, cy - h); x.lineTo(cx - h * 0.7, cy + h); x.lineTo(cx + h * 0.7, cy + h); x.closePath(); x.stroke();
     }
+    x.restore();
   }
   function flashWorst() { var r = G.lastResult; if (!r || !r.worst || $('ovResult').hidden) return; G.flashSeg = r.worst.seg; drawStrip(r); clearTimeout(G.flashT); G.flashT = setTimeout(function () { G.flashSeg = null; if (G.lastResult) drawStrip(G.lastResult); }, 400); }
   $('worst').addEventListener('pointerenter', flashWorst);
@@ -2991,7 +3040,7 @@ var Scene = (function () {
       ctl = new E.Ctl(run, {});
       run.hooks.segStart = function (r, t) { ctl.segReset(t); };
       vis = { crumbs: [], skyCm: 0, skipTrim1: true, ripple: null };
-      idx = 0; results = []; doneAt = -1; fing = { x: script.inputs[0].x, y: script.inputs[0].y, pressed: false, a: 0, upAt: -1 };
+      idx = 0; results = []; doneAt = -1; fing = { x: script.inputs[0].x, y: script.inputs[0].y, pressed: false, a: 0, upAt: -1, moveAt: -1 };
     }
     function resize(w) { dw = w; dcv.width = Math.round(w * dpr); dcv.height = Math.round(w * 0.9 * dpr); if (!running || !playing) paint(0, now()); }
     function start() { reset(); running = true; playing = !reduced(); t0 = now(); $('demoPlay').hidden = playing; paint(0, now()); }
@@ -3002,7 +3051,7 @@ var Scene = (function () {
       while (idx < ins.length && ins[idx].t <= t) {
         var ev = ins[idx++]; run.advanceTo(ev.t); ctl.update(ev.t);
         if (ev.type === 'down') { ctl.down(ev.x, ev.y, ev.t, 1); fing.pressed = true; fing.a = 1; vis.ripple = { x: ev.x, y: ev.y, at: ev.t }; }
-        else if (ev.type === 'move') ctl.move(ev.x, ev.y, ev.t, 1);
+        else if (ev.type === 'move') { ctl.move(ev.x, ev.y, ev.t, 1); fing.moveAt = ev.t; }
         else if (ev.type === 'up') { var rec = ctl.up(ev.x, ev.y, ev.t, 1); fing.pressed = false; fing.upAt = ev.t; if (rec) results.push(rec.kind); }
         fing.x = ev.x; fing.y = ev.y;
       }
@@ -3024,7 +3073,8 @@ var Scene = (function () {
       var ins = script.inputs, nx = null;
       for (var i = idx; i < ins.length; i++) if (ins[i].type === 'down') { nx = ins[i]; break; }
       var df = null;
-      if (fing.pressed) df = { x: fing.x, y: fing.y, pressed: true, a: 0.95 };
+      var still = fing.pressed && t - fing.moveAt > 0.1 && run.phase === 'aim';   // 손가락은 멈춰 있는데 접수는 저절로 움직이는 구간 (v1.2)
+      if (fing.pressed) df = { x: fing.x, y: fing.y, pressed: true, a: 0.95, still: still };
       else if (fing.upAt >= 0 && t - fing.upAt < 0.4) df = { x: fing.x, y: fing.y - 12 * (t - fing.upAt) / 0.4, pressed: false, a: 0.95 * (1 - (t - fing.upAt) / 0.4) };
       else if (nx && nx.t - t < 0.3) df = { x: nx.x, y: nx.y, pressed: false, a: 0.95 * (1 - Math.max(0, nx.t - t) / 0.3) };
       var hn = { ghost: run.seg >= 1 && run.seg <= 2 && (run.phase === 'pre' || run.phase === 'aim'), parallel: false, lift: run.seg <= 3, link: true, bob: true };
@@ -3036,6 +3086,7 @@ var Scene = (function () {
       $('cap1').classList.toggle('on', s >= 1 && s <= 2 && ph !== 'result');
       $('cap2').classList.toggle('on', lastUp >= 0 && t - lastUp < 0.6 && cur && (cur.seg === 1 || cur.seg === 2 || cur.seg === 4));
       $('cap3').classList.toggle('on', s === 5 && ph !== 'result');
+      $('cap4').classList.toggle('on', !!still);
     }
     return { resize: resize, start: start, stop: stop, play: play, frame: frame, results: function () { return results.slice(); }, script: function () { return script; } };
   })();
@@ -3080,6 +3131,7 @@ var Scene = (function () {
       if (type === 'cancel') return ptrCancel('hook');
     },
     key: function (code, kind, tMs) { var r = keyInput(code, kind || 'down', tMs != null ? tMs : now()); return r ? Object.assign({}, r) : null; },
+    lastFrame: function () { var f = G.ctl && G.ctl.frame; if (!f) return null; var o = Object.assign({}, f); if (f.phi != null && f.u != null) { var bs = E.brownSeg(f.u, f.alpha, f.phi); o.brown = !!bs.seg; o.s = E.sOf(f.phi, f.alpha); } return o; },
     previewAngle: function () { if (!G.ctl) return null; var t = gameNow(); return G.ctl.dragging ? G.ctl.angleAt(t) : G.ctl.knifeAt(t); },
     cutNow: function (phi) {
       var run = G.run; if (!run || G.mode !== 'run') return null;
@@ -3108,6 +3160,7 @@ var Scene = (function () {
   window.addEventListener('orientationchange', function () { setTimeout(layout, 50); });
   if (window.visualViewport) window.visualViewport.addEventListener('resize', layout);
   syncPalette(); syncMute();
+  try { if (reduced()) { var c4 = document.querySelector('#cap4 svg'); if (c4 && c4.pauseAnimations) c4.pauseAnimations(); } } catch (e) {}
   layout();
   showStart();
   requestAnimationFrame(frame);
