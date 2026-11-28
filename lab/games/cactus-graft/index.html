@@ -259,6 +259,7 @@
   .worst > svg { width: 28px; height: 28px; flex: none; }
   .worst .wl { font-size: 12px; color: var(--muted); font-weight: 700; display: block; }
   .worst .num { font-size: 14px; }
+  #worstTxt { word-break: keep-all; }
   .recline { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
   .recline svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; }
   .recline b { font-size: 16px; color: var(--ink); }
@@ -1278,14 +1279,15 @@ var Engine = (function () {
   // 화면이 이 끌기의 칼선을 그린 마지막 프레임(게임이 매 프레임 알려 줌) (v1.2)
   //   f = { t: 게임 시각, seg, aimStart, phase, phi(실선이면 각도, 점선이면 null), u, alpha(겨누기 프레임만) }
   //   자를 때는 이 프레임에 그린 각도·접수 높이·흔들림을 그대로 쓴다 = "화면에 마지막으로 보인 칼선 = 판정".
-  //   터치 pointerup의 timeStamp는 마지막 그린 프레임보다 앞설 수 있으므로(15~36ms) 앞뒤 순서는 따지지 않고,
-  //   뗀 시각과 100ms 넘게 떨어진(탭 숨김·멈춤 등으로 화면이 갱신되지 않은) 프레임만 버린다.
+  //   터치 pointerup의 timeStamp는 마지막 그린 프레임보다 앞설 수 있다(15~36ms, 기기가 바쁘면 수백 ms).
+  //   그 프레임이 뗀 시각보다 뒤면 그것이 사용자가 마지막으로 본 화면이므로 그대로 쓰고,
+  //   뗀 시각보다 100ms 넘게 오래된(탭 숨김·멈춤 등으로 화면이 갱신되지 않은) 프레임만 버린다.
   var FRAME_STALE = 0.1;
   Ctl.prototype.markFrame = function (f) { if (this.dragging) this.frame = f; };
   Ctl.prototype.up = function (x, y, t, pid) {
     if (!this.dragging || pid !== this.pid) return null;
     var f = this.frame, a = null, ov = null, run = this.run;
-    if (f && Math.abs(t - f.t) <= FRAME_STALE && f.seg === run.seg && f.aimStart === run.aimStart && (f.phase === 'aim' || f.phase === 'pre')) {
+    if (f && t - f.t <= FRAME_STALE && f.seg === run.seg && f.aimStart === run.aimStart && (f.phase === 'aim' || f.phase === 'pre')) {
       a = f.phi;                                                         // 마지막으로 그린 실선의 각도
       if (a != null && f.phase === 'aim') ov = { u: f.u, alpha: f.alpha }; // 그 프레임의 접수 높이·흔들림
     }
