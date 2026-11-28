@@ -1280,18 +1280,17 @@ var Engine = (function () {
   //   f = { t: 게임 시각, seg, aimStart, phase, phi(실선이면 각도, 점선이면 null), u, alpha(겨누기 프레임만) }
   //   자를 때는 이 프레임에 그린 각도·접수 높이·흔들림을 그대로 쓴다 = "화면에 마지막으로 보인 칼선 = 판정".
   //   터치 pointerup의 timeStamp는 마지막 그린 프레임보다 앞설 수 있다(15~36ms, 기기가 바쁘면 수백 ms).
-  //   그 프레임이 뗀 시각보다 뒤면 그것이 사용자가 마지막으로 본 화면이므로 그대로 쓰고,
-  //   뗀 시각보다 100ms 넘게 오래된(탭 숨김·멈춤 등으로 화면이 갱신되지 않은) 프레임만 버린다.
-  var FRAME_STALE = 0.1;
+  //   그 프레임이 뗀 시각보다 뒤든, 화면이 멈춰 오래됐든(긴 작업·느린 기기) 그 칼선이 화면에 남아 있던 것이므로 그대로 쓴다 (v1.2.1).
+  //   화면이 실제로 안 보였던 경우(탭 숨김·일시정지·blur·pagehide·해설 카드)는 게임이 cancel()을 불러 끌기와 프레임을 함께 버린다.
   Ctl.prototype.markFrame = function (f) { if (this.dragging) this.frame = f; };
   Ctl.prototype.up = function (x, y, t, pid) {
     if (!this.dragging || pid !== this.pid) return null;
     var f = this.frame, a = null, ov = null, run = this.run;
-    if (f && t - f.t <= FRAME_STALE && f.seg === run.seg && f.aimStart === run.aimStart && (f.phase === 'aim' || f.phase === 'pre')) {
+    if (f && f.seg === run.seg && f.aimStart === run.aimStart && (f.phase === 'aim' || f.phase === 'pre')) {
       a = f.phi;                                                         // 마지막으로 그린 실선의 각도
       if (a != null && f.phase === 'aim') ov = { u: f.u, alpha: f.alpha }; // 그 프레임의 접수 높이·흔들림
     }
-    if (a == null) a = this.angleAt(t);                                  // 실선을 한 번도 못 그린 아주 빠른 긋기·오래된 프레임
+    if (a == null) a = this.angleAt(t);                                  // 실선을 한 번도 못 그린 아주 빠른 긋기
     this.frame = null;
     this.dragging = false; this.pid = null; this.armedPrev = false; this.lastInputT = t;
     if (a == null) { this._h('cancel', 'tap'); return null; }
@@ -1302,7 +1301,7 @@ var Engine = (function () {
   };
   Ctl.prototype.cancel = function () {
     var was = this.dragging || !!this.hold;
-    this.dragging = false; this.pid = null; this.armedPrev = false;
+    this.dragging = false; this.pid = null; this.armedPrev = false; this.frame = null;
     if (this.hold) { this.hold = null; }
     if (was) this._h('cancel', 'forced');
   };
@@ -2178,7 +2177,7 @@ var Scene = (function () {
     // 정답 점선
     if (o.hints && o.hints.ghost && (ph === 'pre' || ph === 'aim')) Dr.drawAnswer(ctx, P, L, run.theta);
     // 접수 + 칼
-    var sc = null, kn = null, brown = null;
+    var sc = null, kn = null, brown = null, bobAt = null;
     if (ph === 'pre') {
       var ek = (tg - run.pt) / 0.45, ee = 1 - Math.pow(1 - clamp(ek, 0, 1), 3);
       sc = { u: run.row.uMid + run.row.uAmp, alpha: 0, B: run.row.B, pulse: o.hints && o.hints.brownPulse || 0 };
@@ -2193,9 +2192,9 @@ var Scene = (function () {
       var al = cv(sc.alpha || 0), ca = Math.cos(al), sa = Math.sin(al), G0 = (sc.u - Dr.GREEN) * m;
       var loc = function (lx, ly) { return [L.Kx + lx * ca - ly * sa, L.Ky + yo + lx * sa + ly * ca]; };
       var tau2 = ph === 'aim' ? tg - run.aimStart : 0, rem = run.row.L - tau2, warnT = ph === 'aim' && rem <= 1;
-      var tp = loc(r + 26, G0 - 16);
-      Dr.drawTimer(ctx, P, tp[0], tp[1], Math.max(11, Math.min(18, r * 0.55)), ph === 'aim' ? rem / run.row.L : 1, warnT, warnT ? 0.5 + 0.5 * Math.sin(real * 2 * Math.PI * 2) : 0);
-      if (ph === 'aim' && o.hints && o.hints.bob) { var bp = loc(r + 18, (G0 + sc.u * m) / 2 + 10); var bst = !!(o.demoFinger && o.demoFinger.still); Dr.drawBob(ctx, P, bp[0], bp[1], bst ? 36 : 30, bst ? 0.95 : 0.45, bst); }
+      var tp = loc(r + 26, G0 - 16), tR = Math.max(11, Math.min(18, r * 0.55));
+      Dr.drawTimer(ctx, P, tp[0], tp[1], tR, ph === 'aim' ? rem / run.row.L : 1, warnT, warnT ? 0.5 + 0.5 * Math.sin(real * 2 * Math.PI * 2) : 0);
+      if (ph === 'aim' && o.hints && o.hints.bob) { var bst = !!(o.demoFinger && o.demoFinger.still); bobAt = { p: loc(r + 18, (G0 + sc.u * m) / 2 + 10), h: bst ? 36 : 30, a: bst ? 0.95 : 0.45, strong: bst, top: tp[1] + tR + 6 }; }
     }
     if (sc && o.hints && o.hints.brownX) {   // 4마디: 갈색 위 ✕
       var bc = sc.u + sc.B / 2, aa = cv(sc.alpha), yOffX = ph === 'pre' ? -(1 - (1 - Math.pow(1 - clamp((tg - run.pt) / 0.45, 0, 1), 3))) * (L.Ky + 100 * m) : 0;
@@ -2212,9 +2211,20 @@ var Scene = (function () {
         ctx.save(); ctx.globalAlpha = o.hints.brownX2; Dr.drawCross(ctx, P, L.Kx + Math.cos(ka) * bx * m, L.Ky + Math.sin(ka) * bx * m + 14, 14); ctx.restore();
       }
     }
+    // 접수 오르내림 ↕ (v1.2.1): 칼선보다 완전히 위(칼선·끌기 빛 테 여유 14px), 시간 고리 아래. 떼기 손가락은 칼선 아래라 서로 겹치지 않는다
+    if (bobAt) {
+      var bx0 = bobAt.p[0], by0 = bobAt.p[1], bh = bobAt.h, kY = L.Ky;
+      if (kn) { var kk = kn.P1[0] !== kn.P0[0] ? clamp((bx0 - kn.P0[0]) / (kn.P1[0] - kn.P0[0]), 0, 1) : 0.5; kY = lerp(kn.P0[1], kn.P1[1], kk); }
+      var bBot = kY - 14;
+      if (by0 + bh / 2 > bBot) by0 = bBot - bh / 2;
+      if (by0 - bh / 2 < bobAt.top) { bh = Math.max(18, bBot - bobAt.top); by0 = bBot - bh / 2; }
+      Dr.drawBob(ctx, P, bx0, by0, bh, bobAt.a, bobAt.strong);
+    }
     if (kn && ph === 'aim' && ctl.dragging && armed && o.hints && o.hints.lift) {   // 1~3마디: 떼면 잘린다(들어 올리는 손가락)
-      var lx = kn.P1[0] + 6, ly = kn.P1[1] + 12; if (lx > L.rulerX - 40) lx = L.rulerX - 40;
-      Dr.drawLift(ctx, P, lx, ly + 22, (real % 1.4) / 1.4, 0.95);
+      // v1.2.1: 칼선 끝 바깥(오른쪽)·아래. 손가락 몸통(접점 위 최대 36px, 들리는 9px 포함)이 칼선 끝보다 10px 아래에 오게 둔다
+      var lx = kn.P1[0] + 14; if (lx > L.rulerX - 30) lx = L.rulerX - 30;
+      var ksl = (kn.P1[1] - kn.P0[1]) / ((kn.P1[0] - kn.P0[0]) || 1), kyF = kn.P1[1] + Math.max(0, kn.P1[0] - (lx - 10)) * Math.abs(ksl), ly = kyF + 46;
+      Dr.drawLift(ctx, P, lx, ly, (real % 1.4) / 1.4, 0.95);
     }
     Dr.drawKTicks(ctx, P, L);
     // 자른 뒤 연출
@@ -3052,7 +3062,7 @@ var Scene = (function () {
       var ins = script.inputs;
       while (idx < ins.length && ins[idx].t <= t) {
         var ev = ins[idx++]; run.advanceTo(ev.t); ctl.update(ev.t);
-        if (ev.type === 'down') { ctl.down(ev.x, ev.y, ev.t, 1); fing.pressed = true; fing.a = 1; vis.ripple = { x: ev.x, y: ev.y, at: ev.t }; }
+        if (ev.type === 'down') { ctl.down(ev.x, ev.y, ev.t, 1); fing.pressed = true; fing.a = 1; fing.moveAt = ev.t; vis.ripple = { x: ev.x, y: ev.y, at: ev.t }; }
         else if (ev.type === 'move') { ctl.move(ev.x, ev.y, ev.t, 1); fing.moveAt = ev.t; }
         else if (ev.type === 'up') { var rec = ctl.up(ev.x, ev.y, ev.t, 1); fing.pressed = false; fing.upAt = ev.t; if (rec) results.push(rec.kind); }
         fing.x = ev.x; fing.y = ev.y;
@@ -3075,7 +3085,7 @@ var Scene = (function () {
       var ins = script.inputs, nx = null;
       for (var i = idx; i < ins.length; i++) if (ins[i].type === 'down') { nx = ins[i]; break; }
       var df = null;
-      var still = fing.pressed && t - fing.moveAt > 0.1 && run.phase === 'aim';   // 손가락은 멈춰 있는데 접수는 저절로 움직이는 구간 (v1.2)
+      var still = fing.pressed && t - fing.moveAt > 0.2 && run.phase === 'aim';   // 손가락은 멈춰 있는데 접수는 저절로 움직이는 구간 (v1.2). 누른 순간도 움직임으로 쳐서 깜빡임 없음 (v1.2.1)
       if (fing.pressed) df = { x: fing.x, y: fing.y, pressed: true, a: 0.95, still: still };
       else if (fing.upAt >= 0 && t - fing.upAt < 0.4) df = { x: fing.x, y: fing.y - 12 * (t - fing.upAt) / 0.4, pressed: false, a: 0.95 * (1 - (t - fing.upAt) / 0.4) };
       else if (nx && nx.t - t < 0.3) df = { x: nx.x, y: nx.y, pressed: false, a: 0.95 * (1 - Math.max(0, nx.t - t) / 0.3) };
