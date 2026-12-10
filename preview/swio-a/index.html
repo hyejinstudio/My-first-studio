@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>쉬엄쉬엄 오락실</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="쉬오">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ebe5f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1b2c" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="쉬엄쉬엄 오락실">
+<meta property="og:description" content="한 판 1~6분, 짧고 굵은 오리지널 미니게임">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 라이트 = 주인공: 연보라 오락실 */
+    --page: #ebe5f5; --page-dot: #ddd3ef;
+    --side: #e0705a; --side-dark: #a94a37; --body: #f08f78;
+    --marquee: #f6d983; --marquee-edge: #d8b65a;
+    --plum: #2a2340; --plum-2: #3b3358;
+    --screen: #2b2643; --screen-2: #353052; --screen-line: #4a4370;
+    --on-screen: #fbf4e6; --on-screen-dim: #cfc6e6;
+    --panel: #93d1b9; --panel-dark: #5f9f88; --on-panel: #1f3d33;
+    --amber: #f3cf6b; --coral: #e0664f; --mint: #93d1b9; --lilac: #b9a8e3;
+    --ink: #2a2340; --ink-dim: #5a5072;
+    --card: #ffffff; --line: #d3c8e8;
+    --tile-block: #fdebe3; --tile-snake: #e4f0d6; --tile-bunny: #dbe6e3; --tile-mole: #e3e9d9; --tile-bungeo: #e4ebf1; --tile-poop: #efe8dc; --tile-parrot: #e8efe6; --tile-company: #ebe7f0; --tile-bear: #e6ecec; --tile-pair: #f2e4e7;
+    --f-title: "Black Han Sans", "Apple SD Gothic Neo", sans-serif;
+    --f-body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --f-pix: "Silkscreen", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1f1b2c; --page-dot: #29243a;
+      --side: #8f4c40; --side-dark: #6c372e; --body: #a45a4a;
+      --marquee: #d6bb6c; --marquee-edge: #a88f4a;
+      --plum: #191526; --plum-2: #2a2440;
+      --screen: #17142a; --screen-2: #221e38; --screen-line: #3a3458;
+      --on-screen: #f3ecdf; --on-screen-dim: #c2b9da;
+      --panel: #44705f; --panel-dark: #33584a; --on-panel: #eef7f2;
+      --ink: #eee8f6; --ink-dim: #b9b0cf;
+      --card: #2a2540; --line: #3b3456;
+      color-scheme: dark;
+    }
+    .notice { background: #e8dec8 !important; }
+    .art { filter: brightness(.92); }
+  }
+  * { box-sizing: border-box; }
+  html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--f-body); line-height: 1.5;
+    background-color: var(--page);
+    background-image: radial-gradient(var(--page-dot) 1.5px, transparent 1.6px);
+    background-size: 18px 18px;
+    padding: 18px max(12px, env(safe-area-inset-right)) 40px max(12px, env(safe-area-inset-left));
+  }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+  /* ===== 오락기 한 대 ===== */
+  .cab { max-width: 920px; margin: 0 auto; position: relative; }
+  .cab-top {
+    background: var(--side); border: 4px solid var(--plum); border-bottom: 0;
+    border-radius: 26px 26px 0 0; padding: 14px 18px 12px;
+    box-shadow: inset -10px 0 0 var(--side-dark);
+  }
+  .marquee {
+    background: var(--marquee); border: 4px solid var(--plum); border-radius: 12px;
+    box-shadow: inset 0 -6px 0 var(--marquee-edge);
+    padding: 16px 16px 10px; text-align: center; position: relative; overflow: hidden;
+  }
+  .marquee h1 { margin: 0; line-height: 0; }
+  .marquee h1 img { width: min(640px, 100%); height: auto; image-rendering: pixelated; }
+  .bolt { position: absolute; width: 8px; height: 8px; background: var(--plum); border-radius: 1px; opacity: .55; }
+  .bolt.tl { left: 8px; top: 8px } .bolt.tr { right: 8px; top: 8px } .bolt.bl { left: 8px; bottom: 12px } .bolt.br { right: 8px; bottom: 12px }
+  .since { margin: 6px 0 0; font-family: var(--f-pix); font-size: 13px; letter-spacing: .12em; color: #3a2f12; }
+  .ticker {
+    margin: 10px -4px 0; background: var(--plum); color: var(--on-screen);
+    border-radius: 8px; overflow: hidden; white-space: nowrap; height: 34px;
+    font-family: var(--f-title); font-size: 16px; line-height: 34px;
+  }
+  .ticker-track { display: inline-flex; animation: tick 60s linear infinite; }
+  .ticker-track > span { flex: none; padding-left: 1.2em; }
+  .ticker-track .seq > span { margin-right: 2.2em; }
+  .ticker-track .st { color: var(--amber); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  .cab-mid {
+    background: var(--body); border-left: 4px solid var(--plum); border-right: 4px solid var(--plum);
+    padding: 16px 18px 20px; box-shadow: inset -10px 0 0 var(--side-dark);
+  }
+  .bezel {
+    background: var(--plum); border-radius: 22px; padding: 14px;
+    box-shadow: 0 6px 0 var(--side-dark);
+  }
+  .screen {
+    background: var(--screen); border-radius: 12px; padding: 14px 16px 22px; color: var(--on-screen);
+    background-image: linear-gradient(var(--screen-2) 1px, transparent 1px);
+    background-size: 100% 4px;
+  }
+
+  /* HUD: 1P(닉네임) · HI-SCORE(순위) */
+  .hud { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+  .hudbtn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 8px;
+    background: var(--screen-2); border: 2px solid var(--screen-line); border-radius: 10px; cursor: pointer;
+    color: var(--on-screen); font-weight: 600; font-size: 16px;
+    transition: transform .08s;
+  }
+  .hudbtn:active { transform: translateY(2px); }
+  .hudbtn .tag {
+    font-family: var(--f-pix); font-size: 13px; line-height: 1; padding: 7px 8px; border-radius: 6px;
+    background: var(--amber); color: var(--plum);
+  }
+  .hudbtn.rank .tag { background: var(--mint); }
+  .hudbtn svg { width: 20px; height: 20px; flex: none; }
+  .hudbtn #meNick { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 공지 띠 = 오락기 대화창 */
+  .notice {
+    margin: 14px 0 6px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start;
+    background: #fff4dd; color: #2a2340; border-radius: 6px; padding: 12px 8px 12px 12px;
+    box-shadow: 0 0 0 3px #2a2340, 0 0 0 6px var(--amber);
+    margin-left: 6px; margin-right: 6px;
+  }
+  .notice[hidden] { display: none; }
+  .notice .who { width: 40px; height: 40px; image-rendering: pixelated; margin-top: 2px; }
+  .notice p { margin: 0 0 8px; font-size: 15px; }
+  .notice b { color: #a63e2a; }
+  .fbbtn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    background: #2a2340; color: #fff4dd; border: 0; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px;
+    box-shadow: 0 3px 0 #b9533f; transition: transform .08s, box-shadow .08s;
+  }
+  .fbbtn:active { transform: translateY(3px); box-shadow: 0 0 0 #b9533f; }
+  .fbbtn svg { width: 18px; height: 18px; }
+  #noticeClose {
+    width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; border-radius: 8px;
+    font-size: 26px; line-height: 1; color: #5a5072;
+  }
+
+  .sel-head { display: flex; align-items: baseline; gap: 12px; margin: 22px 4px 12px; flex-wrap: wrap; }
+  .sel-head h2 { margin: 0; font-family: var(--f-title); font-weight: 400; font-size: 26px; letter-spacing: .02em; }
+  .sel-head .hint { font-family: var(--f-pix); font-size: 13px; color: var(--on-screen-dim); }
+  .sel-head .hint b { color: var(--amber); font-weight: 400; }
+
+  /* NEW 게임: 큰 판 */
+  .hero {
+    display: grid; grid-template-columns: minmax(120px, 210px) 1fr; gap: 18px; align-items: center;
+    text-decoration: none; padding: 14px; border-radius: 14px; position: relative;
+    background: var(--screen-2); border: 3px solid var(--amber);
+    transition: transform .1s, box-shadow .1s; box-shadow: 0 5px 0 #1a1630;
+  }
+  .hero:hover { background: #3d3760; }
+  .hero:active { transform: translateY(4px); box-shadow: 0 1px 0 #1a1630; }
+  .hero .art { aspect-ratio: 1; border-radius: 10px; background: var(--tile); display: grid; place-items: center; box-shadow: inset 0 0 0 3px rgba(42,35,64,.18); }
+  .hero .art svg { width: 82%; height: 82%; }
+  .new {
+    position: absolute; left: -10px; top: -14px; transform: rotate(-8deg);
+    font-family: var(--f-pix); font-size: 18px; line-height: 1; letter-spacing: .06em;
+    background: #c44f3a; color: #fff; padding: 8px 10px 7px; border-radius: 6px;
+    box-shadow: 0 0 0 3px var(--plum), 3px 4px 0 3px var(--plum);
+    animation: bob 2.8s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: rotate(-8deg) translateY(-3px); } }
+  .hero h3 { margin: 0 0 4px; font-family: var(--f-title); font-weight: 400; font-size: clamp(28px, 4.6vw, 40px); line-height: 1.15; }
+  .hero p { margin: 0 0 14px; color: var(--on-screen-dim); font-size: 17px; }
+  .press {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    background: var(--amber); color: var(--plum); border-radius: 8px; font-family: var(--f-pix); font-size: 15px;
+    box-shadow: 0 3px 0 #b08b2c;
+  }
+
+  /* 나머지: 오락기 선택 메뉴 목록 */
+  .menu { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 6px 14px; counter-reset: g 1; }
+  @media (min-width: 700px) { .menu { grid-template-columns: 1fr 1fr; } }
+  .row {
+    display: grid; grid-template-columns: 34px 64px 1fr; gap: 12px; align-items: center;
+    min-height: 76px; padding: 6px 10px 6px 6px; border-radius: 10px; text-decoration: none;
+    border: 2px solid transparent; transition: transform .08s, background .1s;
+  }
+  .row:hover, .row:focus-visible { background: var(--screen-2); border-color: var(--screen-line); }
+  .row:active { transform: translateY(2px) scale(.99); background: var(--screen-2); }
+  .num { font-family: var(--f-pix); font-size: 15px; color: var(--on-screen-dim); text-align: center; }
+  .row:hover .num, .row:focus-visible .num { color: var(--amber); }
+  .row:hover .num::before, .row:focus-visible .num::before { content: "▶"; font-size: 13px; }
+  .row:hover .num span, .row:focus-visible .num span { display: none; }
+  .row .art { width: 64px; height: 64px; border-radius: 8px; background: var(--tile); display: grid; place-items: center; }
+  .row .art svg { width: 54px; height: 54px; }
+  .row h3 { margin: 0; font-family: var(--f-title); font-weight: 400; font-size: 21px; line-height: 1.2; }
+  .row p { margin: 2px 0 0; font-size: 14px; color: var(--on-screen-dim); line-height: 1.4; }
+
+  /* ===== 조작판 ===== */
+  .deck {
+    position: relative; margin: 0 -4px; background: var(--panel); border: 4px solid var(--plum);
+    border-radius: 6px 6px 18px 18px; padding: 18px 22px 18px;
+    box-shadow: inset 0 -8px 0 var(--panel-dark);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .controls { display: flex; align-items: center; gap: 22px; }
+  .stick { position: relative; width: 70px; height: 70px; }
+  .stick .base { position: absolute; left: 7px; bottom: 0; width: 56px; height: 22px; border-radius: 50%; background: var(--plum); }
+  .stick .rod { position: absolute; left: 31px; bottom: 10px; width: 8px; height: 40px; background: #5a5072; border-radius: 4px; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite; }
+  .stick .ball { position: absolute; left: -12px; top: -22px; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); box-shadow: inset -5px -5px 0 rgba(42,35,64,.25), 0 0 0 3px var(--plum); }
+  @keyframes sway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  .btns { display: flex; gap: 12px; align-items: flex-end; }
+  .ab { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 3px var(--plum), inset 0 -6px 0 rgba(42,35,64,.22); cursor: pointer; transition: transform .06s, box-shadow .06s; }
+  .ab:active { transform: translateY(3px); box-shadow: 0 0 0 3px var(--plum), inset 0 -2px 0 rgba(42,35,64,.22); }
+  .ab.a { background: var(--amber); } .ab.b { background: var(--lilac); margin-bottom: 10px; } .ab.c { background: #fff4dd; }
+  .deck-label { font-family: var(--f-pix); font-size: 13px; color: var(--on-panel); letter-spacing: .08em; }
+
+  /* 동전 넣는 곳 = 피드백 */
+  .coin { display: flex; align-items: center; gap: 12px; }
+  .fblink {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 18px 8px 10px;
+    background: var(--plum); color: #fff4dd; border: 0; border-radius: 12px; cursor: pointer;
+    font-weight: 600; font-size: 16px; box-shadow: 0 4px 0 #120f1e; transition: transform .08s, box-shadow .08s;
+  }
+  .fblink:active { transform: translateY(4px); box-shadow: 0 0 0 #120f1e; }
+  .slot { width: 14px; height: 36px; border-radius: 4px; background: #120f1e; box-shadow: 0 0 0 4px #5a5072; flex: none; position: relative; }
+  .slot::after { content: ""; position: absolute; left: 5px; top: 7px; width: 4px; height: 22px; border-radius: 2px; background: var(--coral); opacity: .9; }
+  .fblink small { display: block; font-family: var(--f-pix); font-size: 12px; font-weight: 400; color: var(--amber); letter-spacing: .06em; }
+  .fblink .lbl { text-align: left; line-height: 1.25; }
+
+  .cab-base {
+    margin: 0 18px; height: 34px; background: var(--side-dark); border: 4px solid var(--plum); border-top: 0;
+    border-radius: 0 0 12px 12px; display: grid; place-items: center;
+    font-family: var(--f-pix); font-size: 12px; color: #fff4dd; letter-spacing: .12em;
+  }
+
+  /* ===== 브랜드 보드 ===== */
+  .board { max-width: 920px; margin: 64px auto 0; }
+  .board > h2 { font-family: var(--f-title); font-weight: 400; font-size: 30px; margin: 0 0 4px; }
+  .board > p.lead { margin: 0 0 22px; color: var(--ink-dim); }
+  .bb { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .tile { background: var(--card); border: 3px solid var(--plum); border-radius: 10px; padding: 16px; box-shadow: 5px 5px 0 var(--plum); min-width: 0; }
+  .tile h3 { margin: 0 0 12px; font-family: var(--f-pix); font-size: 13px; font-weight: 400; letter-spacing: .1em; color: var(--ink-dim); }
+  .w12 { grid-column: span 12; } .w7 { grid-column: span 7; } .w5 { grid-column: span 5; } .w6 { grid-column: span 6; }
+  @media (max-width: 700px) { .w7, .w5, .w6 { grid-column: span 12; } }
+  .logo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .logo-pair { grid-template-columns: 1fr; } }
+  .logo-pair div { border-radius: 8px; padding: 18px 14px; display: grid; place-items: center; }
+  .logo-pair img { width: 100%; height: auto; image-rendering: pixelated; }
+  .icons { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+  .icons figure { margin: 0; text-align: center; font-size: 13px; color: var(--ink-dim); }
+  .icons img { display: block; border-radius: 22.5%; image-rendering: pixelated; margin: 0 auto 6px; box-shadow: 0 2px 6px rgba(42,35,64,.25); }
+  .springboard { background: linear-gradient(160deg, #5f5190, #8a5f72); border-radius: 12px; padding: 16px 20px 10px; display: inline-block; }
+  .springboard figure { color: #fff; font-size: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .og img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .sw div { border-radius: 8px; border: 2px solid var(--plum); overflow: hidden; font-size: 13px; }
+  .sw i { display: block; height: 54px; }
+  .sw span { display: block; padding: 6px 8px; background: var(--card); line-height: 1.35; }
+  .sw code { font-family: var(--f-pix); font-size: 12px; color: var(--ink-dim); }
+  .type p { margin: 0 0 12px; }
+  .type .t1 { font-family: var(--f-title); font-size: 34px; line-height: 1.2; }
+  .type .t2 { font-size: 17px; }
+  .type .t3 { font-family: var(--f-pix); font-size: 18px; letter-spacing: .06em; }
+  .type small { display: block; font-family: var(--f-body); font-size: 13px; color: var(--ink-dim); letter-spacing: 0; }
+  .mascot { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
+  .mascot img { width: 112px; height: 112px; image-rendering: pixelated; }
+  .mascot p { margin: 0 0 6px; font-size: 15px; }
+  .board footer { margin: 26px 0 0; font-size: 13px; color: var(--ink-dim); }
+
+  @media (max-width: 520px) {
+    .cab-top { padding: 10px 10px 0; border-radius: 18px 18px 0 0; }
+    .cab-mid { padding: 12px 10px 16px; }
+    .bezel { padding: 8px; border-radius: 14px; }
+    .screen { padding: 12px 10px 18px; }
+    .hero { grid-template-columns: 104px 1fr; gap: 12px; padding: 12px 10px; }
+    .hero p { font-size: 15px; margin-bottom: 10px; }
+    .press { font-size: 13px; padding: 0 12px; }
+    .deck { padding: 14px; justify-content: center; }
+    .controls { gap: 16px; }
+    .cab-base { margin: 0 10px; font-size: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    
+  }
+</style>
+</head>
+<body>
+<div class="cab">
+  <div class="cab-top">
+    <header class="marquee">
+      <i class="bolt tl"></i><i class="bolt tr"></i><i class="bolt bl"></i><i class="bolt br"></i>
+      <h1><img src="logo.svg" width="640" height="109" alt="쉬엄쉬엄 오락실"></h1>
+      <p class="since">SINCE 2026.11.13.</p>
+    </header>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="seq">
+      <span><span class="st">★</span> 한 판 1~6분, 짧고 굵게</span>
+      <span><span class="st">★</span> 새 게임 「짝꿍 카드」 들어왔어요</span>
+      <span><span class="st">★</span> 쉬엄쉬엄 놀다 가요</span>
+      <span><span class="st">★</span> 아이패드 · 폰 · PC 어디서나</span>
+    </span><span class="seq">
+      <span><span class="st">★</span> 한 판 1~6분, 짧고 굵게</span>
+      <span><span class="st">★</span> 새 게임 「__NEWTITLE__」 들어왔어요</span>
+      <span><span class="st">★</span> 쉬엄쉬엄 놀다 가요</span>
+      <span><span class="st">★</span> 아이패드 · 폰 · PC 어디서나</span>
+    </span></div></div>
+  </div>
+
+  <div class="cab-mid">
+    <div class="bezel">
+      <main class="screen">
+        <div class="hud">
+          <button class="hudbtn" id="meBtn" type="button" aria-label="내 닉네임 꾸벅꾸벅. 닉네임 정보 열기">
+            <span class="tag">1P</span>
+            <span id="meNick">꾸벅꾸벅</span>
+          </button>
+          <button class="hudbtn rank" id="rankBtn" type="button" aria-label="순위표">
+            <span class="tag">HI</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/><path d="M12 14v4M8.5 20.5h7M9.5 18h5"/></svg>
+            <span>순위</span>
+          </button>
+        </div>
+
+        <div class="notice" id="notice" role="status">
+          <img class="who" src="mascot.svg" alt="">
+          <div class="nbody">
+            <p>관리자가 잠시 <b>본업</b> 하러 떠났어요🥲 <b>12월 셋째주</b>에 돌아올게요! 그동안 게임 그대로 즐겨주세요:) 피드백은 언제나 받고 있으니 편하게 알려주세요!</p>
+            <button class="fbbtn" id="fbBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
+          </div>
+          <button type="button" id="noticeClose" aria-label="공지 닫기">×</button>
+        </div>
+
+        <div class="sel-head">
+          <h2>게임 고르기</h2>
+          <span class="hint"><b>9</b> GAMES · 1~6 MIN</span>
+        </div>
+
+        <a class="hero" href="../../games/pair-flip/" aria-label="새 게임 짝꿍 카드 — 외우고, 같은 그림 두 장 찾기">
+          <span class="new" aria-hidden="true">NEW</span>
+          <div class="art" style="--tile: var(--tile-pair)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <g transform="rotate(-10 22 33)">
+            <rect x="8" y="14" width="28" height="38" rx="5" fill="#5f7891"/>
+            <rect x="11.5" y="17.5" width="21" height="31" rx="3" fill="none" stroke="#f4efe4" stroke-opacity=".5" stroke-width="1.3"/>
+            <path d="M22 26 Q23.5 31.5 28 33 Q23.5 34.5 22 40 Q20.5 34.5 16 33 Q20.5 31.5 22 26 Z" fill="#f4efe4" fill-opacity=".55"/>
+          </g>
+          <g transform="rotate(8 42 31)">
+            <rect x="28" y="12" width="28" height="38" rx="5" fill="#fffdf8" stroke="#cfc8b9" stroke-width="1.4"/>
+            <path d="M42 22 A9 9 0 1 1 42 40 A9 9 0 1 1 42 22 Z M42 26.4 A4.6 4.6 0 1 0 42 35.6 A4.6 4.6 0 1 0 42 26.4 Z" fill="#d9644f" fill-rule="evenodd" stroke="#a8432f" stroke-width="1.4"/>
+          </g>
+        </svg></div>
+          <div><h3>짝꿍 카드</h3><p>외우고, 같은 그림 두 장 찾기</p><span class="press" aria-hidden="true">▶ PRESS START</span></div>
+        </a>
+
+        <ol class="menu">
+          <li><a class="row" href="../../games/hungry-bear/" aria-label="폭식 불곰을 찾아라 — 누가 제일 많이 먹었을까?">
+            <span class="num" aria-hidden="true"><span>02</span></span>
+            <div class="art" style="--tile: var(--tile-bear)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="49" width="60" height="11" rx="5.5" fill="#a7c0c4"/>
+          <path d="M8 56 H20 M36 57 H46" stroke="#e9f1f1" stroke-width="1.6" stroke-linecap="round"/>
+          <g stroke="#3a2318" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="15" cy="17" r="6" fill="#9c5a32" stroke-width="1.6"/>
+          <circle cx="41" cy="17" r="6" fill="#9c5a32" stroke-width="1.6"/>
+          <path d="M14 46 Q28 40 42 46 L42 50 L14 50 Z" fill="#9c5a32" stroke-width="1.6"/>
+          <ellipse cx="28" cy="30" rx="16" ry="14" fill="#9c5a32" stroke-width="1.8"/>
+          <path d="M28 4 C31 7 33 10 32 13 C34 12 35 10 35 9 C37 12 36 16 32 17 L24 17 C20 16 19 12 21 9 C21 11 22 12 24 13 C23 10 25 7 28 4 Z" fill="#f2622a" stroke-width="1.2"/>
+          <ellipse cx="28" cy="36" rx="8.5" ry="6" fill="#f0d9b0" stroke-width="1.2"/>
+          <circle cx="21.5" cy="28" r="2.6" fill="#ffcc33" stroke-width="1"/>
+          <circle cx="34.5" cy="28" r="2.6" fill="#ffcc33" stroke-width="1"/>
+          <path d="M23.5 37 Q28 35.8 32.5 37 Q32 42 28 42.4 Q24 42 23.5 37 Z" fill="#5e2420" stroke-width="1"/>
+          <path d="M14 43.5 Q28 48.5 42 43.5 L42 47.5 Q28 52.5 14 47.5 Z" fill="#6f9a8c" stroke-width="1.2"/>
+          <circle cx="16" cy="50" r="5" fill="#9c5a32" stroke-width="1.4"/>
+          <circle cx="40" cy="50" r="5" fill="#9c5a32" stroke-width="1.4"/>
+          </g>
+          <circle cx="16" cy="17" r="3" fill="#e5b088"/><circle cx="40" cy="17" r="3" fill="#e5b088"/>
+          <path d="M28 9 C30 11 31 13 30 16 L26 16 C25 13 26 11 28 9 Z" fill="#ffc533"/>
+          <circle cx="22" cy="28.3" r="1.2" fill="#1e1410"/><circle cx="34" cy="28.3" r="1.2" fill="#1e1410"/>
+          <path d="M16.5 23.6 L26 26.6 L25.8 28.4 L16.8 25.6 Z M39.5 23.6 L30 26.6 L30.2 28.4 L39.2 25.6 Z" fill="#3a2318"/>
+          <path d="M25 32 Q28 30.6 31 32 Q30 34.4 28 34.6 Q26 34.4 25 32 Z" fill="#2b1a14"/>
+          <path d="M24.6 37.1 L25.7 39.6 L26.7 36.8 Z M31.4 37.1 L30.3 39.6 L29.3 36.8 Z" fill="#fffaf0"/>
+          <path d="M13.6 53.2 v2.2 M16 53.8 v2.4 M18.4 53.2 v2.2 M37.6 53.2 v2.2 M40 53.8 v2.4 M42.4 53.2 v2.2" stroke="#fffaf0" stroke-width="1.2" stroke-linecap="round"/>
+          <g transform="translate(51 35) rotate(-58) scale(.42)" stroke="#3a2318" stroke-linejoin="round">
+          <path d="M17 0 L29 -10 L26 0 L29 10 Z" fill="#b4553f" stroke-width="2.6"/>
+          <path d="M-27 0 Q-21 -12 0 -11 Q16 -9 20 0 Q16 9 0 11 Q-21 12 -27 0 Z" fill="#ef8a5f" stroke-width="2.6"/>
+          <path d="M-20 3 Q0 10 18 2 Q0 6 -20 3 Z" fill="#fbd9c2" stroke="none"/>
+          <circle cx="-19" cy="-2.5" r="3" fill="#fffaf0" stroke-width="1.4"/><circle cx="-19.6" cy="-2.5" r="1.5" fill="#3a2318" stroke="none"/>
+          </g>
+          <ellipse cx="54" cy="52" rx="6" ry="1.8" fill="none" stroke="#e9f1f1" stroke-width="1.2"/>
+        </svg></div>
+            <div><h3>폭식 불곰을 찾아라</h3><p>누가 제일 많이 먹었을까?</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/parrot-beat/" aria-label="박자 앵무새 — 듣고 똑같이 톡톡!">
+            <span class="num" aria-hidden="true"><span>03</span></span>
+            <div class="art" style="--tile: var(--tile-parrot)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="50" width="56" height="9" rx="4.5" fill="#dfe6d8"/>
+          <path d="M16 46 Q9 52 8 57 Q12 56 18 50 Z" fill="#5d9170"/>
+          <path d="M26 21 C33 21 39 30 39 37 C39 45 33 51 26 51 C19 51 13 45 13 37 C13 30 19 21 26 21 Z" fill="#93c19f" stroke="#5d9170" stroke-width="1.6"/>
+          <ellipse cx="26" cy="42" rx="8" ry="7" fill="#e9f3e9"/>
+          <path d="M26 21 q-1 -5 3 -5 q3 .5 1 3" fill="none" stroke="#5d9170" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="22" cy="32" r="1.4" fill="#2a2d36"/><circle cx="30" cy="32" r="1.4" fill="#2a2d36"/>
+          <circle cx="19" cy="36" r="2" fill="#f0b4a8" opacity=".55"/><circle cx="33" cy="36" r="2" fill="#f0b4a8" opacity=".55"/>
+          <path d="M23.6 34 Q26 32 28.4 34 Q28 38 25.2 38.6 Q26.2 36.2 23.6 34 Z" fill="#e8bf73"/>
+          <rect x="29" y="45" width="18" height="6" rx="2" fill="#c98d68" stroke="#9a6647" stroke-width="1"/>
+          <ellipse cx="38" cy="45" rx="9" ry="2.6" fill="#f6efe2" stroke="#9a6647" stroke-width="1"/>
+          <path d="M48.5 37.5 A5 5 0 0 1 48.5 44.5 M51.5 34.5 A9 9 0 0 1 51.5 47.5" fill="none" stroke="#3f7752" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+          <circle cx="44" cy="18" r="4" fill="#c9694a"/>
+          <rect x="49.9" y="12.9" width="4.2" height="4.2" rx=".8" transform="rotate(45 52 15)" fill="#4b958f"/>
+          <circle cx="58" cy="18" r="4" fill="#c9694a"/>
+        </svg></div>
+            <div><h3>박자 앵무새</h3><p>듣고 똑같이 톡톡!</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/poop-rain/" aria-label="똥비 피하기 — 똥은 피하고 별사탕은 줍기!">
+            <span class="num" aria-hidden="true"><span>04</span></span>
+            <div class="art" style="--tile: var(--tile-poop)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><g id="poopRainShape"><ellipse cx="0" cy="-3.4" rx="10" ry="3.4"/><ellipse cx="0" cy="-8.4" rx="7.6" ry="3"/><ellipse cx="0" cy="-12.6" rx="5" ry="2.6"/><path d="M-2.6 -14 Q-2 -17.2 0.8 -18.2 Q2.6 -18.6 1.8 -16.8 Q1.4 -15.4 2.8 -14 Z"/></g></defs>
+          <rect x="4" y="50" width="56" height="9" rx="4.5" fill="#dbe3d1"/>
+          <ellipse cx="17" cy="52.4" rx="7" ry="1.9" fill="#5c4a38" opacity=".2"/>
+          <ellipse cx="47" cy="52.4" rx="4.6" ry="1.4" fill="#5c4a38" opacity=".14"/>
+          <g transform="translate(17 30)">
+            <use href="#poopRainShape" fill="#8a6244" stroke="#8a6244" stroke-width="2.4" stroke-linejoin="round"/>
+            <use href="#poopRainShape" fill="#a87a55"/>
+            <path d="M-6.8 -6 Q0 -4.8 6.8 -6 M-4.4 -10.6 Q0 -9.6 4.4 -10.6" fill="none" stroke="#8a6244" stroke-width="1" opacity=".5"/>
+            <ellipse cx="-3.4" cy="-9" rx="1.4" ry=".7" transform="rotate(-17 -3.4 -9)" fill="#fff" opacity=".35"/>
+          </g>
+          <g transform="translate(47 21) scale(.68)">
+            <use href="#poopRainShape" fill="#8a6244" stroke="#8a6244" stroke-width="3" stroke-linejoin="round"/>
+            <use href="#poopRainShape" fill="#a87a55"/>
+          </g>
+          <rect x="27" y="40" width="11" height="10.5" rx="4.4" fill="#86c3b0" stroke="#c7a283" stroke-width="1.2"/>
+          <circle cx="32.5" cy="34.6" r="6.4" fill="#f3d9c1" stroke="#c7a283" stroke-width="1.2"/>
+          <path d="M26 34.6 A6.5 6.5 0 0 1 39 34.6 Q35 32.8 32 33.2 Q28.6 33.8 26 34.6 Z" fill="#6b5444"/>
+          <circle cx="30.4" cy="36" r=".9" fill="#3a2f28"/><circle cx="34.6" cy="36" r=".9" fill="#3a2f28"/>
+          <path d="M41 41.5 h4.5 M42 45.5 h3" stroke="#9aa3ad" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M24.6 27.6 q1.8 2.6 0 3.6 q-1.8 -1 0 -3.6 Z" fill="#8fbfe0"/>
+        </svg></div>
+            <div><h3>똥비 피하기</h3><p>똥은 피하고 별사탕은 줍기!</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/bungeo-snowfight/" aria-label="붕어빵 눈싸움 — 붕어빵 던져 눈밭 땅따먹기">
+            <span class="num" aria-hidden="true"><span>05</span></span>
+            <div class="art" style="--tile: var(--tile-bungeo)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><path id="bungeoFish" d="M48 0C48-17 33-27 12-27C-8-27-22-19-30-8Q-38-16-45-20Q-50-21-48-15Q-42 0-48 15Q-50 21-45 20Q-38 16-30 8C-22 19-8 27 12 27C33 27 48 17 48 0Z"/></defs>
+          <rect x="6" y="36" width="26" height="22" rx="5" fill="#6f96c9"/>
+          <rect x="32" y="36" width="26" height="22" rx="5" fill="#ebb2c0"/>
+          <rect x="27" y="36" width="10" height="22" fill="#eef2f6"/>
+          <path d="M10 54 L19 40 M17.5 54 L26 40" stroke="#5f86ba" stroke-width="1.6" stroke-linecap="round"/>
+          <g fill="#d495a6"><circle cx="41" cy="41" r="1.5"/><circle cx="54" cy="41" r="1.5"/><circle cx="41" cy="53.5" r="1.5"/><circle cx="54" cy="53.5" r="1.5"/></g>
+          <path d="M13 32 Q22 8 37 13" fill="none" stroke="#8a93a3" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 5.5"/>
+          <g transform="translate(46 17) rotate(22)">
+            <use href="#bungeoFish" transform="scale(.28)" fill="#9a6442" stroke="#5e3a24" stroke-width="4"/>
+            <ellipse cx="-1" cy="0" rx="4.2" ry="2.3" fill="#5a2b2b" opacity=".55"/>
+          </g>
+          <g transform="translate(46 47.5) rotate(-12)">
+            <use href="#bungeoFish" transform="scale(.2)" fill="#e6bd68" stroke="#9c7425" stroke-width="5.2"/>
+            <ellipse cx="-.5" cy="0" rx="2.7" ry="1.4" fill="#fff4d2"/>
+          </g>
+        </svg></div>
+            <div><h3>붕어빵 눈싸움</h3><p>붕어빵 던져 눈밭 땅따먹기</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/mole-pop/" aria-label="두더지 뿅뿅 — 쏙 올라오는 두더지를 톡!">
+            <span class="num" aria-hidden="true"><span>06</span></span>
+            <div class="art" style="--tile: var(--tile-mole)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><clipPath id="molePopClip"><rect x="0" y="0" width="64" height="47"/><ellipse cx="32" cy="47" rx="17" ry="5"/></clipPath></defs>
+          <ellipse cx="32" cy="50" rx="27" ry="9" fill="#e3d3bb" stroke="#bfa98b" stroke-width="1.4"/>
+          <ellipse cx="32" cy="47" rx="17" ry="5" fill="#9c8670"/>
+          <g clip-path="url(#molePopClip)">
+            <rect x="19" y="14" width="26" height="40" rx="13" fill="#c4ab93" stroke="#8f765f" stroke-width="1.4"/>
+            <circle cx="27.5" cy="27" r="1.9" fill="#3a2f28"/><circle cx="36.5" cy="27" r="1.9" fill="#3a2f28"/>
+            <ellipse cx="32" cy="32.5" rx="2.8" ry="2" fill="#c98a83"/>
+            <ellipse cx="24.5" cy="45" rx="4" ry="2.4" fill="#d8c2ab" stroke="#8f765f" stroke-width="1.2"/>
+            <ellipse cx="39.5" cy="45" rx="4" ry="2.4" fill="#d8c2ab" stroke="#8f765f" stroke-width="1.2"/>
+          </g>
+          <path d="M51 7 L52.6 11.9 L57.5 13.5 L52.6 15.1 L51 20 L49.4 15.1 L44.5 13.5 L49.4 11.9 Z" fill="#f2c75c"/>
+          <path d="M10 18 L10.9 20.6 L13.5 21.5 L10.9 22.4 L10 25 L9.1 22.4 L6.5 21.5 L9.1 20.6 Z" fill="#f2c75c" opacity=".7"/>
+        </svg></div>
+            <div><h3>두더지 뿅뿅</h3><p>쏙 올라오는 두더지를 톡!</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/bunny-ten/" aria-label="개구리 텐 — 합이 10이 되게 묶는 숫자 퍼즐">
+            <span class="num" aria-hidden="true"><span>07</span></span>
+            <div class="art" style="--tile: var(--tile-bunny)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="7" y="10" width="50" height="48" rx="9" fill="#1f6fc4" fill-opacity=".12" stroke="#1f6fc4" stroke-width="2.5"/>
+          <g fill="none" stroke="#7f9a8b" stroke-width="3.2">
+            <ellipse cx="20.5" cy="50.25" rx="5" ry="2.25"/><ellipse cx="43.5" cy="50.25" rx="5" ry="2.25"/>
+            <circle cx="20.5" cy="24" r="6.5"/><circle cx="43.5" cy="24" r="6.5"/>
+            <ellipse cx="32" cy="37" rx="20" ry="14"/>
+          </g>
+          <g fill="#d4e7bb">
+            <ellipse cx="20.5" cy="50.25" rx="5" ry="2.25"/><ellipse cx="43.5" cy="50.25" rx="5" ry="2.25"/>
+            <circle cx="20.5" cy="24" r="6.5"/><circle cx="43.5" cy="24" r="6.5"/>
+            <ellipse cx="32" cy="37" rx="20" ry="14"/>
+          </g>
+          <path d="M24.5 33 L27 31 L27 43" fill="none" stroke="#1b2e26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="35.5" cy="37" rx="3.8" ry="5.6" fill="none" stroke="#1b2e26" stroke-width="3.4"/>
+        </svg></div>
+            <div><h3>개구리 텐</h3><p>합이 10이 되게 묶는 숫자 퍼즐</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/snake-garden/" aria-label="뱀 정원 — 열매 먹고 길어지는 뱀">
+            <span class="num" aria-hidden="true"><span>08</span></span>
+            <div class="art" style="--tile: var(--tile-snake)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 50 C 12 38, 30 40, 30 30 S 46 18, 46 14" fill="none" stroke="#3f9d5a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M8 54 L12 50" stroke="#3f9d5a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="16" cy="43" r="1.8" fill="#8fd19e"/>
+          <circle cx="27" cy="35" r="1.8" fill="#8fd19e"/>
+          <circle cx="36" cy="25" r="1.8" fill="#8fd19e"/>
+          <circle cx="47" cy="13" r="7" fill="#2f8049"/>
+          <circle cx="44.5" cy="10.5" r="2.2" fill="#fff"/>
+          <circle cx="50" cy="12" r="2.2" fill="#fff"/>
+          <circle cx="45" cy="10" r="1.1" fill="#1f2430"/>
+          <circle cx="50.6" cy="11.6" r="1.1" fill="#1f2430"/>
+          <path d="M53 8 l3 -2 m-3 2 l3.4 0.6" fill="none" stroke="#e4572e" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="50" cy="46" r="6" fill="#e0374f"/>
+          <circle cx="48" cy="46" r="0.9" fill="#ffd6dc"/>
+          <circle cx="52" cy="46.5" r="0.9" fill="#ffd6dc"/>
+          <circle cx="50" cy="49" r="0.9" fill="#ffd6dc"/>
+          <circle cx="47.6" cy="43.6" r="1.5" fill="#fff" opacity=".5"/>
+          <ellipse cx="47.8" cy="39.6" rx="2.6" ry="1.3" transform="rotate(-25 47.8 39.6)" fill="#3f9d5a"/>
+          <ellipse cx="52.2" cy="39.6" rx="2.6" ry="1.3" transform="rotate(25 52.2 39.6)" fill="#3f9d5a"/>
+        </svg></div>
+            <div><h3>뱀 정원</h3><p>열매 먹고 길어지는 뱀</p></div>
+          </a></li>
+          <li><a class="row" href="../../games/block-stack/" aria-label="블록 스택 — 블록 쌓아 줄 지우는 퍼즐">
+            <span class="num" aria-hidden="true"><span>09</span></span>
+            <div class="art" style="--tile: var(--tile-block)"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <g>
+            <rect x="8" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="20" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="32" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="44" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="8" y="34" width="11" height="11" rx="2.5" fill="#f2b134"/>
+            <rect x="20" y="34" width="11" height="11" rx="2.5" fill="#f2b134"/>
+            <rect x="8" y="22" width="11" height="11" rx="2.5" fill="#f2b134"/>
+            <rect x="20" y="22" width="11" height="11" rx="2.5" fill="#f2b134"/>
+            <rect x="32" y="34" width="11" height="11" rx="2.5" fill="#8e6fd8"/>
+            <rect x="44" y="34" width="11" height="11" rx="2.5" fill="#e88a3a"/>
+            <rect x="44" y="22" width="11" height="11" rx="2.5" fill="#e88a3a"/>
+            <rect x="26" y="4" width="11" height="11" rx="2.5" fill="#e4572e"/>
+            <rect x="38" y="4" width="11" height="11" rx="2.5" fill="#e4572e"/>
+          </g>
+          <g fill="#fff" opacity=".35">
+            <rect x="10" y="48" width="7" height="2" rx="1"/><rect x="22" y="48" width="7" height="2" rx="1"/>
+            <rect x="34" y="48" width="7" height="2" rx="1"/><rect x="46" y="48" width="7" height="2" rx="1"/>
+            <rect x="10" y="36" width="7" height="2" rx="1"/><rect x="22" y="36" width="7" height="2" rx="1"/>
+            <rect x="10" y="24" width="7" height="2" rx="1"/><rect x="22" y="24" width="7" height="2" rx="1"/>
+            <rect x="34" y="36" width="7" height="2" rx="1"/><rect x="46" y="36" width="7" height="2" rx="1"/>
+            <rect x="46" y="24" width="7" height="2" rx="1"/>
+            <rect x="28" y="6" width="7" height="2" rx="1"/><rect x="40" y="6" width="7" height="2" rx="1"/>
+          </g>
+          <line x1="37.5" y1="17" x2="37.5" y2="21" stroke="#e4572e" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+        </svg></div>
+            <div><h3>블록 스택</h3><p>블록 쌓아 줄 지우는 퍼즐</p></div>
+          </a></li>
+        </ol>
+      </main>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="controls" aria-hidden="true">
+      <div class="stick"><div class="base"></div><div class="rod"><div class="ball"></div></div></div>
+      <div class="btns"><span class="ab a"></span><span class="ab b"></span><span class="ab c"></span></div>
+      <span class="deck-label">1P START</span>
+    </div>
+    <div class="coin">
+      <button class="fblink" id="fbLink" type="button">
+        <span class="slot" aria-hidden="true"></span>
+        <span class="lbl"><small>INSERT COIN</small>피드백 보내기</span>
+      </button>
+    </div>
+  </div>
+  <div class="cab-base">쉬엄쉬엄 오락실 · SINCE 2026.11.13.</div>
+</div>
+
+<!-- ===== 브랜드 보드 (시안 확인용) ===== -->
+<section class="board" aria-labelledby="bbTitle">
+  <h2 id="bbTitle">브랜드 보드 — 시안 A 「레트로 오락기」</h2>
+  <p class="lead">동네 오락기 한 대를 연보라 오락실에 세웠어요. 마스코트는 하품하는 동전 「꾸벅이」.</p>
+  <div class="bb">
+    <div class="tile w12">
+      <h3>LOGO</h3>
+      <div class="logo-pair">
+        <div style="background:#ebe5f5"><img src="logo.svg" alt="로고 (연보라 바탕)"></div>
+        <div style="background:#2b2643"><img src="logo.svg" alt="로고 (짙은 화면 바탕)"></div>
+      </div>
+    </div>
+    <div class="tile w5">
+      <h3>HOME ICON · 쉬오</h3>
+      <div class="icons">
+        <figure><img src="icon-180.png" width="120" height="120" alt="쉬오 아이콘 120">120</figure>
+        <figure><img src="icon-180.png" width="60" height="60" alt="쉬오 아이콘 60">60</figure>
+        <figure><img src="icon-180.png" width="40" height="40" alt="쉬오 아이콘 40">40</figure>
+      </div>
+      <div class="springboard" style="margin-top:14px">
+        <div class="icons"><figure><img src="icon-180.png" width="68" height="68" alt="">쉬오</figure></div>
+      </div>
+    </div>
+    <div class="tile w7 mascot">
+      <img src="mascot.svg" alt="마스코트 꾸벅이">
+      <div>
+        <h3>MASCOT · 꾸벅이</h3>
+        <p>오락기에 들어가기 전에 꾸벅 졸다 하품하는 동전. 쉬엄쉬엄의 「쉼」 담당.</p>
+        <p style="color:var(--ink-dim)">16×16 도트. 로고 맨 앞, 아이콘 주인공, 공지창 말풍선 얼굴로 씁니다.</p>
+      </div>
+    </div>
+    <div class="tile w12 og">
+      <h3>LINK PREVIEW · 1200×630</h3>
+      <img src="og.png" width="1200" height="630" alt="링크 미리보기 카드">
+    </div>
+    <div class="tile w7">
+      <h3>COLOR</h3>
+      <div class="sw">
+        <div><i style="background:#ebe5f5"></i><span>연보라 바탕<br><code>#EBE5F5</code></span></div>
+        <div><i style="background:#e0705a"></i><span>오락기 코랄<br><code>#E0705A</code></span></div>
+        <div><i style="background:#f6d983"></i><span>간판 노랑<br><code>#F6D983</code></span></div>
+        <div><i style="background:#93d1b9"></i><span>조작판 민트<br><code>#93D1B9</code></span></div>
+        <div><i style="background:#2b2643"></i><span>화면 자두<br><code>#2B2643</code></span></div>
+        <div><i style="background:#fff4dd"></i><span>글자 우유<br><code>#FFF4DD</code></span></div>
+      </div>
+    </div>
+    <div class="tile w5 type">
+      <h3>TYPE</h3>
+      <p class="t1">게임 고르기<small>제목 · Black Han Sans</small></p>
+      <p class="t2">듣고 똑같이 톡톡! 한 판 1~6분<small>본문 · IBM Plex Sans KR</small></p>
+      <p class="t3">NEW · 1P · HI-SCORE<small>표지 · Silkscreen (영문·숫자만)</small></p>
+      <p style="margin:0"><small>로고 글자는 11×12 도트로 직접 그림 (글꼴 아님)</small></p>
+    </div>
+  </div>
+  <footer>시안 A · 쉬엄쉬엄 오락실 디자인실 · 링크 미리보기·아이콘은 이 폴더의 og.png · icon-180.png</footer>
+</section>
+
+<script>
+  document.getElementById('noticeClose').addEventListener('click', function () { document.getElementById('notice').hidden = true; });
+</script>
+</body>
+</html>
