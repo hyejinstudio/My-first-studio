@@ -12,7 +12,7 @@
       wallTop: '#f6dcc2', wallBot: '#f4e6d4', tile: '#dfe7de', tileLine: '#c4cfc3',
       counter: '#ece3d4', counterEdge: '#7a6656', cabinet: '#a3b6a9', cabinetEdge: '#5f7568', knob: '#5f7568',
       steel: '#c5ced5', steelEdge: '#58636e', basin: '#97a4ae',
-      water: '#5fb2e2', waterCore: '#e2f5fd', waterEdge: '#2f7fb4', waterGhost: '#7d8996',
+      water: '#5fb2e2', waterCore: '#e2f5fd', waterEdge: '#2f7fb4', waterGhost: '#6f7a87',
       floor: '#dcb98f', floorAlt: '#d4ae83', seam: '#bb9168', stepSeam: '#8a6340', nail: '#7b5a3c', kitchenFloor: '#e3d3bd', kitchenSeam: '#cdb99e',
       sky1: '#eea27a', sky2: '#f9dcb6', frame: '#8a6a52', mat: '#b8c6d4', matEdge: '#7b8ca1',
       hair: '#3a2e2c', skin: '#efc4a2', blouse: '#7a988b', blouseEdge: '#3d564b', apron: '#f3eadb', apronEdge: '#8a7560',
@@ -35,7 +35,7 @@
       sky1: '#1f2747', sky2: '#463a66', frame: '#b8977b', mat: '#3d4a5c', matEdge: '#9fb0c6',
       hair: '#1f1918', skin: '#e3b896', blouse: '#6e8d80', blouseEdge: '#cfe2d8', apron: '#dacfbd', apronEdge: '#f2e6d2',
       string: '#df8f74', pants: '#3a3e52', line: '#eadccf',
-      body: '#f7efdd', edge: '#2b231d', nori: '#34426c', blush: '#ef9a82', eye: '#231c18',
+      body: '#f7efdd', edge: '#d3c2ad', nori: '#34426c', blush: '#ef9a82', eye: '#231c18',
       table: '#7a5536', tableTop: '#906744', tableEdge: '#dcb790', cushion: '#a65a48', cushionEdge: '#e7a38f',
       bowl: '#dbe1e6', bowlRim: '#7ea3cf', rice: '#fbf6ea', riceEdge: '#b9ae99', steam: 'rgba(255,255,255,.45)',
       book: '#5fa3a4', bookPage: '#efe8da', plane: '#f4f4f4', planeEdge: '#c9d1d9', spoon: '#c4ccd4',
@@ -66,8 +66,8 @@
     var planeX = sc.x + sc.w * (land ? 0.12 : 0.13);
     var step = (seatX - planeX) / 3;
     var actorY = floorY + floorH * 0.50;
-    var M = Math.min(Math.max(S * 2.9, land ? 0 : sc.w * 0.5), wallH * 0.86);   // 엄마 키 (폰 세로에서도 화면 폭 절반 이상)
-    var momX = Math.min(sc.x + sc.w * (land ? 0.78 : 0.76), sc.x + sc.w - M * 0.66);   // 수도 손잡이가 화면 밖으로 안 나가게
+    var M = Math.min(land ? S * 2.9 : Math.max(S * 3.1, sc.w < 500 ? sc.w * 0.5 : 0), wallH * 0.80);   // 엄마 키 (폰 세로는 화면 폭 절반)
+    var momX = Math.min(sc.x + sc.w * (land ? 0.78 : 0.76), sc.x + sc.w - M * 0.74);   // 수도 손잡이가 화면 밖으로 안 나가게
     var counterTop = floorY - M * 0.44;
     var faucetX = momX + M * 0.40;                         // 물줄기 x
     var spoutY = counterTop - M * 0.46;
