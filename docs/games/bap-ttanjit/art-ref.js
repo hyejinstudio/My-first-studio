@@ -58,7 +58,7 @@
       cards = { x: 0, y: SH - ch, w: SW, h: ch, dir: 'row' };
       sc = { x: 0, y: 0, w: SW, h: SH - ch - 8 };
     }
-    var S = clamp(Math.min(sc.w * (land ? 0.075 : 0.105), sc.h * 0.14), 34, 92);
+    var S = clamp(land ? Math.min(sc.w * 0.075, sc.h * 0.14) : Math.min(sc.w * 0.12, sc.h * 0.13), 34, 96);
     var wallH = Math.round(sc.h * (land ? 0.58 : 0.54));
     var floorY = sc.y + wallH;
     var floorH = sc.h - wallH;
@@ -66,17 +66,17 @@
     var planeX = sc.x + sc.w * (land ? 0.12 : 0.13);
     var step = (seatX - planeX) / 3;
     var actorY = floorY + floorH * 0.50;
-    var M = Math.min(S * 2.9, wallH * 0.86);              // 엄마 키
-    var momX = sc.x + sc.w * (land ? 0.78 : 0.76);
+    var M = Math.min(Math.max(S * 2.9, land ? 0 : sc.w * 0.5), wallH * 0.86);   // 엄마 키 (폰 세로에서도 화면 폭 절반 이상)
+    var momX = Math.min(sc.x + sc.w * (land ? 0.78 : 0.76), sc.x + sc.w - M * 0.66);   // 수도 손잡이가 화면 밖으로 안 나가게
     var counterTop = floorY - M * 0.44;
     var faucetX = momX + M * 0.40;                         // 물줄기 x
-    var spoutY = counterTop - M * 0.40;
+    var spoutY = counterTop - M * 0.46;
     var basinY = counterTop + 2;
     return {
       land: land, low: low, SW: SW, SH: SH, cards: cards, sc: sc, S: S, wallH: wallH, floorY: floorY, floorH: floorH,
       seatX: seatX, planeX: planeX, comicX: seatX - step, step: step, actorY: actorY,
       M: M, momX: momX, counterTop: counterTop, faucetX: faucetX, spoutY: spoutY, basinY: basinY,
-      streamW: clamp(S * 0.22, 9, 20),
+      streamW: clamp(S * 0.28, 12, 26),
       dishX: momX - M * 0.50, tableX: seatX + S * 0.95
     };
   }
@@ -203,6 +203,9 @@
       }
       return;
     }
+    if (st.water === 'off') {                          // 돌아봄 이후: 빈 자리 점선만
+      ctx.save(); ctx.strokeStyle = P.waterGhost; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); rr(ctx, x - w / 2, y0, w, h, w / 2); ctx.stroke(); ctx.restore(); return;
+    }
     // 끊김: 마지막 물기둥이 떨어져 내림 + 빈 자리 유령 점선 + 주둥이 고리
     var ct = st.cutT || 0;
     ctx.save();
@@ -252,6 +255,38 @@
     if (n === 0) {                   // 마지막 그릇 = 받침이 비어 있음(점선 동그라미)
       ctx.strokeStyle = P.muted; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
       ell(ctx, x, y - 3, w * 0.5, h * 0.35); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+
+  /* ---------- 큰 그릇 산 (판 전체 시계, 벽 선반 오른쪽 위) + 건조대 ---------- */
+  // frac: 남은 비율 1 → 0 (t/120). 접시 옆모습을 피라미드로 쌓고 위에서부터 사라짐. 저대비(장식급).
+  function drawMountain(ctx, L, P, frac) {
+    var s = L.sc, shelfY = L.spoutY - L.M * 0.34, x1 = s.x + s.w - 10, x0 = Math.max(L.faucetX + L.M * 0.05, x1 - L.M * 0.62);
+    ctx.fillStyle = P.frame; ctx.fillRect(x0 - 6, shelfY, x1 - x0 + 12, 5);
+    var pw = (x1 - x0) / 4, ph = Math.max(4, L.S * 0.07), rows = 4, total = 0, i, r;
+    for (r = 0; r < rows; r++) total += rows - r;
+    var left = Math.round(total * frac), n = 0;
+    for (r = 0; r < rows; r++) {
+      var cnt = rows - r;
+      for (var c = 0; c < cnt; c++) {
+        for (var h = 0; h < 3; h++) {           // 칸마다 접시 3장
+          n++; if (n > left * 3) return;
+          var px = x0 + pw * (r / 2 + c) + pw / 2, py = shelfY - (r * 3 + h + 1) * ph;
+          ctx.fillStyle = P.bowl; ctx.strokeStyle = P.bowlRim; ctx.globalAlpha = 0.75; ctx.lineWidth = 1.2;
+          ell(ctx, px, py + ph / 2, pw * 0.46, ph * 0.45); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      }
+    }
+  }
+  function drawRack(ctx, L, P, n) {          // 씻은 그릇 건조대 (수도 오른쪽)
+    var x = L.faucetX + L.M * 0.30, y = L.counterTop - 6, w = L.M * 0.22, h = L.S * 0.34;
+    if (x + w / 2 > L.sc.x + L.sc.w - 4) return;
+    ctx.strokeStyle = P.steelEdge; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y);
+    for (var i = 0; i <= 4; i++) { ctx.moveTo(x - w / 2 + i * w / 4, y); ctx.lineTo(x - w / 2 + i * w / 4, y - h); }
+    ctx.stroke();
+    for (var k = 0; k < Math.min(n, 4); k++) {   // 세워 둔 그릇 = 납작한 타원
+      ctx.fillStyle = P.bowl; ctx.strokeStyle = P.bowlRim; ell(ctx, x - w / 2 + (k + 0.5) * w / 4, y - h * 0.55, w * 0.07, h * 0.5); ctx.fill(); ctx.stroke();
     }
   }
 
@@ -368,7 +403,7 @@
     if (pose === 'shock') { sx = 0.88; sy = 1.18; }
     if (pose === 'drum' || pose === 'plane') rot = Math.sin(t / 180) * 0.08;   // 딴짓 중 좌우 흔들
     if (pose === 'run') { rot = (o.dir || -1) * -0.16; lift = Math.abs(Math.sin(t / 70)) * S * 0.06; }
-    if (pose === 'lie') rot = -Math.PI / 2 * 0.92;
+    if (pose === 'lie') rot = Math.PI / 2 * 0.92;
     if (pose === 'land') { sx = 1.12; sy = 0.88; }
     ctx.translate(0, -lift); ctx.rotate(rot); ctx.scale(sx, sy);
     var lw = Math.max(1.6, S * 0.04), limb = o.ghost ? P.ghost : P.edge;
@@ -379,7 +414,10 @@
       var ph = Math.sin(t / 70);
       ctx.beginPath(); ctx.moveTo(-S * 0.12, -S * 0.04); ctx.lineTo(-S * 0.12 - ph * S * 0.18, S * 0.16);
       ctx.moveTo(S * 0.12, -S * 0.04); ctx.lineTo(S * 0.12 + ph * S * 0.18, S * 0.16); ctx.stroke();
-    } else if (pose !== 'lie') {
+    } else if (pose === 'lie') {                // 엎드려 다리 까딱 (화면 왼쪽 위로)
+      var kk = Math.sin(t / 220) * S * 0.08;
+      ctx.beginPath(); ctx.moveTo(-S * 0.10, S * 0.02); ctx.lineTo(-S * 0.34 + kk, S * 0.16); ctx.moveTo(S * 0.06, S * 0.02); ctx.lineTo(-S * 0.22 - kk, S * 0.2); ctx.stroke();
+    } else {
       ctx.beginPath(); ctx.moveTo(-S * 0.16, -S * 0.02); ctx.lineTo(-S * 0.2, S * 0.10); ctx.moveTo(S * 0.16, -S * 0.02); ctx.lineTo(S * 0.2, S * 0.10); ctx.stroke();
     }
     // ① 몸
@@ -516,8 +554,8 @@
     for (var i = 1; i <= n; i++) {
       var x = fromX + dir * i * L.step / 2, off = (i % 2) ? -S * 0.05 : S * 0.05;
       ctx.globalAlpha = ghost ? 0.6 : 1;
-      ell(ctx, x, y + off, S * 0.07, S * 0.04, 0); ctx.fill();
-      ell(ctx, x + dir * S * 0.07, y + off, S * 0.035, S * 0.03, 0); ctx.fill();
+      ell(ctx, x, y + off, S * 0.11, S * 0.06, 0); ctx.fill();
+      ell(ctx, x + dir * S * 0.13, y + off, S * 0.05, S * 0.045, 0); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -541,6 +579,14 @@
     ctx.beginPath(); ctx.moveTo(-s * 0.09, 0); ctx.arc(0, s * 0.02, s * 0.09, Math.PI, 0); ctx.lineTo(s * 0.09, s * 0.46);
     ctx.lineTo(s * 0.28, s * 0.42); ctx.quadraticCurveTo(s * 0.38, s * 0.48, s * 0.34, s * 0.74); ctx.lineTo(s * 0.24, s * 0.98); ctx.lineTo(-s * 0.16, s * 0.98); ctx.lineTo(-s * 0.26, s * 0.60); ctx.lineTo(-s * 0.09, s * 0.52); ctx.closePath();
     ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+
+  // 복귀 "누르는 자리": 밥상 앞 바닥의 은은한 점선 타원(항상), 손 힌트가 여기를 톡톡
+  function drawTapSpot(ctx, L, P, strong) {
+    var x = L.seatX + L.S * 0.4, y = L.sc.y + L.sc.h - L.floorH * 0.20, rx = Math.max(44, L.S * 1.0), ry = Math.max(22, L.floorH * 0.12);
+    ctx.strokeStyle = P.ink; ctx.globalAlpha = strong ? 0.45 : 0.16; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
+    ell(ctx, x, y, rx, ry); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    return { x: x, y: y };
   }
 
   /* ---------- 걸림 리플레이 오버레이 ---------- */
@@ -574,6 +620,14 @@
     ctx.restore(); ctx.globalAlpha = 1;
     pin(gx0, true);
     if (rp.actual != null) pin(gx1, false);
+    if (rp.late != null) {                      // 유형 C: 늦음 숫자 (빗금 위 가운데, 스톱워치 + 0.42)
+      var mx = (gx0 + gx1) / 2, my = y0 + bh + 16, txt = rp.late;
+      ctx.font = '800 16px CactusDigits, system-ui, sans-serif';
+      var tw = ctx.measureText(txt).width, w = tw + 34;
+      ctx.fillStyle = P.panel; ctx.strokeStyle = P.warn; ctx.lineWidth = 2; rr(ctx, mx - w / 2, my - 13, w, 26, 13); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = P.warn; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(mx - w / 2 + 14, my + 1, 6, 0, 7); ctx.moveTo(mx - w / 2 + 14, my + 1); ctx.lineTo(mx - w / 2 + 14, my - 3); ctx.moveTo(mx - w / 2 + 12, my - 8); ctx.lineTo(mx - w / 2 + 16, my - 8); ctx.stroke();
+      ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, mx - w / 2 + 25, my + 1);
+    }
     // 진행 커서
     var cx = px(a + (b - a) * prog);
     ctx.strokeStyle = P.ink; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, y0 + 6); ctx.lineTo(cx, y0 + bh - 6); ctx.stroke(); ctx.globalAlpha = 1;
@@ -592,7 +646,7 @@
 
   G.BapArt = {
     PAL: PAL, layout: layout, drawRoom: drawRoom, drawCounter: drawCounter, drawFaucet: drawFaucet, drawStream: drawStream,
-    drawCutBadge: drawCutBadge, drawDishes: drawDishes, drawMom: drawMom, drawBap: drawBap, drawBapHands: drawBapHands,
+    drawCutBadge: drawCutBadge, drawMountain: drawMountain, drawRack: drawRack, drawTapSpot: drawTapSpot, drawDishes: drawDishes, drawMom: drawMom, drawBap: drawBap, drawBapHands: drawBapHands,
     drawTable: drawTable, drawToy: drawToy, drawFootprints: drawFootprints, drawRiskPill: drawRiskPill, drawFinger: drawFinger,
     drawReplayBar: drawReplayBar, handsIcon: handsIcon, eyesIcon: eyesIcon, dropIcon: dropIcon, bowlShape: bowlShape, spoon: spoon
   };
