@@ -246,10 +246,11 @@ const Sound = (function () {
       tone('sine', 190, 120, t, 0.08, 0.07, 0.003);
       tone('sine', 2900, 0, t + 0.05, 0.035, 0.02, 0.001);
     },
-    // 밥 한 숟갈 '냠'(앉아 있을 때 1초에 1번 — 자주 나므로 작고 짧게, 음높이가 조금씩 다름)
+    // 밥 한 숟갈 '냠'. 게임은 숟갈마다(1초에 1번) 불러도 된다 — 시끄럽지 않게 모듈이 2.9초에 1번만 낸다
+    //   (= 계속 앉아 있으면 3숟갈마다 1번, 잠깐 앉아 첫 숟갈이면 바로 남). 작고 짧게, 음높이가 조금씩 다름
     //   숟가락 '틱' + triangle 음절 n→a→m(로우패스 350→1500→300Hz). 노이즈 '덥석'이 없어 「폭식 불곰」 eat과 다르다
     eat: function (t) {
-      if (throttled('eat', t, 0.3)) return;
+      if (throttled('eat', t, 2.9)) return;
       var r = rnd(0.94, 1.08);
       tone('sine', 2650 * r, 0, t, 0.025, 0.012, 0.001);
       syll(t + 0.03, 0.2, 0.04, 300 * r, 340 * r, [[0, 350], [0.35, 1500], [0.75, 900], [1, 300]], 2.5);
@@ -286,11 +287,11 @@ const Sound = (function () {
       if (throttled('look', t, 0.5)) return;
       syll(t, 0.42, 0.075, 175, 235, [[0, 420], [0.5, 520], [1, 600]], 1.5);
     },
-    // 아슬아슬 세이프 보너스 opts.kind: 땀방울 '똑' → '휴~' 숨 → 반짝(비행기일수록 반짝이 많음). look보다 0.2초 늦게 시작
+    // 아슬아슬 세이프 보너스 opts.kind(복귀 탭 순간 위치의 딴짓): 땀방울 '똑' → '휴~' 숨 → 반짝(비행기일수록 반짝이 많음).
+    //   design.md 9절: 돌아봄이 걸림 없이 끝나는 순간(+2/+6/+20 표시와 같이)
     phew: function (t, o) {
       if (throttled('phew', t, 0.4)) return;
       var k = o.kind === 'plane' ? 3 : o.kind === 'comic' ? 2 : 1;
-      t += 0.2;
       plop(1500, t, 0.05);
       noise(t + 0.06, 0.38, 0.045, 'bandpass', 1500, 700, 1.4, 0.08);
       var sp = [N.A6, N.C7, N.F6], i;
@@ -531,7 +532,7 @@ const Sound = (function () {
       try { killAmb(ctx.currentTime + 0.02); } catch (e) {}
     }, 2500);
   }
-  // 진짜 신호: 이 시각부터 물이 '뚝' 끊김(미리 줄지 않음). 손잡이 '딸깍' + 0.35초 뒤 작은 '똑'
+  // 진짜 신호: 이 시각부터 물이 '뚝' 끊김(미리 줄지 않음). 손잡이 '딸깍' + 0.25·0.6초 뒤 작은 '똑' 2번
   function waterSet(on, t, quiet) {
     var was = water.on;
     water.on = !!on;
@@ -539,7 +540,7 @@ const Sound = (function () {
     if (on) water.nextBub = t + 0.15;
     if (quiet || !amb.on || paused || muted || was === water.on) return;
     handle(t, !on);
-    if (!on) plop(1700, t + 0.35, 0.02);
+    if (!on) { plop(1700, t + 0.25, 0.02); plop(1500, t + 0.6, 0.016); }   // design.md: 물방울 2개 '뚝'
   }
   function setPausedAt(on, t) {
     paused = !!on;
