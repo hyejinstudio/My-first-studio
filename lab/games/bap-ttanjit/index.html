@@ -179,11 +179,11 @@
   .hintf { position: absolute; left: 0; top: 0; width: 56px; height: 64px; pointer-events: none; z-index: 4; }
   .hintf[hidden] { display: none; }
   .hintf .fg { position: absolute; left: 0; top: 0; width: 56px; height: 64px; animation: ftap 700ms ease-in-out infinite; }
-  .hintf .rg { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--ink); opacity: 0; animation: fring 700ms ease-in-out infinite; }
+  .hintf .rg { position: absolute; left: -4px; top: -14px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--ink); opacity: 0; animation: fring 700ms ease-in-out infinite; }
   .hintf.once .fg, .hintf.once .rg { animation-iteration-count: 2; }
   @keyframes ftap { 0%, 21% { transform: translateY(0); } 43% { transform: translateY(-6px); } 100% { transform: translateY(-6px); } }
   @keyframes fring { 0%, 21% { opacity: .35; } 22%, 100% { opacity: 0; } }
-  .hintf .kc { position: absolute; left: -22px; top: -18px; min-width: 44px; height: 36px; padding: 0 8px; border: 1.5px solid var(--muted); border-bottom-width: 3px; border-radius: 8px; background: var(--panel);
+  .hintf .kc { position: absolute; left: -10px; top: -18px; min-width: 44px; height: 36px; padding: 0 8px; border: 1.5px solid var(--muted); border-bottom-width: 3px; border-radius: 8px; background: var(--panel);
     color: var(--ink); font-size: 16px; font-weight: 800; display: none; align-items: center; justify-content: center; animation: kcp 700ms ease-in-out infinite; }
   .hintf.key .kc { display: flex; } .hintf.key .fg, .hintf.key .rg { display: none; }
   @keyframes kcp { 0%, 21% { transform: translateY(2px); } 43%, 100% { transform: translateY(0); } }
@@ -2830,7 +2830,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
         case 'card':
           Sound.activity(null); Sound.play('card', { kind: KIND[e.card] }); Sound.play('go', { dur: e.dur / 1000 });
           press(e.card);
-          if (G.hint && G.hint.kind === 'card0') setHint(null);
+          if (G.hint && G.hint.card != null) setHint(null);
           break;
         case 'locked': Sound.play('cardLocked'); shake(e.card); break;
         case 'play': Sound.activity(KIND[e.card]); break;
@@ -2983,8 +2983,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
       txt = String(i + 1); }
     hintEl.hidden = false; hintEl.classList.toggle('key', key); hintEl.classList.toggle('once', !!h.once);
     $('hintKey').textContent = txt;
-    var fx = x - 14 * Math.cos(0) , fy = y - 4;
-    hintEl.style.transform = 'translate(' + (fx - 14) + 'px,' + (fy) + 'px)';
+    hintEl.style.transform = 'translate(' + (x - 12) + 'px,' + (y - 2) + 'px)';   // 손끝(상자 안 12,0)이 좌표점
   }
 
   // ---------- 입력 ----------
@@ -3289,7 +3288,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
   // ---------- 시작 화면 데모 (실제 엔진 + 고정 스케줄·입력, 소리 없음) ----------
   var Demo = (function () {
     var dcv = $('demoCv'), dctx = dcv.getContext('2d'), scenes = E.demoScenes(), DL = null, dw = 360, dh = 224;
-    var si = 0, run = null, t = 0, last = 0, idx = 0, running = false, playing = false, fx = null, fade = 0, fing = null, fpFade = null, outX = 0, wig = false, results = [];
+    var si = 0, run = null, t = 0, last = 0, idx = 0, running = false, playing = false, frozen = false, fx = null, fade = 0, fing = null, fpFade = null, outX = 0, wig = false, results = [];
     var fEl = $('demoF'), fadeEl = $('demoFade');
     function reset(k) {
       si = k; var sc = scenes[si];
@@ -3331,7 +3330,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
     function frame(tn) {
       if (!running || $('ovStart').hidden) return;
       var dt = Math.min(100, tn - last); last = tn;
-      if (!playing) return;
+      if (!playing || frozen) return;
       var sc = scenes[si];
       if (fade > 0) { fade -= dt; fadeEl.style.opacity = String(Math.max(0, Math.min(1, fade / 200))); if (fade <= 0) fadeEl.style.opacity = '0'; }
       step(dt);
@@ -3369,7 +3368,13 @@ if (typeof module !== 'undefined') module.exports = Engine;
         fEl.hidden = false; fEl.style.transform = 'translate(' + (x - 10) + 'px,' + (y - 3) + 'px) scale(.75)';
       }
     }
-    return { resize: resize, start: start, stop: stop, play: play, frame: frame, results: function () { return results.map(function (r) { return { type: r.type, lateMs: r.lateMs, tNeed: r.tNeed, lost: r.lost }; }); } };
+    function seek(k, ms) {     // 테스트 전용: 장면 k의 ms 시점으로 정지(엔진을 16ms씩 그대로 진행)
+      reset(k); playing = true; frozen = true; $('demoPlay').hidden = true; fadeEl.style.opacity = '0';
+      var el = 0; while (el < ms) { var d = Math.min(16, ms - el); step(d); el += d; }
+      paint(); return { t: t, fx: fx ? fx.el : null };
+    }
+    function unfreezeDemo() { frozen = false; last = now(); }
+    return { resize: resize, start: start, stop: stop, play: play, frame: frame, seek: seek, unfreeze: unfreezeDemo, results: function () { return results.map(function (r) { return { type: r.type, lateMs: r.lateMs, tNeed: r.tNeed, lost: r.lost }; }); } };
   })();
 
   // ---------- 테스트 훅 (QA 전용, 화면 노출 없음) ----------
@@ -3419,6 +3424,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
       return { type: c.type, tNeed: c.tNeed, lateMs: c.lateMs, late: c.lateMs != null ? (c.lateMs / 1000).toFixed(2) : null, range: c.range.slice(), tCut: c.tCut, tWipe: c.tWipe, tLook: c.tLook, tCatch: c.t, sx: c.sx, R: c.R, tap: c.tap, pileAt: c.pileAt };
     },
     demoResults: function () { return Demo.results(); },
+    demoSeek: function (k, ms) { return Demo.seek(k, ms); }, demoRun: function () { Demo.unfreeze(); },
     clearStorage: function () { [KEY.best, KEY.seen].forEach(lsDel); MEM.best = null; MEM.seen = false; },
     layout: function () { return L ? copy(L) : null; },
     stageRect: function () { var b = stage.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; },
