@@ -135,7 +135,7 @@
   .cards { position: absolute; display: flex; gap: 10px; z-index: 2; transition: opacity 200ms linear; }
   .cards.dim { opacity: .5; }
   .cards.dim4 { opacity: .4; }
-  .cards.col { flex-direction: column; gap: 8px; }
+  .cards.col { flex-direction: column; gap: 4px; }
   .card {
     flex: 1 1 0; min-width: 0; min-height: 88px; border-radius: 16px; background: var(--panel); border: 2px solid var(--grid); padding: 6px 4px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; color: var(--ink);
@@ -193,8 +193,10 @@
     padding: 2px 10px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--ink); }
   .flyp[hidden] { display: none; }
   .flyp b { font-size: 18px; line-height: 1.2; }
-  .flyp.bonus { border-color: var(--panel); color: var(--gold); background: transparent; border-width: 0; text-shadow: 0 0 2px var(--panel), 0 0 2px var(--panel), 0 0 3px var(--panel); }
+  .flyp.bonus { border-color: var(--gold); color: var(--ink); background: var(--panel); border-width: 3px; padding: 2px 12px 2px 8px; }
   .flyp.bonus b { font-size: 24px; }
+  .flyp.bonus svg { width: 20px; height: 20px; flex: none; }
+  .flyp.bonus .al { font-size: 16px; font-weight: 800; }
 
   /* 오버레이 (선인장 키우기2와 같은 CSS) */
   .overlay {
@@ -241,6 +243,22 @@
   .demo .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; z-index: 6; padding: 0; pointer-events: auto; }
   .demo .play svg { width: 20px; height: 20px; fill: currentColor; }
   .demo .fade { position: absolute; inset: 0; background: var(--bg); opacity: 0; z-index: 5; pointer-events: none; }
+  /* v1.1 진짜/가짜 두 칸 + 상단 바 범례 */
+  .sigs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .sg { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 12px; background: var(--panel); border: 2px solid var(--grid); text-align: left; }
+  .sg.real { border-color: var(--warn); }
+  .sg.fake { border-color: var(--good-ink); }
+  .sg .sgi { width: 60px; height: 48px; flex: none; display: block; }
+  .sg .sl { display: flex; flex-direction: column; line-height: 1.2; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .sg .sl b { font-size: 15px; color: var(--ink); }
+  .sg .sgo { width: 28px; height: 28px; flex: none; display: block; }
+  .sg .sgo.pl { width: 34px; height: 26px; }
+  body.low .sigs { flex-direction: column; gap: 4px; }
+  body.low .sg .sgi { width: 50px; height: 40px; }
+  body.low .legend { max-width: 300px; }
+  .legend { display: flex; gap: 2px 12px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .legend svg { width: 16px; height: 16px; display: block; flex: none; }
   .startrow { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
   #startBtn { height: 56px; min-width: 220px; }
   #startBtn svg { width: 18px; height: 18px; fill: currentColor; }
@@ -345,6 +363,9 @@
     <symbol id="icPlates" viewBox="0 0 20 20"><g fill="var(--panel)" stroke="var(--bowl-rim)" stroke-width="1.4"><ellipse cx="7" cy="15" rx="4.5" ry="1.6"/><ellipse cx="13" cy="15" rx="4.5" ry="1.6"/><ellipse cx="10" cy="11.5" rx="4.5" ry="1.6"/><ellipse cx="10" cy="8" rx="4.5" ry="1.6"/></g></symbol>
     <symbol id="icFinger" viewBox="0 0 56 64"><g transform="translate(14 4) rotate(-20)"><path d="M-5 0 A5 5 0 0 1 5 0 V25 L15.7 23 Q21.3 26.9 19 41.4 L13.4 55 H-9 L-14.6 33.6 L-5 29 Z" fill="#fbe3c8" stroke="#6e5530" stroke-width="2.5" stroke-linejoin="round"/></g></symbol>
     <symbol id="icHands" viewBox="0 0 24 24"><g fill="#efc4a2" stroke="#6e5530" stroke-width="1.4"><rect x="4" y="5" width="7" height="13" rx="3"/><rect x="13" y="5" width="7" height="13" rx="3"/></g></symbol>
+    <symbol id="icSigReal" viewBox="0 0 60 48"><path d="M50 46 V15 Q50 6 42 6 Q34 6 34 15 V18" fill="none" stroke="#58636e" stroke-width="6" stroke-linecap="round"/><path d="M50 46 V15 Q50 6 42 6 Q34 6 34 15 V18" fill="none" stroke="#c5ced5" stroke-width="3" stroke-linecap="round"/><rect x="30" y="21" width="8" height="25" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="34" cy="23.5" r="2.4" fill="#5fb2e2"/><circle cx="13" cy="14" r="10" fill="var(--panel)" stroke="var(--warn)" stroke-width="2.4"/><path d="M13 7.5 C14.5 10.5 17.5 12.5 17.5 15.5 A4.5 4.5 0 0 1 8.5 15.5 C8.5 12.5 11.5 10.5 13 7.5 Z" fill="#5fb2e2"/><path d="M7 20 L19 8" stroke="var(--warn)" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="icSigFake" viewBox="0 0 60 48"><path d="M50 46 V15 Q50 6 42 6 Q34 6 34 15 V18" fill="none" stroke="#58636e" stroke-width="6" stroke-linecap="round"/><path d="M50 46 V15 Q50 6 42 6 Q34 6 34 15 V18" fill="none" stroke="#c5ced5" stroke-width="3" stroke-linecap="round"/><rect x="30" y="20" width="8" height="26" rx="4" fill="#5fb2e2" stroke="#2f7fb4" stroke-width="1.2"/><path d="M32.5 23 V29 M32.5 35 V41" stroke="#e2f5fd" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8 H20 Q19 16 11 16 Q3 16 2 8 Z" fill="var(--panel)" stroke="var(--bowl-rim)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="3.5" cy="12.5" r="3" fill="#efc4a2" stroke="#6e5530" stroke-width="1.1"/><circle cx="18.5" cy="12.5" r="3" fill="#efc4a2" stroke="#6e5530" stroke-width="1.1"/><circle cx="13" cy="34" r="10" fill="var(--panel)" stroke="var(--good-ink)" stroke-width="2.4"/><path d="M10 28.5 C11 30.5 13 32 13 34 A3 3 0 0 1 7 34 C7 32 9 30.5 10 28.5 Z" fill="#5fb2e2"/><path d="M13 35.5 L15.5 38.5 L19.5 31.5" fill="none" stroke="var(--good-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icBapSeat" viewBox="0 0 24 24"><rect x="2" y="17" width="20" height="6" rx="3" fill="var(--cushion)"/><path d="M12 2.5 Q13.5 2.5 14.5 4.5 L19.5 15.5 Q20 18 17.5 18 H6.5 Q4 18 4.5 15.5 L9.5 4.5 Q10.5 2.5 12 2.5 Z" fill="var(--rice)" stroke="var(--rice-edge)" stroke-width="1.4"/><rect x="5" y="12.5" width="14" height="5" fill="#2e3a56"/><circle cx="10.3" cy="9.5" r="1" fill="#2a221e"/><circle cx="13.7" cy="9.5" r="1" fill="#2a221e"/></symbol>
     <symbol id="icSweat" viewBox="0 0 24 24"><path d="M12 3 C14 8 18 11 18 15 A6 6 0 0 1 6 15 C6 11 10 8 12 3 Z" fill="#6fb9e3" stroke="#2f7fb4" stroke-width="1.4"/></symbol>
     <symbol id="icEyes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="var(--panel)" stroke="var(--warn)" stroke-width="2"/><ellipse cx="8.3" cy="12" rx="3.2" ry="4" fill="#fff" stroke="#2a221e" stroke-width="1.1"/><ellipse cx="15.7" cy="12" rx="3.2" ry="4" fill="#fff" stroke="#2a221e" stroke-width="1.1"/><circle cx="8.3" cy="13" r="1.6" fill="#2a221e"/><circle cx="15.7" cy="13" r="1.6" fill="#2a221e"/></symbol>
     <symbol id="icWatch" viewBox="0 0 24 24"><g fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10M9.5 3.5H14.5M12 3.5V7"/></g></symbol>
@@ -403,6 +424,15 @@
           </div>
         </div>
         <div class="side-col">
+          <div class="sigs" role="img" aria-label="물이 끊기면 자리로 돌아오기. 엄마 손만 멈추고 물이 흐르면 가짜, 계속 놀기.">
+            <div class="sg real"><svg class="sgi" viewBox="0 0 60 48"><use href="#icSigReal"/></svg><span class="sl"><b>물 끊김</b><span>→ 돌아오기</span></span><svg class="sgo" viewBox="0 0 24 24"><use href="#icBapSeat"/></svg></div>
+            <div class="sg fake"><svg class="sgi" viewBox="0 0 60 48"><use href="#icSigFake"/></svg><span class="sl"><b>물 흐름</b><span>→ 계속 놀기</span></span><svg class="sgo pl" viewBox="0 0 52 40"><use href="#icPlane"/></svg></div>
+          </div>
+          <div class="legend" aria-label="화면 표시">
+            <span><svg viewBox="0 0 16 24" aria-hidden="true"><ellipse cx="8" cy="12" rx="5.5" ry="9" fill="var(--rice)" stroke="var(--rice-edge)" stroke-width="2"/></svg>쌀알 = 목숨 3</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#icPlates"/></svg>접시 = 남은 시간</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#icBowl"/></svg>밥 = 남은 숟갈</span>
+          </div>
           <div class="startrow">
             <button class="primary" id="startBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>시작</button>
             <span class="kbd">Enter</span>
@@ -1352,6 +1382,14 @@ var Draw = (function () {
     ctx.strokeStyle = P.warn; ctx.lineWidth = Math.max(2.5, r * 0.16); ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x - r * 0.62, y + r * 0.62); ctx.lineTo(x + r * 0.62, y - r * 0.62); ctx.stroke();
   }
+  // v1.1 가짜 신호 ✓ 배지: 끊김 배지와 같은 자리, 초록 테 + 흐르는 물방울 + ✓ ("물이 흐르면 괜찮다")
+  function drawOkBadge(ctx, L, P, x, y, r) {
+    ctx.fillStyle = P.panel; ctx.strokeStyle = P.ok; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+    dropIcon(ctx, x - r * 0.22, y - r * 0.05, r * 0.5, P.water);
+    ctx.strokeStyle = P.ok; ctx.lineWidth = Math.max(2.5, r * 0.17); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x + r * 0.02, y + r * 0.22); ctx.lineTo(x + r * 0.26, y + r * 0.48); ctx.lineTo(x + r * 0.66, y - r * 0.2); ctx.stroke();
+  }
   function dropIcon(ctx, x, y, s, col) {
     ctx.fillStyle = col; ctx.beginPath();
     ctx.moveTo(x, y - s); ctx.bezierCurveTo(x + s * 0.2, y - s * 0.55, x + s * 0.7, y - s * 0.1, x + s * 0.7, y + s * 0.3);
@@ -1882,6 +1920,11 @@ var Draw = (function () {
     if (mv.stage === 'look' && !fx && c.tLook != null && tg - c.tLook < 150) {   // 배지 사라짐 150ms
       ctx.save(); ctx.globalAlpha = 1 - (tg - c.tLook) / 150; drawCutBadge(ctx, L, P, L.faucetX - L.M * 0.20, L.spoutY - L.M * 0.10, Math.max(14, S * 0.24)); ctx.restore();
     }
+    if (V.okMark != null && mv.fake && !fx) {     // v1.1 판당 첫 2번 가짜: ✓ 배지 (가짜 동안 계속, 150ms 팝)
+      var ok = V.okMark, osc = rm ? 1 : ok < 150 ? 0.6 + 0.4 * eo(ok / 150) : 1;
+      ctx.save(); ctx.translate(L.faucetX - L.M * 0.20, L.spoutY - L.M * 0.10); ctx.scale(osc, osc);
+      drawOkBadge(ctx, L, P, 0, 0, Math.max(14, S * 0.24)); ctx.restore();
+    }
     if (V.hintRing != null) streamRing(ctx, L, P, rm ? 1 : V.hintRing / 260);
     // 누르는 자리
     drawTapSpot(ctx, L, P, V.tapStrong || (mv.stage === 'warn' && !fx));
@@ -1964,16 +2007,7 @@ var Draw = (function () {
       var pop = V.pillPop != null && V.pillPop < 100 ? 1.06 - 0.06 * V.pillPop / 100 : 1;
       drawRiskPill(ctx, P, pillX, pillY, TOY[card != null ? card : 0], val, fpx, edge, null, rm ? 1 : pop);
     }
-    // 아슬아슬 +20 (돌아봄이 걸림 없이 끝날 때)
-    if (V.bonusFx && !rm) {
-      var bk = V.bonusFx.el / 700;
-      if (bk >= 0 && bk < 1) {
-        ctx.save(); ctx.globalAlpha = 1 - bk * bk; ctx.font = '800 ' + Math.round(fpx * 1.3) + 'px CactusDigits, system-ui, sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = P.panel; ctx.fillStyle = P.gold;
-        var yy = by - S * 1.4 - bk * S * 1.4, tt = '+' + V.bonusFx.amt;
-        ctx.strokeText(tt, bx, yy); ctx.fillText(tt, bx, yy); ctx.restore();
-      }
-    }
+    // 아슬아슬 보너스 표시는 DOM(#flyP: 땀방울 + 아슬 + 숫자)이 맡는다 (v1.1, 두 겹으로 겹쳐 보이던 것 정리)
     // 예고 W 동안 경고 테두리
     if (mv.stage === 'warn' && !fx) {
       ctx.save(); ctx.globalAlpha = rm ? 1 : clamp(mv.cutT / 200, 0, 1); ctx.strokeStyle = P.warnTint; ctx.lineWidth = 52; ctx.strokeRect(s.x, s.y, s.w, s.h); ctx.restore();
@@ -2025,7 +2059,11 @@ var Draw = (function () {
         if (gx != null) {
           var gpx = bapPx(L, gx);
           drawFootprints(ctx, L, P, L.seatX, gStart, true);
-          drawBap(ctx, P, { x: gpx, y: L.actorY, S: S, pose: gx > 0 ? 'run' : 'sit', dir: 1, ghost: true, t: cur });
+          // v1.1: 자리에 닿은 뒤 숟가락 드는 동안(👀 전 250ms)은 앉는 중 자세, 👀에 닿을 때 앉음
+          var gk = gx > 0 || cur >= rec.tLook ? null : clamp(1 - (rec.tLook - cur) / 250, 0, 1);   // 0 = 자리 도착, 1 = 👀
+          var go = { x: gpx, y: L.actorY, S: S, pose: gx > 0 ? 'run' : 'sit', dir: 1, ghost: true, t: cur };
+          if (gk != null) { go.pose = 'hop'; go.hop = 0.8 * (1 - gk); }      // 앉는 중: 살짝 떠 있다가 기울어진 채 내려앉음
+          drawBap(ctx, P, go);
         }
       }
       if (rec.type === 'late' && p >= 0.9) {     // C: 실제 밥알이 발밑 ~ 유령 출발 위치 점선
@@ -2769,7 +2807,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
     // 데모 창: 폭 min(카드 폭, 560) × 0.62, 낮은 화면은 340
     var lowH = vh <= 520, dw;
     if (lowH) dw = Math.max(240, Math.min(340, Math.floor((vh - 70) / 0.62), Math.floor(vw * 0.55)));
-    else dw = Math.max(240, Math.min(vw - 40, 560, Math.floor((vh - 250) / 0.62)));
+    else dw = Math.max(240, Math.min(vw - 40, 560, Math.floor((vh - 370) / 0.62)));   // v1.1: 진짜/가짜 칸·범례 높이만큼 더 뺌
     root.setProperty('--dw', dw + 'px'); root.setProperty('--dh', Math.round(dw * 0.62) + 'px');
     Demo.resize(dw, Math.round(dw * 0.62));
     if (G.mode === 'result' && G.lastResult) drawStrip(G.lastResult);
@@ -2805,7 +2843,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
     G.seed = opt.seed != null ? opt.seed >>> 0 : randSeed();
     G.run = new E.Run({ seed: G.seed });
     G.first = opt.firstPlay != null ? !!opt.firstPlay : !readSeen();
-    G.hint = null; G.hintShown = {}; G.emph = null; G.bonusFx = null; G.fpFade = null; G.fx = null; G.endFx = null; G.pillPop = null;
+    G.hint = null; G.hintShown = {}; G.emph = null; G.okMark = null; G.fakeN = 0; G.bonusFx = null; G.fpFade = null; G.fx = null; G.endFx = null; G.pillPop = null;
     G.disp = { score: -1, rice: -1, lives: -1, tsec: -1, tfrac: -1, hold: null };
     ['ovStart', 'ovPause', 'ovResult'].forEach(function (id) { $(id).hidden = true; });
     cardBtns.forEach(function (b) { b.classList.remove('on', 'open', 'press', 'shake', 'warnfeet'); });
@@ -2870,6 +2908,8 @@ if (typeof module !== 'undefined') module.exports = Engine;
         case 'fakeStart':
           Sound.play('peek');
           if (G.first && !G.hintShown.fake) { G.hintShown.fake = 1; G.emph = { t: e.t }; }
+          G.fakeN = (G.fakeN || 0) + 1;
+          if (G.fakeN <= 2) { G.okMark = { t: e.t }; if (!G.emph) G.emph = { t: e.t }; }   // v1.1: 판당 첫 2번 — 물 반짝 + ✓ 배지
           live('가짜: 물은 계속 흐름');
           break;
         case 'fooled': if (e.n <= 2) G.emph = { t: e.t }; break;
@@ -2898,12 +2938,19 @@ if (typeof module !== 'undefined') module.exports = Engine;
     var x0 = from.x - w / 2, y0 = from.y - h / 2, x1 = tr.left + tr.width / 2 - w / 2, y1 = tr.top + tr.height / 2 - h / 2;
     flyAnim(x0, y0, x1, y1, reduced() ? 150 : 400, 0.6);
   }
-  function flyBonus(amt) {
-    holdScore(reduced() ? 150 : 700);
+  function flyBonus(amt) {     // v1.1: 머리 위에 '땀방울 아슬 +N'이 떠올라 잠깐 머문 뒤 상단 점수로 (결과 화면 '아슬아슬' 줄과 같은 땀방울)
+    var rm = reduced(), dur = rm ? 700 : 1100;
+    holdScore(dur);
     var from = stagePt(L.seatX, L.actorY - L.S * 1.6), tr = $('scorePill').getBoundingClientRect();
-    flyEl.className = 'flyp bonus'; flyEl.innerHTML = '<b class="num">+' + amt + '</b>'; flyEl.hidden = false;
+    flyEl.className = 'flyp bonus'; flyEl.innerHTML = '<svg aria-hidden="true"><use href="#icSweat"/></svg><span class="al">아슬</span><b class="num">+' + amt + '</b>';
+    flyEl.hidden = false;
     var w = flyEl.offsetWidth, h = flyEl.offsetHeight;
-    flyAnim(from.x - w / 2, from.y - h / 2, tr.left + tr.width / 2 - w / 2, tr.top + tr.height / 2 - h / 2, reduced() ? 150 : 700, 0.7);
+    var x0 = from.x - w / 2, y0 = from.y - h / 2, x1 = tr.left + tr.width / 2 - w / 2, y1 = tr.top + tr.height / 2 - h / 2;
+    var T = function (x, y, sc) { return 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')'; };
+    var kf = rm ? [{ transform: T(x0, y0, 1), opacity: 1 }, { transform: T(x0, y0, 1), opacity: 1, offset: 0.8 }, { transform: T(x0, y0, 1), opacity: 0 }]
+      : [{ transform: T(x0, y0 + 10, 0.8), opacity: 0 }, { transform: T(x0, y0, 1.05), opacity: 1, offset: 0.12 }, { transform: T(x0, y0 - 14, 1), opacity: 1, offset: 0.5, easing: 'ease-in' }, { transform: T(x1, y1, 0.7), opacity: 0.9 }];
+    try { if (flyA) flyA.cancel(); } catch (e) {}
+    try { flyA = flyEl.animate(kf, { duration: dur, fill: 'forwards' }); flyA.onfinish = function () { flyEl.hidden = true; }; } catch (e) { flyEl.hidden = true; }
   }
   var flyA = null;
   function flyAnim(x0, y0, x1, y1, dur, sc) {
@@ -3143,6 +3190,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
     var V = { run: run, tg: tg, reduced: reduced(), fx: G.fx, end: G.endFx, fpFade: G.fpFade, bonusFx: G.bonusFx };
     if (G.emph) { var ek = tg - G.emph.t; if (ek >= 0 && ek < 600) V.emph = ek; else if (ek >= 600) G.emph = null; }
     if (G.hintRing && run.mom.stage === 'warn') V.hintRing = tg - G.hintRing.t;
+    if (G.okMark) { var okk = tg - G.okMark.t; if (okk >= 0) V.okMark = okk; var md = run.mom.dish; if (okk > 100 && !(run.mom.stage === 'wash' && md && md.fake && md.fs && !md.fe)) G.okMark = null; }
     if (G.hint && G.hint.kind === 'tap') V.tapStrong = true;
     var mv = Dr.drawScene(ctx, L, P, V);
     updateTop(false); updateCards(tg); placeHint(); placeReady();
@@ -3180,6 +3228,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
     MEM.seen = true; lsSet(KEY.seen, '1');
     setHint(null); $('ready').hidden = true; flyEl.hidden = true;
     $('ovResult').hidden = false;
+    G.disp.hold = null; G.disp.score = r.score; $('scoreNum').textContent = r.score; $('scorePill').setAttribute('aria-label', '딴짓 ' + r.score + '점');   // v1.1: 뒤 상단 바도 최종 점수
     paintResult(r);
     var lbSlot = $('lbSlot'); lbSlot.innerHTML = '';
     try { window.Leaderboard && Leaderboard.report({ game: 'bap-ttanjit', score: r.score, eligible: true, reason: '', slot: lbSlot }); } catch (e) {}
@@ -3216,7 +3265,7 @@ if (typeof module !== 'undefined') module.exports = Engine;
       ch += '<div class="cl"><span class="ct">' + fmtClock(c.t) + '</span>' + (c.card != null ? sv(ICON[c.card], 52, 40) : '') + tIc + '<span>' + txt + '</span></div>';
     });
     $('rCatch').innerHTML = ch;
-    $('rFake').textContent = r.fakes.shown > 0 ? '가짜 신호 ' + r.fakes.shown + '번 중 ' + r.fakes.fooled + '번 돌아왔어요' : '';
+    $('rFake').textContent = r.fakes.shown > 0 ? (r.fakes.fooled === 0 ? '가짜 신호 ' + r.fakes.shown + '번 — 한 번도 안 속았어요' : '가짜 신호 ' + r.fakes.shown + '번 중 ' + r.fakes.fooled + '번 속아서 돌아왔어요') : '';
     $('rFake').hidden = !(r.fakes.shown > 0);
     drawStrip(r);
     var rl = '<span>최고</span><b class="num">' + (r.best != null ? r.best : 0) + '</b><span>점</span>';
