@@ -1,7 +1,7 @@
 # AI Game Studio — 공통 운영 규칙
 
 이 저장소는 **AI Game Studio**의 작업장이다. 웹 게임을 만들어 GitHub Pages로 배포한다.
-- 사이트: https://swioarcade.com/ (2026-12-11 도메인 연결 — 호스팅케이알에서 구매, DNS A 185.199.108~111.153 + www CNAME, GitHub Settings → Pages → Custom domain. 예전 주소 hyejinstudio.github.io/My-first-studio/는 자동으로 새 주소로 넘어감. Cloudflare로 옮길 때는 네임서버만 바꾸면 됨)
+- 사이트: https://swioarcade.com/ (2026-12-11 도메인 연결 — 호스팅케이알에서 구매, DNS A 185.199.108~111.153 + www CNAME, GitHub Settings → Pages → Custom domain. 예전 주소 hyejinstudio.github.io/My-first-studio/... 는 GitHub이 자동으로 넘겨 주지 않아서(프로젝트 사이트라 404) 안내판 저장소 `hyejinstudio/hyejinstudio.github.io`(index.html·404.html이 같은 경로로 swioarcade.com에 보냄)를 둠. Cloudflare로 옮길 때는 네임서버만 바꾸면 됨)
 - 사이트 이름(사용자 결정 2026-12-10): **쉬엄쉬엄 오락실**, 짧은 이름 **쉬오**. 예전 이름 「혜진's 스튜디오」는 디자인실이 새 디자인을 적용할 때 바꾼다. 나중에 Cloudflare Pages로 옮길 때 주소 후보 `swio.pages.dev`(안 되면 `swio-arcade`) — 옮기는 방법은 사용자가 다시 물어보기로 함.
 - 저장소: `hyejinstudio/My-first-studio` (기본 브랜치 `main`)
 
