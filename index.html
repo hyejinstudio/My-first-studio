@@ -288,7 +288,8 @@
   </div>
   <script>
     (function () {
-      var KEY = 'studio-notice-welcome-2026-12', END = new Date('2026-12-19T00:00:00+09:00');
+      // 환영 공지는 2026-12-11 닉네임 창(lib/leaderboard.js)으로 옮김 → 지금은 띄우지 않음. 새 공지를 쓸 때 문구·KEY·END를 바꾼다
+      var KEY = 'studio-notice-welcome-2026-12', END = new Date('2026-12-11T00:00:00+09:00');
       var n = document.getElementById('notice'), b = document.getElementById('noticeClose');
       var closed = false; try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
       if (!closed && new Date() < END) n.hidden = false;
@@ -547,7 +548,7 @@
     <span>쉬엄쉬엄 오락실 · since 2026.11.13.</span>
   </footer>
 </main>
-<script src="lib/leaderboard.js?v=13" defer></script>
+<script src="lib/leaderboard.js?v=14" defer></script>
 <script>
   // 순위 모듈이 실패하면 버튼을 숨긴 채로 둔다(목록은 그대로)
   document.addEventListener('DOMContentLoaded', function () {
