@@ -268,6 +268,24 @@
       <div class="bubble"><p>안녕! 내 이름은 <b>쉬오</b>야!</p></div>
     </div>
   </header>
+  <!-- 새 단장 환영 공지 (2026-12-11 ~ 2026-12-18, 닫으면 이 기기에서 다시 안 뜸) -->
+  <div class="notice" id="welcome" role="status" hidden>
+    <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-hype"/></svg>
+    <div class="bubble">
+      <p><span class="who">쉬오의 공지</span><b>새로워진 쉬엄쉬엄 오락실</b>에 오신 걸 환영해요!🎉 주소도 <b>swioarcade.com</b>으로 바뀌었어요. 예전 주소로 와도 자동으로 넘어오니 걱정 마세요:) 처음 한 번은 닉네임을 다시 물어봐요. <b>원래 쓰던 닉네임과 PIN</b>을 넣으면 순위 기록이 그대로 이어져요!</p>
+      <button class="nclose" type="button" id="welcomeClose" aria-label="공지 닫기">×</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var KEY = 'studio-notice-welcome-2026-12', END = new Date('2026-12-19T00:00:00+09:00');
+      var n = document.getElementById('welcome'), b = document.getElementById('welcomeClose');
+      var closed = false; try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (!closed && new Date() < END) n.hidden = false;
+      b.addEventListener('click', function () { n.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} });
+    })();
+  </script>
+
   <div class="notice" id="notice" role="status" hidden>
     <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-sleepy"/></svg>
     <span class="zz floaty" aria-hidden="true">z Z</span>
