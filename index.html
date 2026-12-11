@@ -143,37 +143,23 @@
   .sec small { font: 400 20px/1 "Gamja Flower", cursive; color: var(--on-bg-2); }
 
   /* ---------- 스티커 판 ----------
-     카드 모양(크기·기울기·NEW)은 모두 "몇 번째 카드인가"로 정해진다 → 맨 앞에 카드를 넣으면 NEW·큰 판이 자동으로 새 게임으로 옮겨 간다. */
-  .board { position: relative; display: grid; gap: 26px 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+     카드는 모두 같은 크기·똑바로. 맨 앞 카드에 NEW 도장이 자동으로 붙는다 → 맨 앞에 카드를 넣으면 NEW가 새 게임으로 옮겨 간다. */
+  .board { position: relative; display: grid; gap: 26px 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
   .game {
     position: relative; display: flex; flex-direction: column; min-width: 0; grid-column: span 1;
     text-decoration: none; color: var(--ink); background: var(--paper);
     border: 3px solid var(--ink); border-radius: 20px; padding: 10px 10px 14px;
     box-shadow: 5px 6px 0 var(--shadow);
-    --r: 0deg; --y: 0px;
-    transform: rotate(var(--r)) translateY(var(--y));
     touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
-    transition: box-shadow 140ms ease-out;
     animation: pop 420ms cubic-bezier(.3,1.4,.5,1) both;
   }
-  /* 기울기 6장 주기 */
-  .game:nth-child(6n+1) { --r: -1.6deg; --y: 0px; }
-  .game:nth-child(6n+2) { --r: 2.2deg; --y: 6px; }
-  .game:nth-child(6n+3) { --r: -2.4deg; --y: -4px; }
-  .game:nth-child(6n+4) { --r: 1.3deg; --y: 4px; }
-  .game:nth-child(6n+5) { --r: -1.2deg; --y: -6px; }
-  .game:nth-child(6n+6) { --r: 2.4deg; --y: 8px; }
+  /* 카드는 모두 똑바로·같은 크기 (사용자 요청 2026-12-11) */
   .game:nth-child(2) { animation-delay: 50ms } .game:nth-child(3) { animation-delay: 90ms } .game:nth-child(4) { animation-delay: 130ms }
   .game:nth-child(n+5) { animation-delay: 170ms } .game:nth-child(n+8) { animation-delay: 210ms }
-  @keyframes pop { from { opacity: 0; transform: rotate(0deg) translateY(14px) scale(.94); } }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(var(--r)) translateY(var(--y)); }
-    30% { transform: rotate(calc(var(--r) * -1)) translateY(calc(var(--y) - 4px)); }
-    65% { transform: rotate(calc(var(--r) * .5)) translateY(calc(var(--y) - 2px)); }
-  }
-  @media (hover: hover) { .game:hover { animation: wiggle 480ms ease-in-out; box-shadow: 8px 10px 0 var(--shadow); } }
-  .game:focus-visible { animation: wiggle 480ms ease-in-out; }
-  .game:active { animation: none; transform: rotate(var(--r)) translate(3px, calc(var(--y) + 4px)); box-shadow: 1px 1px 0 var(--shadow); transition-duration: 60ms; }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+  @media (hover: hover) { .game:hover { transform: translateY(-3px); box-shadow: 8px 10px 0 var(--shadow); } }
+  .game { transition: box-shadow 140ms ease-out, transform 140ms ease-out; }
+  .game:active { animation: none; transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--shadow); transition-duration: 60ms; }
 
   .art {
     position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3;
@@ -185,12 +171,7 @@
   .game h2 { margin: 12px 0 3px; font: 400 21px/1.25 "Jua", "Noto Sans KR", sans-serif; word-break: keep-all; color: var(--ink); }
   .game p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
 
-  /* 맨 앞 = 새 게임: 큰 스티커 + NEW 폭발 + 뿅! (CSS가 자동으로 붙임) */
-  .game:first-child { padding: 12px 12px 18px; }
-  .game:first-child .art { flex: 1; aspect-ratio: 16 / 10; }
-  .game:first-child .art svg { width: 58%; max-height: 80%; }
-  .game:first-child h2 { font-size: clamp(26px, 3.4vw, 34px); margin-top: 14px; }
-  .game:first-child p { font-size: 16px; }
+  /* 맨 앞 = 새 게임: 크기는 다른 카드와 같고 NEW 도장만 (CSS가 자동으로 붙임) */
   .game:first-child::after {
     content: "NEW!"; position: absolute; z-index: 2; left: -10px; top: -26px; width: 96px; height: 96px;
     display: grid; place-items: center; transform: rotate(-12deg); pointer-events: none;
@@ -199,11 +180,10 @@
     font: 400 23px/1 "Black Han Sans", sans-serif; color: #fff; letter-spacing: .02em;
     -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill;
   }
-  .game:first-child::before, .fx {
+  .fx {
     position: absolute; z-index: 2; pointer-events: none; font: 400 40px/1 "Black Han Sans", sans-serif; letter-spacing: .02em;
     -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 3px 4px 0 var(--shadow);
   }
-  .game:first-child::before { content: "뿅!"; right: -14px; top: -26px; color: var(--sun); transform: rotate(14deg); }
 
   /* 목록 끝: 쉬오 + 피드백 */
   .end { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; color: var(--ink);
@@ -215,57 +195,29 @@
   .fblink { background: var(--paper); }
   .fx-kwang { right: 10px; top: -30px; color: var(--mint); transform: rotate(-10deg); font-size: 34px; }
 
-  /* 휴대폰 (2칸): 1번 큰 판 → [반 반] [가로형] 반복. 마지막 게임이 혼자 반 칸이면 가로형으로 */
+  /* 휴대폰 (2칸): 모든 카드 같은 크기 */
   @media (max-width: 639px) {
-    .game:first-child { grid-column: span 2; }
-    .game:nth-child(3n+4), .game:nth-child(3n+2):nth-last-child(2) { grid-column: span 2; flex-direction: row; gap: 12px; padding: 10px; }
-    .game:nth-child(3n+4) .art, .game:nth-child(3n+2):nth-last-child(2) .art { flex: 0 0 44%; aspect-ratio: 1 / 1; }
-    .game:nth-child(3n+4) .txt, .game:nth-child(3n+2):nth-last-child(2) .txt { align-self: center; }
     .game h2 { font-size: 18px; } .game p { font-size: 13px; }
-    .game:first-child h2 { font-size: 26px; } .game:first-child p { font-size: 15px; }
     .fblink { padding: 0 14px; font-size: 17px; }
     .end .say p { font-size: 17px; }
-    .game:first-child::after { width: 80px; height: 80px; left: -8px; top: -22px; font-size: 19px; }
+    .game:first-child::after { width: 68px; height: 68px; left: -10px; top: -20px; font-size: 16px; -webkit-text-stroke: 4px var(--ink); }
     .notice { gap: 10px; } .notice .nm { width: 64px; height: 62px; } .zz { left: 44px; }
     .bubble p { font-size: 15px; }
   }
-  /* 아이패드 세로 (6칸): 1번 큰 판(4×2) + 2·3번 → 그다음 7장 주기 [3 3] [2 4] [2 2 2], 끝 칸은 남은 자리를 채움 */
+  /* 아이패드 세로 (3칸): 모든 카드 같은 크기 */
   @media (min-width: 640px) and (max-width: 899px) {
-    .board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 26px; }
-    .game { grid-column: span 2; }
-    .game:first-child { grid-column: span 4; grid-row: span 2; }
-    .game:nth-child(7n+4), .game:nth-child(7n+5) { grid-column: span 3; }
-    .game:nth-child(7n+7) { grid-column: span 4; }
-    .game:nth-child(7n+4), .game:nth-child(7n+5), .game:nth-child(7n+7) { flex-direction: row; gap: 14px; padding: 10px; }
-    .game:nth-child(7n+4) .art, .game:nth-child(7n+5) .art { flex: 0 0 46%; aspect-ratio: 1 / 1; }
-    .game:nth-child(7n+7) .art { flex: 0 0 40%; aspect-ratio: 4 / 3; }
-    .game:nth-child(7n+4) .txt, .game:nth-child(7n+5) .txt, .game:nth-child(7n+7) .txt { align-self: center; }
-    .game:nth-child(7n+7) h2 { font-size: 24px; } .game:nth-child(7n+7) p { font-size: 15px; }
-    .end { grid-column: span 2; flex-direction: column; text-align: center; padding: 16px 12px; }
-    .end:nth-child(7n+5) { grid-column: span 3; }
-    .end:nth-child(7n+7), .end:nth-child(7n+9) { grid-column: span 4; }
-    .end:nth-child(7n+4), .end:nth-child(7n+6), .end:nth-child(7n+8) { grid-column: 1 / -1; }
-    .end:not(:nth-child(7n+10)):not(:nth-child(-n+3)) { flex-direction: row; text-align: left; }
+    .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 26px; }
     .end svg.m { width: 92px; height: 90px; }
     .end .say p { font-size: 18px; margin: 0 0 10px; }
     .fblink { padding: 0 12px; font-size: 16px; }
   }
-  /* 아이패드 가로·PC (8칸): 1번 큰 판(4×2) + 2~5번 → 그다음 3장 주기 [3 2 3], 끝 칸은 남은 자리를 채움 */
+  /* 아이패드 가로·PC (4칸): 모든 카드 같은 크기 */
   @media (min-width: 900px) {
     body { padding-top: max(28px, env(safe-area-inset-top)); }
-    .board { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 32px 28px; }
-    .game { grid-column: span 2; }
-    .game:first-child { grid-column: span 4; grid-row: span 2; }
-    .game:nth-child(3n+6), .game:nth-child(3n+8) { grid-column: span 3; flex-direction: row; gap: 14px; padding: 10px; }
-    .game:nth-child(3n+6) .art, .game:nth-child(3n+8) .art { flex: 0 0 46%; aspect-ratio: 1 / 1; }
-    .game:nth-child(3n+6) .txt, .game:nth-child(3n+8) .txt { align-self: center; }
-    .end { grid-column: span 2; flex-direction: column; text-align: center; padding: 16px 12px; }
-    .end:nth-child(3n+6) { grid-column: 1 / -1; }
-    .end:nth-child(3n+7) { grid-column: span 5; }
-    .end:nth-child(3n+8) { grid-column: span 3; }
-    .end:nth-child(3n+6), .end:nth-child(3n+7) { flex-direction: row; text-align: left; padding: 16px 22px; }
-    .end:nth-child(3n+6) .say, .end:nth-child(3n+7) .say { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; flex: 1; }
-    .end:nth-child(3n+6) .say p, .end:nth-child(3n+7) .say p { margin: 0; flex: 1 1 240px; font-size: 21px; }
+    .board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; }
+    .end { padding: 16px 22px; }
+    .end .say { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; flex: 1; }
+    .end .say p { margin: 0; flex: 1 1 240px; font-size: 21px; }
     .end svg.m { width: 110px; height: 107px; }
     .fblink { padding: 0 18px; font-size: 19px; }
   }
@@ -282,7 +234,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .game:active { transform: rotate(var(--r)) translateY(var(--y)); }
+    .game:active { transform: none; }
   }
 </style>
 </head>
