@@ -3,170 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>혜진's 스튜디오</title>
+<title>쉬엄쉬엄 오락실</title>
+<meta name="description" content="한 판 1~6분, 짧고 굵은 오리지널 미니게임 오락실">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="혜진's 스튜디오">
+<meta name="apple-mobile-web-app-title" content="쉬오">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#e4572e">
+<meta name="theme-color" content="#d6eefb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#122038" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="preview/swio-b/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="preview/swio-b/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쉬엄쉬엄 오락실">
+<meta property="og:title" content="쉬엄쉬엄 오락실">
+<meta property="og:description" content="한 판 1~6분, 짧고 굵은 미니게임!">
+<meta property="og:url" content="https://hyejinstudio.github.io/My-first-studio/">
+<meta property="og:image" content="https://hyejinstudio.github.io/My-first-studio/preview/swio-b/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쉬엄쉬엄 오락실 — 마스코트 쉬오와 로고">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쉬엄쉬엄 오락실">
+<meta name="twitter:description" content="한 판 1~6분, 짧고 굵은 미니게임!">
+<meta name="twitter:image" content="https://hyejinstudio.github.io/My-first-studio/preview/swio-b/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gamja+Flower&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  /* 「쉬엄쉬엄 오락실」 홈 — 디자인 B 「만화·스티커 팝」: 맑은 하늘 바탕 + 먹선 스티커 + 마스코트 쉬오
+     타일 색(--tile-<이름>)은 라이트 1곳(:root) + 다크 2곳(@media 다크 블록, [data-theme="dark"] 블록)에 넣는다.
+     고를 수 있는 타일 색 (라이트 / 다크): 토마토 #ffe2d9 / #f5d3c8 · 해 #fff0c4 / #f3e3b4 · 민트 #d3f2e5 / #c6e6d8
+       · 하늘 #d9ecfb / #cbdff0 · 분홍 #ffe0ea / #f2d2dc · 라일락 #e9e2f6 / #ddd5ea  (바로 뒤 카드와 다른 색으로) */
   :root {
-    --bg: #f4f1ea; --panel: #ffffff; --ink: #1f2430; --muted: #6b7280;
-    --line: #e7e2d8; --accent: #e4572e;
-    --tile-block: #fdebe3; --tile-snake: #e4f0d6; --tile-bunny: #dbe6e3; --tile-mole: #e3e9d9; --tile-bungeo: #e4ebf1; --tile-poop: #efe8dc; --tile-parrot: #e8efe6; --tile-company: #ebe7f0; --tile-bear: #e6ecec; --tile-pair: #f2e4e7;
+    --bg: #d6eefb; --dot: rgba(63,155,214,.16); --ray: rgba(255,255,255,.55);
+    --on-bg: #22263a; --on-bg-2: #34506a;
+    --ink: #22263a; --paper: #ffffff; --muted: #4d5468;
+    --shadow: #22263a;
+    --tomato: #f2795e; --tomato-ink: #b8432b; --sun: #f7c548; --mint: #67cba8; --sky: #3f9bd6;
+    --t-mint: #d3f2e5; --t-sky: #d9ecfb;
+    --tone: rgba(34,38,58,.07);
+    --tile-block: #d9ecfb; --tile-snake: #d3f2e5; --tile-bunny: #fff0c4; --tile-mole: #ffe2d9; --tile-bungeo: #ffe0ea; --tile-poop: #d9ecfb; --tile-parrot: #d3f2e5; --tile-company: #e9e2f6; --tile-bear: #fff0c4; --tile-pair: #ffe2d9;
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #12141a; --panel: #1b1e27; --ink: #eceef3; --muted: #9aa1ae;
-      --line: #262a35; --accent: #ff7a50;
-      --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-poop: #221e1a; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-bear: #172126; --tile-pair: #261b20;
+      --bg: #122038; --dot: rgba(160,200,240,.07); --ray: rgba(160,200,240,.035);
+      --on-bg: #eef2f8; --on-bg-2: #b7c6dc;
+      --paper: #f3efe6; --muted: #4a5064;
+      --shadow: rgba(0,0,0,.55);
+      --t-mint: #c6e6d8; --t-sky: #cbdff0;
+      --tile-block: #cbdff0; --tile-snake: #c6e6d8; --tile-bunny: #f3e3b4; --tile-mole: #f5d3c8; --tile-bungeo: #f2d2dc; --tile-poop: #cbdff0; --tile-parrot: #c6e6d8; --tile-company: #ddd5ea; --tile-bear: #f3e3b4; --tile-pair: #f5d3c8;
+      color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #12141a; --panel: #1b1e27; --ink: #eceef3; --muted: #9aa1ae;
-    --line: #262a35; --accent: #ff7a50;
-    --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-poop: #221e1a; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-bear: #172126; --tile-pair: #261b20;
+    --bg: #122038; --dot: rgba(160,200,240,.07); --ray: rgba(160,200,240,.035);
+    --on-bg: #eef2f8; --on-bg-2: #b7c6dc;
+    --paper: #f3efe6; --muted: #4a5064;
+    --shadow: rgba(0,0,0,.55);
+    --t-mint: #c6e6d8; --t-sky: #cbdff0;
+    --tile-block: #cbdff0; --tile-snake: #c6e6d8; --tile-bunny: #f3e3b4; --tile-mole: #f5d3c8; --tile-bungeo: #f2d2dc; --tile-poop: #cbdff0; --tile-parrot: #c6e6d8; --tile-company: #ddd5ea; --tile-bear: #f3e3b4; --tile-pair: #f5d3c8;
+    color-scheme: dark;
   }
+  [hidden] { display: none !important; }
   * { box-sizing: border-box; }
   html { overflow-x: hidden; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    padding: 32px max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left));
-    -webkit-tap-highlight-color: transparent;
+    margin: 0; color: var(--on-bg); background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.7px, transparent 2px);
+    background-size: 18px 18px;
+    font-family: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 40px max(18px, env(safe-area-inset-left));
+    -webkit-tap-highlight-color: transparent; overflow-x: hidden;
   }
-  main { max-width: 960px; margin: 0 auto; }
-  .title-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; margin: 0 0 4px; }
-  h1 { margin: 0; font-size: 28px; }
-  h1 span { color: var(--accent); }
-  .since { margin: 0; font-size: 14px; font-weight: 400; color: var(--muted); white-space: nowrap; }
-  .sub { margin: 0 0 24px; color: var(--muted); }
-  .mebtn {
-    margin-left: auto; align-self: center; flex: none; min-width: 0;
-    display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 999px;
-    background: none; border: 1px solid transparent; color: var(--muted);
-    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-    transition: border-color 140ms ease-out;
+  /* 만화 집중선 — 화면에 고정, 아주 옅게 */
+  body::before {
+    content: ""; position: fixed; inset: -20vh -20vw; z-index: -1; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 18% 8%, var(--ray) 0deg 5deg, transparent 5deg 15deg);
   }
-  .mebtn[hidden] { display: none; }
-  .mebtn svg { width: 16px; height: 16px; flex: none; }
-  .mebtn span { max-width: 8.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mebtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
-  .mebtn:active { transform: scale(.97); }
-  @media (hover: hover) { .mebtn:hover { border-color: var(--accent); } }
-  @media (max-width: 359px) { .mebtn span { max-width: 5em; } }
-  .mebtn:not([hidden]) + .rankbtn { margin-left: 8px; }
-  .rankbtn {
-    margin-left: auto; align-self: center; flex: none;
-    display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 999px;
-    background: var(--panel); border: 1px solid var(--line); color: var(--ink);
-    font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-    transition: border-color 140ms ease-out;
-  }
-  .rankbtn[hidden] { display: none; }
-  .rankbtn svg { width: 18px; height: 18px; flex: none; }
-  .rankbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
-  .rankbtn:active { transform: scale(.97); }
-  @media (hover: hover) { .rankbtn:hover { border-color: var(--accent); } }
-  @media (max-width: 359px) { .rankbtn { width: 44px; padding: 0; justify-content: center; } .rankbtn span { display: none; } }
+  main { max-width: 1120px; margin: 0 auto; position: relative; }
 
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 1023px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 639px)  { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 359px)  { .grid { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 24px; } }
+  /* ---------- 머리 ---------- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .logo { margin: 0; flex: 0 1 auto; line-height: 0; }
+  .logo img { display: block; width: clamp(250px, 46vw, 470px); height: auto; }
+  .acts { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; height: 50px; padding: 0 18px;
+    border: 3px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink);
+    box-shadow: 3px 4px 0 var(--shadow);
+    font: 400 19px/1 "Jua", "Noto Sans KR", sans-serif; cursor: pointer; white-space: nowrap;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .chip svg { width: 20px; height: 20px; flex: none; }
+  .chip span { max-width: 8em; overflow: hidden; text-overflow: ellipsis; }
+  .chip.rank { background: var(--sun); transform: rotate(2deg); }
+  .chip.me { transform: rotate(-1.5deg); }
+  .chip:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+  .chip:focus-visible, .game:focus-visible, .nclose:focus-visible { outline: 4px solid var(--sky); outline-offset: 4px; }
+  @media (hover: hover) { .chip:hover { transform: rotate(0) translateY(-2px); } }
+  @media (max-width: 379px) { .chip { padding: 0 14px; font-size: 17px; } .chip span { max-width: 5.5em; } }
 
+  .tapes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 10px 0 22px; }
+  .tape {
+    margin: 0; display: inline-block; padding: 8px 16px 7px; border: 3px solid var(--ink); background: var(--paper);
+    color: var(--ink); font: 400 18px/1.2 "Jua", sans-serif; box-shadow: 3px 3px 0 var(--shadow);
+  }
+  .tape.catch { background: var(--sun); transform: rotate(-1.8deg); font-size: clamp(18px, 2.6vw, 22px); }
+  .tape.since { transform: rotate(2deg); font-size: 15px; padding: 6px 12px 5px; }
+
+  /* ---------- 공지: 쉬오가 말풍선으로 (관리자 휴가 — 닫으면 이 기기에서 다시 안 뜸, 2026-12-21부터 자동으로 안 뜸) ---------- */
+  .notice { position: relative; display: flex; align-items: flex-start; gap: 18px; margin: 0 0 30px; }
+  .notice .nm { flex: none; width: 96px; height: 93px; margin-top: 4px; }
+  .bubble {
+    position: relative; flex: 1; min-width: 0; background: var(--paper); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 22px; padding: 14px 56px 14px 18px;
+    box-shadow: 5px 6px 0 var(--shadow); transform: rotate(-.6deg);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  }
+  .bubble::before {
+    content: ""; position: absolute; left: -14px; top: 30px; width: 22px; height: 22px; background: var(--paper);
+    border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(8deg, 8deg);
+  }
+  .bubble p { margin: 0; flex: 1 1 280px; font-size: 16px; line-height: 1.6; word-break: keep-all; }
+  .bubble b { font-weight: 700; color: var(--tomato-ink); }
+  .bubble .who { display: block; font: 400 17px/1.2 "Jua", sans-serif; color: #20639a; margin-bottom: 2px; }
+  .fbbtn { height: 46px; font-size: 17px; padding: 0 16px; background: var(--t-mint); box-shadow: 2px 3px 0 var(--shadow); }
+  .nclose {
+    position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; border-radius: 12px;
+    color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .zz { position: absolute; left: 70px; top: -12px; font: 400 26px/1 "Gamja Flower", cursive; color: var(--on-bg-2); transform: rotate(-12deg); pointer-events: none; }
+
+  /* ---------- 섹션 제목 ---------- */
+  .sec { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font: 400 clamp(24px, 3.4vw, 30px)/1.2 "Jua", sans-serif; color: var(--on-bg); }
+  .sec svg { width: 46px; height: 45px; flex: none; }
+  .sec small { font: 400 20px/1 "Gamja Flower", cursive; color: var(--on-bg-2); }
+
+  /* ---------- 스티커 판 ----------
+     카드 모양(크기·기울기·NEW)은 모두 "몇 번째 카드인가"로 정해진다 → 맨 앞에 카드를 넣으면 NEW·큰 판이 자동으로 새 게임으로 옮겨 간다. */
+  .board { position: relative; display: grid; gap: 26px 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .game {
-    display: flex; flex-direction: column; text-decoration: none; color: inherit;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-    padding: 12px 12px 16px;
-    touch-action: manipulation; user-select: none; -webkit-user-select: none;
-    transition: transform 140ms ease-out, border-color 140ms ease-out;
-    animation: enter 220ms ease-out both;
+    position: relative; display: flex; flex-direction: column; min-width: 0; grid-column: span 1;
+    text-decoration: none; color: var(--ink); background: var(--paper);
+    border: 3px solid var(--ink); border-radius: 20px; padding: 10px 10px 14px;
+    box-shadow: 5px 6px 0 var(--shadow);
+    --r: 0deg; --y: 0px;
+    transform: rotate(var(--r)) translateY(var(--y));
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 140ms ease-out;
+    animation: pop 420ms cubic-bezier(.3,1.4,.5,1) both;
   }
-  .game:nth-child(2) { animation-delay: 40ms; }
-  .game:nth-child(3) { animation-delay: 80ms; }
-  .game:nth-child(4) { animation-delay: 120ms; }
-  .game:nth-child(n+5) { animation-delay: 160ms; }
-  @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
-  .game:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 16px; border-color: var(--accent); }
-  .game:active { transform: scale(.97); transition-duration: 80ms; }
+  /* 기울기 6장 주기 */
+  .game:nth-child(6n+1) { --r: -1.6deg; --y: 0px; }
+  .game:nth-child(6n+2) { --r: 2.2deg; --y: 6px; }
+  .game:nth-child(6n+3) { --r: -2.4deg; --y: -4px; }
+  .game:nth-child(6n+4) { --r: 1.3deg; --y: 4px; }
+  .game:nth-child(6n+5) { --r: -1.2deg; --y: -6px; }
+  .game:nth-child(6n+6) { --r: 2.4deg; --y: 8px; }
+  .game:nth-child(2) { animation-delay: 50ms } .game:nth-child(3) { animation-delay: 90ms } .game:nth-child(4) { animation-delay: 130ms }
+  .game:nth-child(n+5) { animation-delay: 170ms } .game:nth-child(n+8) { animation-delay: 210ms }
+  @keyframes pop { from { opacity: 0; transform: rotate(0deg) translateY(14px) scale(.94); } }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(var(--r)) translateY(var(--y)); }
+    30% { transform: rotate(calc(var(--r) * -1)) translateY(calc(var(--y) - 4px)); }
+    65% { transform: rotate(calc(var(--r) * .5)) translateY(calc(var(--y) - 2px)); }
+  }
+  @media (hover: hover) { .game:hover { animation: wiggle 480ms ease-in-out; box-shadow: 8px 10px 0 var(--shadow); } }
+  .game:focus-visible { animation: wiggle 480ms ease-in-out; }
+  .game:active { animation: none; transform: rotate(var(--r)) translate(3px, calc(var(--y) + 4px)); box-shadow: 1px 1px 0 var(--shadow); transition-duration: 60ms; }
+
   .art {
-    aspect-ratio: 4 / 3; background: var(--tile); border-radius: 12px;
-    display: grid; place-items: center; overflow: hidden;
+    position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3;
+    border: 2.5px solid var(--ink); border-radius: 14px; background-color: var(--tile);
+    background-image: radial-gradient(var(--tone) 1.4px, transparent 1.7px); background-size: 10px 10px;
   }
-  .art svg { width: 62%; height: auto; max-height: 82%; transition: transform 140ms ease-out; }
-  .game h2 { margin: 12px 4px 4px; word-break: keep-all; overflow-wrap: break-word; font-size: 18px; font-weight: 700; color: var(--ink); }
-  .game p {
-    margin: 0 4px; color: var(--muted); font-size: 14px; line-height: 1.5;
-    word-break: keep-all; overflow-wrap: break-word;
+  .art svg { width: 64%; height: auto; max-height: 84%; }
+  .txt { display: block; padding: 0 4px; }
+  .game h2 { margin: 12px 0 3px; font: 400 21px/1.25 "Jua", "Noto Sans KR", sans-serif; word-break: keep-all; color: var(--ink); }
+  .game p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
+
+  /* 맨 앞 = 새 게임: 큰 스티커 + NEW 폭발 + 뿅! (CSS가 자동으로 붙임) */
+  .game:first-child { padding: 12px 12px 18px; }
+  .game:first-child .art { flex: 1; aspect-ratio: 16 / 10; }
+  .game:first-child .art svg { width: 58%; max-height: 80%; }
+  .game:first-child h2 { font-size: clamp(26px, 3.4vw, 34px); margin-top: 14px; }
+  .game:first-child p { font-size: 16px; }
+  .game:first-child::after {
+    content: "NEW!"; position: absolute; z-index: 2; left: -10px; top: -26px; width: 96px; height: 96px;
+    display: grid; place-items: center; transform: rotate(-12deg); pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 106 106'%3E%3Cpolygon points='50,2 60,20 80,10 78,32 98,38 82,52 96,70 74,72 72,94 54,82 40,98 34,76 12,82 20,62 2,52 20,40 10,20 32,24 40,4' fill='%23f2795e' stroke='%2322263a' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    filter: drop-shadow(3px 4px 0 var(--shadow));
+    font: 400 23px/1 "Black Han Sans", sans-serif; color: #fff; letter-spacing: .02em;
+    -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill;
   }
+  .game:first-child::before, .fx {
+    position: absolute; z-index: 2; pointer-events: none; font: 400 40px/1 "Black Han Sans", sans-serif; letter-spacing: .02em;
+    -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 3px 4px 0 var(--shadow);
+  }
+  .game:first-child::before { content: "뿅!"; right: -14px; top: -26px; color: var(--sun); transform: rotate(14deg); }
+
+  /* 목록 끝: 쉬오 + 피드백 */
+  .end { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; color: var(--ink);
+    grid-column: 1 / -1; text-align: left;
+    background: var(--t-sky); border: 3px dashed var(--ink); border-radius: 22px; transform: rotate(-1deg); min-width: 0; }
+  .end svg.m { width: 84px; height: 82px; flex: none; }
+  .end .say { min-width: 0; }
+  .end .say p { margin: 0 0 10px; font: 400 19px/1.35 "Jua", sans-serif; word-break: keep-all; }
+  .fblink { background: var(--paper); }
+  .fx-kwang { right: 10px; top: -30px; color: var(--mint); transform: rotate(-10deg); font-size: 34px; }
+
+  /* 휴대폰 (2칸): 1번 큰 판 → [반 반] [가로형] 반복. 마지막 게임이 혼자 반 칸이면 가로형으로 */
   @media (max-width: 639px) {
-    .game h2 { font-size: 16px; }
-    .game p { font-size: 13px; }
+    .game:first-child { grid-column: span 2; }
+    .game:nth-child(3n+4), .game:nth-child(3n+2):nth-last-child(2) { grid-column: span 2; flex-direction: row; gap: 12px; padding: 10px; }
+    .game:nth-child(3n+4) .art, .game:nth-child(3n+2):nth-last-child(2) .art { flex: 0 0 44%; aspect-ratio: 1 / 1; }
+    .game:nth-child(3n+4) .txt, .game:nth-child(3n+2):nth-last-child(2) .txt { align-self: center; }
+    .game h2 { font-size: 18px; } .game p { font-size: 13px; }
+    .game:first-child h2 { font-size: 26px; } .game:first-child p { font-size: 15px; }
+    .fblink { padding: 0 14px; font-size: 17px; }
+    .end .say p { font-size: 17px; }
+    .game:first-child::after { width: 80px; height: 80px; left: -8px; top: -22px; font-size: 19px; }
+    .notice { gap: 10px; } .notice .nm { width: 64px; height: 62px; } .zz { left: 44px; }
+    .bubble p { font-size: 15px; }
   }
-  @media (hover: hover) {
-    .game:hover, .game:focus-visible { transform: translateY(-3px); border-color: var(--accent); }
-    .game:hover .art svg, .game:focus-visible .art svg { transform: scale(1.06); }
+  /* 아이패드 세로 (6칸): 1번 큰 판(4×2) + 2·3번 → 그다음 7장 주기 [3 3] [2 4] [2 2 2], 끝 칸은 남은 자리를 채움 */
+  @media (min-width: 640px) and (max-width: 899px) {
+    .board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 26px; }
+    .game { grid-column: span 2; }
+    .game:first-child { grid-column: span 4; grid-row: span 2; }
+    .game:nth-child(7n+4), .game:nth-child(7n+5) { grid-column: span 3; }
+    .game:nth-child(7n+7) { grid-column: span 4; }
+    .game:nth-child(7n+4), .game:nth-child(7n+5), .game:nth-child(7n+7) { flex-direction: row; gap: 14px; padding: 10px; }
+    .game:nth-child(7n+4) .art, .game:nth-child(7n+5) .art { flex: 0 0 46%; aspect-ratio: 1 / 1; }
+    .game:nth-child(7n+7) .art { flex: 0 0 40%; aspect-ratio: 4 / 3; }
+    .game:nth-child(7n+4) .txt, .game:nth-child(7n+5) .txt, .game:nth-child(7n+7) .txt { align-self: center; }
+    .game:nth-child(7n+7) h2 { font-size: 24px; } .game:nth-child(7n+7) p { font-size: 15px; }
+    .end { grid-column: span 2; flex-direction: column; text-align: center; padding: 16px 12px; }
+    .end:nth-child(7n+5) { grid-column: span 3; }
+    .end:nth-child(7n+7), .end:nth-child(7n+9) { grid-column: span 4; }
+    .end:nth-child(7n+4), .end:nth-child(7n+6), .end:nth-child(7n+8) { grid-column: 1 / -1; }
+    .end:not(:nth-child(7n+10)):not(:nth-child(-n+3)) { flex-direction: row; text-align: left; }
+    .end svg.m { width: 92px; height: 90px; }
+    .end .say p { font-size: 18px; margin: 0 0 10px; }
+    .fblink { padding: 0 12px; font-size: 16px; }
   }
+  /* 아이패드 가로·PC (8칸): 1번 큰 판(4×2) + 2~5번 → 그다음 3장 주기 [3 2 3], 끝 칸은 남은 자리를 채움 */
+  @media (min-width: 900px) {
+    body { padding-top: max(28px, env(safe-area-inset-top)); }
+    .board { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 32px 28px; }
+    .game { grid-column: span 2; }
+    .game:first-child { grid-column: span 4; grid-row: span 2; }
+    .game:nth-child(3n+6), .game:nth-child(3n+8) { grid-column: span 3; flex-direction: row; gap: 14px; padding: 10px; }
+    .game:nth-child(3n+6) .art, .game:nth-child(3n+8) .art { flex: 0 0 46%; aspect-ratio: 1 / 1; }
+    .game:nth-child(3n+6) .txt, .game:nth-child(3n+8) .txt { align-self: center; }
+    .end { grid-column: span 2; flex-direction: column; text-align: center; padding: 16px 12px; }
+    .end:nth-child(3n+6) { grid-column: 1 / -1; }
+    .end:nth-child(3n+7) { grid-column: span 5; }
+    .end:nth-child(3n+8) { grid-column: span 3; }
+    .end:nth-child(3n+6), .end:nth-child(3n+7) { flex-direction: row; text-align: left; padding: 16px 22px; }
+    .end:nth-child(3n+6) .say, .end:nth-child(3n+7) .say { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; flex: 1; }
+    .end:nth-child(3n+6) .say p, .end:nth-child(3n+7) .say p { margin: 0; flex: 1 1 240px; font-size: 21px; }
+    .end svg.m { width: 110px; height: 107px; }
+    .fblink { padding: 0 18px; font-size: 19px; }
+  }
+
+  /* ---------- 바닥 ---------- */
+  .foot { margin: 46px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px;
+    font: 400 18px/1.3 "Jua", sans-serif; color: var(--on-bg-2); text-align: center; }
+
+  /* 마스코트 숨쉬기 */
+  .breathe { transform-origin: 50% 92%; animation: breathe 3.6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+  .floaty { animation: floaty 4.2s ease-in-out infinite; }
+  @keyframes floaty { 0%, 100% { transform: rotate(-12deg) translateY(0); opacity: .9; } 50% { transform: rotate(-8deg) translateY(-6px); opacity: .6; } }
+
   @media (prefers-reduced-motion: reduce) {
-    .game { animation: none; }
-    .game:hover, .game:focus-visible, .game:active { transform: none; }
-    .game:hover .art svg, .game:focus-visible .art svg { transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .game:active { transform: rotate(var(--r)) translateY(var(--y)); }
   }
-  /* 공지 띠 (관리자 휴가) — 닫으면 이 기기에서 다시 안 뜸, 2026-12-21부터 자동으로 안 뜸 */
-  .notice { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; padding: 12px 8px 12px 16px;
-    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px;
-    font-size: 15px; line-height: 1.5; }
-  .notice[hidden] { display: none; }
-  .notice svg { flex: 0 0 auto; width: 22px; height: 22px; color: var(--accent); }
-  .notice p { margin: 0; flex: 1; }
-  .notice b { font-weight: 700; }
-  .notice button { flex: 0 0 auto; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted);
-    font-size: 22px; line-height: 1; border-radius: 10px; cursor: pointer; }
-  .notice button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .notice .nbody { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-  .notice .nbody p { flex: 1 1 260px; min-width: 0; }
-  /* 피드백 보내기 (공지 띠 안 / 목록 아래) — 순위 모듈이 있을 때만 보임 */
-  .notice .fbbtn, .fblink {
-    flex: none; width: auto; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px;
-    border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-    font: inherit; font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: border-color 140ms ease-out;
-  }
-  .notice .fbbtn[hidden], .fblink[hidden] { display: none; }
-  .notice .fbbtn svg, .fblink svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
-  .notice .fbbtn:focus-visible, .fblink:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
-  .notice .fbbtn:active, .fblink:active { transform: scale(.97); }
-  @media (hover: hover) { .notice .fbbtn:hover, .fblink:hover { border-color: var(--accent); } }
-  .foot { display: flex; justify-content: center; margin: 28px 0 0; }
-  .fblink { background: none; border-color: transparent; color: var(--muted); font-weight: 600; }
-  @media (prefers-reduced-motion: reduce) { .notice .fbbtn:active, .fblink:active { transform: none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m-sleepy" viewBox="-6 -10 132 128"><path d="M60 30 L64 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="61.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 61.5 5.5)"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><path d="M36 66 Q44 74 52 66" fill="none" stroke="#22263a" stroke-width="4.5" stroke-linecap="round"/><path d="M36 66 l-3 -2.5" stroke="#22263a" stroke-width="3" stroke-linecap="round"/><path d="M68 66 Q76 74 84 66" fill="none" stroke="#22263a" stroke-width="4.5" stroke-linecap="round"/><path d="M84 66 l3 -2.5" stroke="#22263a" stroke-width="3" stroke-linecap="round"/><ellipse cx="31" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M55 80 Q60 84 65 80" fill="none" stroke="#22263a" stroke-width="3.5" stroke-linecap="round"/><rect x="16" y="88" width="88" height="26" rx="12" fill="#67cba8" stroke="#22263a" stroke-width="4.5"/><path d="M24 101 H96" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity=".9"/><ellipse cx="30" cy="90" rx="9" ry="7.5" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="90" cy="90" rx="9" ry="7.5" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/></symbol><symbol id="m-hype" viewBox="-6 -10 132 128"><ellipse cx="14" cy="54" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(-38 14 54)"/><ellipse cx="106" cy="54" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(38 106 54)"/><path d="M60 30 L72 13" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="71.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 71.5 5.5)"/><ellipse cx="42" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="78" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><ellipse cx="31" cy="80" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="80" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M37 61 L49 67.5 L37 74" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 61 L71 67.5 L83 74" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 78 Q60 100 71 78 Z" fill="#22263a" stroke="#22263a" stroke-width="3" stroke-linejoin="round"/><path d="M53.5 87 Q60 83.5 66.5 87 Q64 93.5 60 93.8 Q56 93.5 53.5 87 Z" fill="#f2795e"/></symbol><symbol id="m-wave" viewBox="-6 -10 132 128"><ellipse cx="108" cy="58" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(32 108 58)"/><path d="M60 30 L62 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="58.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 58.5 5.5)"/><ellipse cx="42" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="78" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><ellipse cx="31" cy="81" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="81" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><circle cx="45" cy="68" r="6.5" fill="#22263a"/><circle cx="47" cy="65.6" r="2.2" fill="#fff"/><circle cx="75" cy="68" r="6.5" fill="#22263a"/><circle cx="77" cy="65.6" r="2.2" fill="#fff"/><path d="M52 79 Q60 88 68 79" fill="none" stroke="#22263a" stroke-width="4" stroke-linecap="round"/><ellipse cx="17" cy="92" rx="7" ry="10" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(20 17 92)"/><path d="M112 34 q5 -4 8 -1 M104 30 q3 -6 8 -6" fill="none" stroke="#22263a" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="m-face" viewBox="-6 -10 132 128"><path d="M60 30 L64 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="61.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 61.5 5.5)"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><path d="M36 70 Q44 60 52 70" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><path d="M68 70 Q76 60 84 70" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><ellipse cx="31" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M53 80 Q60 87 67 80" fill="none" stroke="#22263a" stroke-width="4" stroke-linecap="round"/></symbol></svg>
 <main>
-  <div class="title-row">
-    <h1>혜진's <span>스튜디오</span></h1>
-    <p class="since">since 2026.11.13.</p>
-    <button class="mebtn" id="meBtn" type="button" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <span id="meNick"></span>
-    </button>
-    <button class="rankbtn" id="rankBtn" type="button" aria-label="순위표" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/><path d="M12 14v4M8.5 20.5h7M9.5 18h5"/></svg>
-      <span>순위</span>
-    </button>
-  </div>
-  <p class="sub">하고 싶은 게임을 골라보세요.</p>
-  <div class="notice" id="notice" role="status" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M18.4 5.6 17 7M21 12h-2"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M3 19h18"/></svg>
-    <div class="nbody">
-      <p>관리자가 잠시 <b>본업</b> 하러 떠났어요🥲 <b>12월 셋째주</b>에 돌아올게요! 그동안 게임 그대로 즐겨주세요:) 피드백은 언제나 받고 있으니 편하게 알려주세요!</p>
-      <button class="fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
+  <header class="top">
+    <h1 class="logo"><img src="preview/swio-b/logo.svg" alt="쉬엄쉬엄 오락실" width="640" height="210"></h1>
+    <div class="acts">
+      <button class="chip me" id="meBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="meNick"></span></button>
+      <button class="chip rank" id="rankBtn" type="button" aria-label="순위표" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/><path d="M12 14v4M8.5 20.5h7M9.5 18h5"/></svg><span>순위</span></button>
     </div>
-    <button type="button" id="noticeClose" aria-label="공지 닫기">×</button>
+  </header>
+  <div class="tapes">
+    <p class="tape catch">한 판 1~6분! 짧고 굵게 놀다 가요</p>
+    <p class="tape since">since 2026.11.13.</p>
+  </div>
+
+  <div class="notice" id="notice" role="status" hidden>
+    <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-sleepy"/></svg>
+    <span class="zz floaty" aria-hidden="true">z Z</span>
+    <div class="bubble">
+      <p><span class="who">쉬오의 공지</span>관리자가 잠시 <b>본업</b> 하러 떠났어요🥲 <b>12월 셋째주</b>에 돌아올게요! 그동안 게임 그대로 즐겨주세요:) 피드백은 언제나 받고 있으니 편하게 알려주세요!</p>
+      <button class="chip fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
+      <button class="nclose" type="button" id="noticeClose" aria-label="공지 닫기">×</button>
+    </div>
   </div>
   <script>
     (function () {
@@ -178,9 +320,17 @@
     })();
   </script>
 
-  <!-- 새 게임은 이 목록 맨 앞에 카드로 추가합니다 (최신 순) -->
-  <div class="grid">
+  <p class="sec"><svg viewBox="-6 -10 132 128" aria-hidden="true" class="breathe"><use href="#m-hype"/></svg>오늘은 뭐 하고 놀까? <small>최신순</small></p>
 
+  <!-- 새 게임은 이 목록 맨 앞에 카드로 추가합니다 (최신 순)
+       NEW 표시·큰 판·기울기·크기는 CSS가 "몇 번째 카드인지"로 자동으로 정하므로 카드에 따로 표시하지 않는다.
+       카드 형태 (아래 카드 하나를 복사해 맨 앞에 붙이고 바꾸기):
+         <a class="game" href="games/<slug>/" aria-label="<게임 이름> — <한 줄 설명>">
+           <div class="art" style="--tile: var(--tile-<이름>)"><svg viewBox="0 0 64 64" aria-hidden="true">…아이콘…</svg></div>
+           <div class="txt"><h2><게임 이름></h2><p><한 줄 설명></p></div>
+         </a>
+       타일 색 --tile-<이름> 은 <style> 안 3곳에 추가: :root(라이트) / @media (prefers-color-scheme: dark) 블록 / :root[data-theme="dark"] 블록 -->
+  <div class="board">
     <a class="game" href="games/pair-flip/" aria-label="짝꿍 카드 — 외우고, 같은 그림 두 장 찾기">
       <div class="art" style="--tile: var(--tile-pair)">
         <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -195,8 +345,7 @@
           </g>
         </svg>
       </div>
-      <h2>짝꿍 카드</h2>
-      <p>외우고, 같은 그림 두 장 찾기</p>
+      <div class="txt"><h2>짝꿍 카드</h2><p>외우고, 같은 그림 두 장 찾기</p></div>
     </a>
     <a class="game" href="games/hungry-bear/" aria-label="폭식 불곰을 찾아라 — 누가 제일 많이 먹었을까?">
       <div class="art" style="--tile: var(--tile-bear)">
@@ -233,8 +382,7 @@
           <ellipse cx="54" cy="52" rx="6" ry="1.8" fill="none" stroke="#e9f1f1" stroke-width="1.2"/>
         </svg>
       </div>
-      <h2>폭식 불곰을 찾아라</h2>
-      <p>누가 제일 많이 먹었을까?</p>
+      <div class="txt"><h2>폭식 불곰을 찾아라</h2><p>누가 제일 많이 먹었을까?</p></div>
     </a>
 
     <a class="game" href="games/parrot-beat/" aria-label="박자 앵무새 — 듣고 똑같이 톡톡!">
@@ -256,8 +404,7 @@
           <circle cx="58" cy="18" r="4" fill="#c9694a"/>
         </svg>
       </div>
-      <h2>박자 앵무새</h2>
-      <p>듣고 똑같이 톡톡!</p>
+      <div class="txt"><h2>박자 앵무새</h2><p>듣고 똑같이 톡톡!</p></div>
     </a>
 
     <a class="game" href="games/poop-rain/" aria-label="똥비 피하기 — 똥은 피하고 별사탕은 줍기!">
@@ -285,8 +432,7 @@
           <path d="M24.6 27.6 q1.8 2.6 0 3.6 q-1.8 -1 0 -3.6 Z" fill="#8fbfe0"/>
         </svg>
       </div>
-      <h2>똥비 피하기</h2>
-      <p>똥은 피하고 별사탕은 줍기!</p>
+      <div class="txt"><h2>똥비 피하기</h2><p>똥은 피하고 별사탕은 줍기!</p></div>
     </a>
 
     <a class="game" href="games/bungeo-snowfight/" aria-label="붕어빵 눈싸움 — 붕어빵 던져 눈밭 땅따먹기">
@@ -309,8 +455,7 @@
           </g>
         </svg>
       </div>
-      <h2>붕어빵 눈싸움</h2>
-      <p>붕어빵 던져 눈밭 땅따먹기</p>
+      <div class="txt"><h2>붕어빵 눈싸움</h2><p>붕어빵 던져 눈밭 땅따먹기</p></div>
     </a>
 
     <a class="game" href="games/mole-pop/" aria-label="두더지 뿅뿅 — 쏙 올라오는 두더지를 톡!">
@@ -330,8 +475,7 @@
           <path d="M10 18 L10.9 20.6 L13.5 21.5 L10.9 22.4 L10 25 L9.1 22.4 L6.5 21.5 L9.1 20.6 Z" fill="#f2c75c" opacity=".7"/>
         </svg>
       </div>
-      <h2>두더지 뿅뿅</h2>
-      <p>쏙 올라오는 두더지를 톡!</p>
+      <div class="txt"><h2>두더지 뿅뿅</h2><p>쏙 올라오는 두더지를 톡!</p></div>
     </a>
 
     <a class="game" href="games/bunny-ten/" aria-label="개구리 텐 — 합이 10이 되게 묶는 숫자 퍼즐">
@@ -352,8 +496,7 @@
           <ellipse cx="35.5" cy="37" rx="3.8" ry="5.6" fill="none" stroke="#1b2e26" stroke-width="3.4"/>
         </svg>
       </div>
-      <h2>개구리 텐</h2>
-      <p>합이 10이 되게 묶는 숫자 퍼즐</p>
+      <div class="txt"><h2>개구리 텐</h2><p>합이 10이 되게 묶는 숫자 퍼즐</p></div>
     </a>
 
     <a class="game" href="games/snake-garden/" aria-label="뱀 정원 — 열매 먹고 길어지는 뱀">
@@ -379,8 +522,7 @@
           <ellipse cx="52.2" cy="39.6" rx="2.6" ry="1.3" transform="rotate(25 52.2 39.6)" fill="#3f9d5a"/>
         </svg>
       </div>
-      <h2>뱀 정원</h2>
-      <p>열매 먹고 길어지는 뱀</p>
+      <div class="txt"><h2>뱀 정원</h2><p>열매 먹고 길어지는 뱀</p></div>
     </a>
 
     <a class="game" href="games/block-stack/" aria-label="블록 스택 — 블록 쌓아 줄 지우는 퍼즐">
@@ -413,13 +555,21 @@
           <line x1="37.5" y1="17" x2="37.5" y2="21" stroke="#e4572e" stroke-width="2" stroke-linecap="round" opacity=".45"/>
         </svg>
       </div>
-      <h2>블록 스택</h2>
-      <p>블록 쌓아 줄 지우는 퍼즐</p>
+      <div class="txt"><h2>블록 스택</h2><p>블록 쌓아 줄 지우는 퍼즐</p></div>
     </a>
+    <div class="end">
+      <span class="fx fx-kwang" aria-hidden="true">쾅!</span>
+      <svg class="m breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-wave"/></svg>
+      <div class="say">
+        <p>다음 판도 만드는 중!<br>하고 싶은 게임 있으면 알려 줘요</p>
+        <button class="chip fblink" id="fbLink" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
+      </div>
+    </div>
   </div>
-  <div class="foot">
-    <button class="fblink" id="fbLink" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
-  </div>
+
+  <footer class="foot">
+    <span>쉬엄쉬엄 오락실 · since 2026.11.13.</span>
+  </footer>
 </main>
 <script src="lib/leaderboard.js?v=12" defer></script>
 <script>
