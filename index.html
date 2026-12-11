@@ -66,6 +66,15 @@
     --tile-block: #cbdff0; --tile-snake: #c6e6d8; --tile-bunny: #f3e3b4; --tile-mole: #f5d3c8; --tile-bungeo: #f2d2dc; --tile-poop: #cbdff0; --tile-parrot: #c6e6d8; --tile-company: #ddd5ea; --tile-bear: #f3e3b4; --tile-pair: #f5d3c8;
     color-scheme: dark;
   }
+  /* 순위표·닉네임·피드백 창(lib/leaderboard.js): 홈은 다크 모드에서도 카드가 밝은 종이색이라, 창도 밝은 팔레트로 맞춘다
+     (안 맞추면 어두운 창 위에 홈의 진한 글자색이 겹쳐 글자가 안 보임) */
+  :root[data-theme="dark"] body .lb, :root[data-theme="dark"] body .lb-slot,
+  :root:not([data-theme="light"]) body .lb, :root:not([data-theme="light"]) body .lb-slot {
+    --lb-panel: #ffffff; --lb-well: #d6eefb; --lb-ink: #22263a; --lb-muted: #4d5468; --lb-line: #d9d3c6;
+    --lb-accent: #e4572e; --lb-me-bg: #fcebe5; --lb-up: #2f7d47; --lb-warn: #8a6d3b; --lb-err: #c23b3b;
+    --lb-gold: #ecd08a; --lb-gold-ink: #4a3708; --lb-silver: #d8dce3; --lb-silver-ink: #343a46; --lb-bronze: #e6bf9c; --lb-bronze-ink: #4f3219;
+    color-scheme: light;
+  }
   [hidden] { display: none !important; }
   * { box-sizing: border-box; }
   html { overflow-x: hidden; }
