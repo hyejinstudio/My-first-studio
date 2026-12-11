@@ -1,7 +1,7 @@
 # AI Game Studio — 공통 운영 규칙
 
 이 저장소는 **AI Game Studio**의 작업장이다. 웹 게임을 만들어 GitHub Pages로 배포한다.
-- 사이트: https://hyejinstudio.github.io/My-first-studio/
+- 사이트: https://swioarcade.com/ (2026-12-11 도메인 연결 — 호스팅케이알에서 구매, DNS A 185.199.108~111.153 + www CNAME, GitHub Settings → Pages → Custom domain. 예전 주소 hyejinstudio.github.io/My-first-studio/는 자동으로 새 주소로 넘어감. Cloudflare로 옮길 때는 네임서버만 바꾸면 됨)
 - 사이트 이름(사용자 결정 2026-12-10): **쉬엄쉬엄 오락실**, 짧은 이름 **쉬오**. 예전 이름 「혜진's 스튜디오」는 디자인실이 새 디자인을 적용할 때 바꾼다. 나중에 Cloudflare Pages로 옮길 때 주소 후보 `swio.pages.dev`(안 되면 `swio-arcade`) — 옮기는 방법은 사용자가 다시 물어보기로 함.
 - 저장소: `hyejinstudio/My-first-studio` (기본 브랜치 `main`)
 
@@ -23,7 +23,7 @@
 - 개발진이 진행하면서 기획안 상태를 `개발 중 → 실험실 → 출시`로 갱신한다. 기획 변경이 필요하면 개발진이 사용자에게 직접 묻는다(기획실 경유 불필요).
 
 **실험실(lab) = 출시 전 게임만 모은 별도 사이트**
-- 주소: https://hyejinstudio.github.io/My-first-studio/lab/ — 혜진's 스튜디오 화면 어디에도 링크하지 않는다. `noindex`.
+- 주소: https://swioarcade.com/lab/ — 혜진's 스튜디오 화면 어디에도 링크하지 않는다. `noindex`.
 - 파일: `lab/index.html`(실험실 목록), `lab/games/<slug>/index.html`(각 게임). 기획 문서는 그대로 `docs/games/<slug>/`.
 - 실험실 게임은 `lib/leaderboard.js`를 **불러오지 않는다**(닉네임 게이트·순위 기록 없음). 게임 코드의 `window.Leaderboard && ...` 가드는 그대로 둔다.
 - 개발진의 3장 작업 흐름에서 "배포"는 **lab 배포**를 뜻한다: QA 통과 → `lab/`만 바뀐 커밋을 main에 반영(fast-forward) → Actions 성공 확인 → 사용자에게 실험실 주소로 보고.

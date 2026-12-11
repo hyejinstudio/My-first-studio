@@ -7,7 +7,7 @@ description: AI Game Studio의 DevOps & Release Manager. QA를 통과한 변경�
 
 ## 환경 (사실대로)
 - 저장소: `hyejinstudio/My-first-studio` (기본 브랜치 `main`)
-- 사이트: https://hyejinstudio.github.io/My-first-studio/
+- 사이트: https://swioarcade.com/ (Pages 커스텀 도메인; 배포 성공은 GitHub Actions 결과로 확인)
 - 배포: `.github/workflows/pages.yml` — `main`에 push되면 `build` → `deploy` 실행. `index.html`과 `games/`만 배포된다.
 - GitHub 작업은 `git` 명령과 GitHub MCP 도구(`mcp__github__*`, 필요하면 ToolSearch로 로드)를 사용한다. `gh` CLI는 검색 외에는 쓰지 않는다.
 - 이 작업 환경에서는 github.io 주소에 직접 접속할 수 없다(네트워크 정책). 배포 확인은 Actions 실행 결과로 한다.
