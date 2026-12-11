@@ -114,6 +114,15 @@
   .tape.catch { background: var(--sun); transform: rotate(-1.8deg); font-size: clamp(18px, 2.6vw, 22px); }
   .tape.since { transform: rotate(2deg); font-size: 15px; padding: 6px 12px 5px; }
 
+  /* ---------- 인사: 쉬오가 말풍선으로 자기소개 (늘 보임) ---------- */
+  .hello { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; }
+  .hello svg { flex: none; width: 84px; height: 82px; }
+  .hello .bubble { flex: 0 1 auto; padding: 12px 20px; transform: rotate(1deg); }
+  .hello .bubble::before { top: 50%; margin-top: -11px; }
+  .hello .bubble p { flex: none; font: 400 22px/1.3 "Jua", sans-serif; }
+  .hello .bubble b { color: #20639a; font-weight: 400; }
+  @media (max-width: 639px) { .hello { gap: 12px; } .hello svg { width: 66px; height: 64px; } .hello .bubble p { font-size: 19px; } }
+
   /* ---------- 공지: 쉬오가 말풍선으로 (관리자 휴가 — 닫으면 이 기기에서 다시 안 뜸, 2026-12-21부터 자동으로 안 뜸) ---------- */
   .notice { position: relative; display: flex; align-items: flex-start; gap: 18px; margin: 0 0 30px; }
   .notice .nm { flex: none; width: 96px; height: 93px; margin-top: 4px; }
@@ -250,6 +259,11 @@
   <div class="tapes">
     <p class="tape catch">한 판 1~6분! 짧고 굵게 놀다 가요</p>
     <p class="tape since">since 2026.11.13.</p>
+  </div>
+
+  <div class="hello">
+    <svg class="breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-wave"/></svg>
+    <div class="bubble"><p>안녕! 내 이름은 <b>쉬오</b>야!</p></div>
   </div>
 
   <div class="notice" id="notice" role="status" hidden>
