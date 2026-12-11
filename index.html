@@ -130,7 +130,7 @@
   @media (max-width: 639px) { .hello { gap: 12px; } .hello svg { width: 66px; height: 64px; } .hello .bubble p { font-size: 19px; } }
   @media (min-width: 900px) { .hello svg { width: 120px; height: 117px; } .hello .bubble { padding: 16px 26px; } .hello .bubble p { font-size: 28px; } }
 
-  /* ---------- 공지: 쉬오가 말풍선으로 (관리자 휴가 — 닫으면 이 기기에서 다시 안 뜸, 2026-12-21부터 자동으로 안 뜸) ---------- */
+  /* ---------- 공지: 쉬오가 말풍선으로 (닫으면 이 기기에서 다시 안 뜸, 기한이 지나면 자동으로 안 뜸) ---------- */
   .notice { position: relative; display: flex; align-items: flex-start; gap: 18px; margin: 0 0 30px; }
   .notice .nm { flex: none; width: 96px; height: 93px; margin-top: 4px; }
   .bubble {
@@ -269,41 +269,24 @@
     </div>
   </header>
   <!-- 새 단장 환영 공지 (2026-12-11 ~ 2026-12-18, 닫으면 이 기기에서 다시 안 뜸) -->
-  <div class="notice" id="welcome" role="status" hidden>
+  <div class="notice" id="notice" role="status" hidden>
     <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-hype"/></svg>
     <div class="bubble">
       <p><span class="who">쉬오의 공지</span><b>새로워진 쉬엄쉬엄 오락실</b>에 오신 걸 환영해요!🎉 주소도 <b>swioarcade.com</b>으로 바뀌었어요. 예전 주소로 와도 자동으로 넘어오니 걱정 마세요:) 처음 한 번은 닉네임을 다시 물어봐요. <b>원래 쓰던 닉네임과 PIN</b>을 넣으면 순위 기록이 그대로 이어져요!</p>
-      <button class="nclose" type="button" id="welcomeClose" aria-label="공지 닫기">×</button>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var KEY = 'studio-notice-welcome-2026-12', END = new Date('2026-12-19T00:00:00+09:00');
-      var n = document.getElementById('welcome'), b = document.getElementById('welcomeClose');
-      var closed = false; try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      if (!closed && new Date() < END) n.hidden = false;
-      b.addEventListener('click', function () { n.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} });
-    })();
-  </script>
-
-  <div class="notice" id="notice" role="status" hidden>
-    <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-sleepy"/></svg>
-    <span class="zz floaty" aria-hidden="true">z Z</span>
-    <div class="bubble">
-      <p><span class="who">쉬오의 공지</span>관리자가 잠시 <b>본업</b> 하러 떠났어요🥲 <b>12월 셋째주</b>에 돌아올게요! 그동안 게임 그대로 즐겨주세요:) 피드백은 언제나 받고 있으니 편하게 알려주세요!</p>
       <button class="chip fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
       <button class="nclose" type="button" id="noticeClose" aria-label="공지 닫기">×</button>
     </div>
   </div>
   <script>
     (function () {
-      var KEY = 'studio-notice-vacation-2026-12f', END = new Date('2026-12-21T00:00:00+09:00');
+      var KEY = 'studio-notice-welcome-2026-12', END = new Date('2026-12-19T00:00:00+09:00');
       var n = document.getElementById('notice'), b = document.getElementById('noticeClose');
       var closed = false; try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
       if (!closed && new Date() < END) n.hidden = false;
       b.addEventListener('click', function () { n.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} });
     })();
   </script>
+
 
   <p class="sec"><svg viewBox="-6 -10 132 128" aria-hidden="true" class="breathe"><use href="#m-hype"/></svg>오늘은 뭐 하고 놀까? <small>최신순</small></p>
 
