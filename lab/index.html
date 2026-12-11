@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쉬엄쉬엄 오락실 · 개발 중</title>
+<script>
+  /* 실험실 목록은 관리자 페이지(admin/ → 실험실 탭) 안에서 본다. 바로 들어오면 관리자 페이지로 보낸다.
+     (관리자 탭 안 = iframe, 또는 이 탭에서 관리자 로그인을 한 경우는 그대로 보여 줌) */
+  (function () {
+    var ok = false;
+    try { ok = window.top !== window.self; } catch (e) { ok = true; }
+    if (!ok) { try { ok = sessionStorage.getItem('swio-admin-ok') === '1'; } catch (e) {} }
+    if (!ok) location.replace('../admin/#lab');
+  })();
+</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">

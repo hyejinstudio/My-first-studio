@@ -68,6 +68,8 @@ async function seedVisitor(ctx) {
   const listCtx = await browser.newContext(profiles[0].opts);
   await blockBackend(listCtx);
   await seedVisitor(listCtx);
+  // 실험실 목록은 관리자 로그인 뒤(관리자 탭 안 또는 같은 탭 세션)에서만 보인다 → 로그인한 것처럼 표시
+  if (LAB) await listCtx.addInitScript(() => { try { sessionStorage.setItem('swio-admin-ok', '1'); } catch (e) {} });
   const list = await listCtx.newPage();
   const listErrs = [];
   list.on('pageerror', e => listErrs.push(e.message));
