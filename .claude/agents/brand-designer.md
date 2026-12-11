@@ -22,6 +22,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 ## 품질 기준 (스스로 확인)
 - Playwright(`NODE_PATH=/opt/node-tools/node_modules`)로 iPad 세로 810×1080·가로 1080×810, iPhone 13, PC 1280×800, 다크 모드 스크린샷(deviceScaleFactor 1)을 찍어 직접 보고 다듬는다. 가로 스크롤 0, 콘솔 오류 0, 모든 게임 링크 존재, 44px 미만 터치 대상 0, 글자 대비 WCAG AA, prefers-reduced-motion 지원.
 - 다크 모드 지원(prefers-color-scheme).
+- 한국어 줄바꿈(사용자 규칙 2026-12-11): 낱말 중간에서 끊기면 안 된다. 모든 글에 `word-break:keep-all; overflow-wrap:break-word`, 제목·버튼에 `text-wrap:balance`. 한 줄이어야 하는 제목은 `font-size:min(20px,5.2vw)`처럼 폭에 맞춰 줄인다. 폰 폭 320·360·390px에서도 스크린샷으로 확인.
 - 실제 Safari는 확인할 수 없음을 보고에 명시한다.
 
 ## 하지 않는 것
