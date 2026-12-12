@@ -441,7 +441,6 @@
     <div class="rcol">
       <div class="sep"></div>
       <div class="rtimes" id="rTimes"></div>
-      <div class="rcatch" id="rCatch"></div>
       <div class="recline" id="recLine"></div>
       <div class="rbtns">
         <button class="primary" id="againBtn" type="button">다시</button>
@@ -3184,9 +3183,7 @@ var Draw = (function () {
     row(sv('icCandy'), '해님 사탕 ' + b.candy.n + '개', b.candy.pts);
     row(sv('icCloud'), '흩뜨린 구름 ' + b.pop.n + '번', b.pop.pts);
     row(sv('icDone'), '깬 판 ' + b.clear.n + '개', b.clear.pts);
-    var left = b.recess.perStage.filter(function (v) { return v != null; }), leftSum = left.reduce(function (a, v) { return a + v; }, 0);
-    var per = left.length ? ['깬 판 ' + left.length + '개의 남은 쉬는 시간 ' + leftSum + '초'] : [];
-    row(sv('icClock'), '쉬는 시간 보너스' + (per.length ? ' <i>(' + per[0] + ')</i>' : ''), b.recess.pts);
+    row(sv('icClock'), '쉬는 시간 보너스', b.recess.pts);
     if (r.lifeUps.length) h += '<span><svg viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-face"/></svg></span><span class="nm">3판마다 목숨 +1 <i>(' + r.lifeUps.length + '번)</i></span><b></b>';
     $('rCalc').innerHTML = h;
     // 판별 시간 칩(최대 12칩, 넘으면 앞부분을 "판1~k 합" 한 칩으로)
@@ -3196,29 +3193,6 @@ var Draw = (function () {
       chips = [{ lab: '판1~' + k + ' 합', ms: sum, sum: true }].concat(chips.slice(k));
     }
     $('rTimes').innerHTML = chips.map(function (c) { return '<span class="chip' + (c.ms == null ? ' miss' : '') + '">' + c.lab + ' ' + (c.ms == null ? '—' : c.sum ? secTxt(c.ms) : '<b class="num">' + Math.floor(c.ms / 1000) + '</b>초') + '</span>'; }).join('');
-    var rc = $('rCatch'); rc.innerHTML = '';
-    if (!r.catches.length) rc.innerHTML = '<div class="ok">한 번도 안 잡혔어요</div>';
-    else {
-      var cnt = [0, 0, 0, 0]; r.catches.forEach(function (c) { cnt[c.kind]++; });
-      var fc = document.createElement('div'); fc.className = 'faces';
-      var lab = document.createElement('span'); lab.textContent = '나를 잡은 구름'; lab.style.color = 'var(--muted)'; lab.style.fontSize = '14px'; fc.appendChild(lab);
-      cnt.forEach(function (n, k) {
-        if (!n) return;
-        var sp = document.createElement('span'), cvv = document.createElement('canvas');
-        drawFace(cvv, k, 26); sp.appendChild(cvv);
-        var t = document.createElement('span'); t.textContent = E.NAMES[k] + ' ×' + n; sp.appendChild(t);
-        fc.appendChild(sp);
-      });
-      rc.appendChild(fc);
-      var shown = r.catches.length > 5 ? r.catches.slice(-5) : r.catches;
-      if (shown.length < r.catches.length) { var more = document.createElement('div'); more.className = 'cl'; more.textContent = '앞의 ' + (r.catches.length - shown.length) + '번 더'; rc.appendChild(more); }
-      shown.forEach(function (c) {
-        var d = document.createElement('div'); d.className = 'cl';
-        var bb = document.createElement('b'); bb.textContent = '판' + c.stage + ' ' + clockTxt(c.stageT); d.appendChild(bb);
-        d.appendChild(document.createTextNode(c.title));
-        rc.appendChild(d);
-      });
-    }
     $('recLine').innerHTML = '<span>최고</span><b class="num">' + fmt(r.best || 0) + '</b><span>점</span>' + (r.isNew ? '<span class="badge">새 기록</span>' : '');
   }
   function again() { if (now() < G.resultLockUntil) return; beginFromButton(); }
