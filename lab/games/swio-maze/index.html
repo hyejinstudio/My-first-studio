@@ -342,6 +342,7 @@
     <symbol id="icClock" viewBox="0 0 24 24"><g class="bell"><circle cx="12" cy="13" r="8.2" fill="#fff" stroke="#22263a" stroke-width="2"/><path d="M12 8.5V13l3 2" fill="none" stroke="#22263a" stroke-width="2" stroke-linecap="round"/><path d="M5 5.5l2.5-2M19 5.5l-2.5-2" stroke="#22263a" stroke-width="2" stroke-linecap="round"/></g></symbol>
     <symbol id="icPin" viewBox="0 0 24 24"><path d="M12 12 L12 22" stroke="#22263a" stroke-width="1.8" stroke-linecap="round"/><g><path d="M12 12 L12 3 Q16 3 16 7 Z" fill="#f2795e" stroke="#22263a" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 12 L21 12 Q21 16 17 16 Z" fill="#67cba8" stroke="#22263a" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 12 L12 21 Q8 21 8 17 Z" fill="#f7c548" stroke="#22263a" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 12 L3 12 Q3 8 7 8 Z" fill="#3f9bd6" stroke="#22263a" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#22263a"/></g></symbol>
     <symbol id="icArrow" viewBox="0 0 24 24"><path d="M3.5 12 H18 M12.5 6 L19 12 L12.5 18" fill="none" stroke="#22263a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icCloudSun" viewBox="0 0 24 24"><path d="M4 17 H20 Q22.5 17 22.5 14.5 Q22.5 12 20 12 Q20 7.5 15.5 7.5 Q13 7.5 12 9.5 Q10.5 7.5 8 8 Q4.5 8.5 4.8 12 Q2 12.3 2 14.6 Q2 17 4 17 Z" fill="#fff8e6" stroke="#22263a" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.6 q1.2 1.3 2.4 0 M13.4 12.6 q1.2 1.3 2.4 0" fill="none" stroke="#22263a" stroke-width="1.1" stroke-linecap="round"/><path d="M18.6 12.2 q.9 1.3 0 1.8 q-.9 -.5 0 -1.8z" fill="#9fd3f2" stroke="#22263a" stroke-width=".7"/><circle cx="21" cy="5.2" r="1.7" fill="#f7c548" stroke="#22263a" stroke-width=".8"/><circle cx="3.6" cy="7.4" r="1.3" fill="#f7c548" stroke="#22263a" stroke-width=".7"/></symbol>
     <symbol id="icBolt" viewBox="0 0 24 24"><path d="M13.5 2 L5 13.5 H11 L9.5 22 L19 9.5 H12.8 Z" fill="#f7c548" stroke="#22263a" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <symbol id="icDone" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#d3f2e5" stroke="#22263a" stroke-width="1.8"/><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="#2f7d47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
@@ -394,7 +395,7 @@
       <div class="roles">
         <div class="role" aria-label="별 먹기"><div class="ri"><svg aria-hidden="true"><use href="#icStar"/></svg></div><span>먹기</span></div>
         <div class="role" aria-label="먹구름 피하기"><div class="ri"><svg aria-hidden="true"><use href="#icCloud"/></svg></div><span>피하기</span></div>
-        <div class="role" aria-label="해님 사탕을 먹으면 구름이 퐁"><div class="ri"><svg aria-hidden="true"><use href="#icCandy"/></svg><svg aria-hidden="true" style="width:16px"><use href="#icArrow"/></svg><svg aria-hidden="true"><use href="#icCloud"/></svg></div><span>구름 퐁</span></div>
+        <div class="role" aria-label="해님 사탕을 먹으면 연해진 구름이 퐁"><div class="ri"><svg aria-hidden="true"><use href="#icCandy"/></svg><svg aria-hidden="true" style="width:16px"><use href="#icArrow"/></svg><svg aria-hidden="true"><use href="#icCloudSun"/></svg></div><span>구름 퐁</span></div>
         <div class="role" aria-label="빨리 비우면 보너스"><div class="ri"><svg viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-face"/></svg><svg aria-hidden="true"><use href="#icClock"/></svg></div><span>빨리 비우면 보너스</span></div>
       </div>
       <div class="startrow">
@@ -1560,7 +1561,7 @@ var Engine = (function () {
   Run.prototype.caught = function (c) {
     var cause = this.causeOf(c), just = this.sun <= 0 && this.stageT - this.sunEndT <= 500;
     var tx = CAUSE[cause];
-    var rec = { stage: this.stage, stageT: this.stageT, t: this.t, kind: c.kind, id: c.id, name: NAMES[c.kind], cause: cause, title: tx[0], body: (just ? '목도리가 막 풀렸어요. ' : '') + tx[1], sunJustEnded: just, snap: this.snapshot(c) };
+    var rec = { stage: this.stage, stageT: this.stageT, t: this.t, kind: c.kind, id: c.id, name: NAMES[c.kind], cause: cause, title: tx[0], body: (just ? '목도리가 막 풀렸어요. 구름 색이 돌아오면 다시 위험해요. ' : '') + tx[1], sunJustEnded: just, snap: this.snapshot(c) };
     this.lives--;
     this.catches.push(rec); this.halt = rec;
     this.emit('caught', { rec: rec });
@@ -2192,7 +2193,8 @@ var Draw = (function () {
     ctx.scale(1, squash);
     var lw = Math.max(1.6, C * 0.075);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    cloudBody(ctx, o.kind, R, lw, k.col, P.ink);
+    var sunny = o.sunny ? 1 : 0;   // 해님 기운: 햇볕 받아 연해진 구름(크림색 몸 + 먹선 유지 + 감은 눈·물방울 + 반짝이). 파란색·겁먹은 입·흰 깜빡임 없음
+    cloudBody(ctx, o.kind, R, lw, sunny ? SUN_COL : k.col, P.ink);
     ctx.fillStyle = 'rgba(255,255,255,.55)'; ell(ctx, -R * 0.35, -R * 0.12, R * 0.18, R * 0.09, -0.5); ctx.fill();
     ctx.strokeStyle = P.ink; ctx.lineWidth = lw * 0.8;
     if (o.kind === 0) { ctx.fillStyle = '#7fc4ec'; ctx.beginPath(); ctx.moveTo(R * 0.2, R * 0.5); ctx.quadraticCurveTo(R * 0.4, R * 0.8, R * 0.2, R * 0.88); ctx.quadraticCurveTo(R * 0.0, R * 0.8, R * 0.2, R * 0.5); ctx.fill(); ctx.stroke(); }
@@ -2203,7 +2205,13 @@ var Draw = (function () {
     var ex = 0, ey = R * 0.10, es = R * 0.24;   // 눈은 가운데 고정
     if (o.kind === 3) { ey = R * 0.04; es = R * 0.2; }
     ctx.fillStyle = P.ink; ctx.strokeStyle = P.ink;
-    if (o.kind === 3 && st === 'rest') {             // 깔려서 졸음: 감은 눈
+    if (sunny) {                                      // 녹는 중: 편안히 감은 눈(아래로 둥근 호) + 볼 옆 물방울 하나
+      ctx.lineWidth = lw * 0.75;
+      [-1, 1].forEach(function (s) { ctx.beginPath(); ctx.arc(s * es, ey - es * 0.15, es * 0.36, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(-es * 0.3, ey + es * 0.75); ctx.lineTo(es * 0.3, ey + es * 0.75); ctx.stroke();
+      ctx.fillStyle = '#9fd3f2'; ctx.lineWidth = lw * 0.55; var dx = R * 0.62, dy = -R * 0.05;
+      ctx.beginPath(); ctx.moveTo(dx, dy); ctx.quadraticCurveTo(dx + R * 0.13, dy + R * 0.2, dx, dy + R * 0.25); ctx.quadraticCurveTo(dx - R * 0.13, dy + R * 0.2, dx, dy); ctx.fill(); ctx.stroke();
+    } else if (o.kind === 3 && st === 'rest') {             // 깔려서 졸음: 감은 눈
       ctx.lineWidth = lw * 0.7;
       [-1, 1].forEach(function (s) { ctx.beginPath(); ctx.arc(s * es, ey, es * 0.38, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); });
     } else if (o.kind === 2 && st === 'dizzy') {     // 어질: 빙글 눈
@@ -2220,6 +2228,10 @@ var Draw = (function () {
       ctx.beginPath(); ctx.moveTo(ex - es * 0.35, ey + es * 0.85); ctx.quadraticCurveTo(ex, ey + es * 0.6, ex + es * 0.35, ey + es * 0.85); ctx.stroke();
     }
     ctx.restore();
+    if (sunny) {   // 몸 둘레 작은 해 반짝이 3개(천천히 돎)
+      for (var si = 0; si < 3; si++) { var sa = (still ? 0.6 : t / 900) + si * TAU / 3; drawSpark(ctx, P, o.x + Math.cos(sa) * R * 1.15, o.y - C * 0.08 + Math.sin(sa) * R * 0.75, Math.max(2.5, C * 0.11)); }
+      return;
+    }
     // 상태 표식(몸 밖)
     if (o.kind === 0 && st === 'lost') bubbleMark(ctx, P, o.x + R * 0.7, o.y - R * 1.1, C, '?');
     if (o.kind === 3 && st === 'rest') { ctx.save(); ctx.fillStyle = P.ink; ctx.globalAlpha = 0.7; ctx.font = '700 ' + Math.round(C * 0.32) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('z', o.x + R * 0.9, o.y - R * 0.35 - (still ? 0 : (t / 600 % 1) * C * 0.15)); ctx.restore(); }
@@ -2227,6 +2239,21 @@ var Draw = (function () {
       for (var i = 0; i < 3; i++) { var a = (still ? 0 : t / 300) + i * TAU / 3; drawFoodAt(ctx, P, o.x + Math.cos(a) * R * 0.8, o.y - R * 0.95 + Math.sin(a) * R * 0.22, Math.max(2.5, C * 0.1)); }
     }
     if (o.kind === 2 && st === 'aim') bubbleMark(ctx, P, o.x + R * 0.75, o.y - R * 1.1, C, '!');
+  }
+  var SUN_COL = '#fff8e6';
+  function drawSpark(ctx, P, x, y, r) {   // 작은 해 반짝이(노란 원 + 짧은 햇살 4줄)
+    ctx.save(); ctx.translate(x, y); ctx.strokeStyle = P.ink; ctx.lineWidth = Math.max(1, r * 0.35); ctx.lineCap = 'round';
+    for (var i = 0; i < 4; i++) { var a = i * Math.PI / 2 + Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 1.25, Math.sin(a) * r * 1.25); ctx.lineTo(Math.cos(a) * r * 1.8, Math.sin(a) * r * 1.8); ctx.stroke(); }
+    ctx.fillStyle = P.gold; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); ctx.lineWidth = Math.max(1, r * 0.3); ctx.stroke();
+    ctx.restore();
+  }
+  // 해님 기운 중 쉬오 둘레 햇살 테두리(옅게, 천천히 돎) — "지금은 내가 세다"
+  function drawSunAura(ctx, P, x, y, C, t, still) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(still ? 0 : t / 2400);
+    ctx.strokeStyle = P.gold; ctx.globalAlpha = 0.9; ctx.lineWidth = Math.max(2, C * 0.08); ctx.lineCap = 'round';
+    for (var i = 0; i < 8; i++) { var a = i * TAU / 8; ctx.beginPath(); ctx.moveTo(Math.cos(a) * C * 0.72, Math.sin(a) * C * 0.72); ctx.lineTo(Math.cos(a) * C * 0.86, Math.sin(a) * C * 0.86); ctx.stroke(); }
+    ctx.globalAlpha = 0.18; ctx.fillStyle = P.gold; ctx.beginPath(); ctx.arc(0, 0, C * 0.66, 0, TAU); ctx.fill();
+    ctx.restore();
   }
   function bubbleMark(ctx, P, x, y, C, ch) {
     var r = Math.max(6, C * 0.24);
@@ -2426,7 +2453,7 @@ var Draw = (function () {
     islands: islands, blitBoard: blitBoard, drawBoard: drawBoard, drawWalls: drawWalls,
     drawSwio: drawSwio, drawNextArrow: drawNextArrow, drawTurnMark: drawTurnMark, drawFood: drawFood, drawFoodAt: drawFoodAt, drawPower: drawPower,
     cloudPath: cloudPath, drawChaser: drawChaser, drawZone: drawZone, drawFeet: drawFeet, drawWind: drawWind, drawBolt: drawBolt, drawRing: drawRing,
-    drawPop: drawPop, drawBubble: drawBubble, padCircle: padCircle, drawPad: drawPad, drawFinger: drawFinger, drawKeys: drawKeys, bubbleMark: bubbleMark
+    drawPop: drawPop, drawBubble: drawBubble, drawSunAura: drawSunAura, drawSpark: drawSpark, padCircle: padCircle, drawPad: drawPad, drawFinger: drawFinger, drawKeys: drawKeys, bubbleMark: bubbleMark
   };
 })();
 </script>
@@ -2626,9 +2653,11 @@ var Draw = (function () {
       var e = list[i];
       switch (e.type) {
         case 'star': Sound.play('dot'); G.vanish.push({ cell: e.cell, t: tn }); if (tn - G.eatAt > 120) G.eatAt = tn; break;
-        case 'candy': Sound.play('power'); Sound.power('on'); G.candyFx.push({ cell: e.cell, t: tn }); live('해님 사탕! 닿은 구름이 퐁 흩어져요'); break;
+        case 'candy': if (!G.hint.sun1) { G.hint.sun1 = 1; addBubble('연해진 구름은 퐁!', function () { return G.run ? [G.run.sw.r, G.run.sw.c] : null; }); }
+          Sound.play('power'); Sound.power('on'); G.candyFx.push({ cell: e.cell, t: tn }); live('해님 사탕! 닿은 구름이 퐁 흩어져요'); break;
         case 'sunWarn': Sound.power('warn'); break;   // 목도리 바느질 땀이 사라지기 시작하는 같은 프레임(이 프레임의 draw가 그림)
-        case 'sunEnd': Sound.power(null); live('해님 기운 끝'); break;
+        case 'sunEnd': if (!G.hint.sun2) { G.hint.sun2 = 1; addBubble('이제 다시 피해요', function () { return G.run ? [G.run.sw.r, G.run.sw.c] : null; }); }
+          Sound.power(null); live('해님 기운 끝'); break;
         case 'pop': Sound.play('catch', { n: 1 }); G.pops.push({ r: e.r, c: e.c, t: tn }); goldScore(); break;
         case 'windWarn': Sound.play('windWarn'); break;
         case 'recessEnd': Sound.play('bell'); $('recessPill').classList.add('over'); live('쉬는 시간 끝! 구름이 조금 빨라져요'); break;
@@ -2969,6 +2998,13 @@ var Draw = (function () {
     if (tn - G.eatAt < 120 && !reduced()) return 'eat';
     return 'normal';
   }
+  // 해님 기운 중 구름 모습: 판정(해님 > 0이면 판 위 모든 구름이 닿으면 퐁)과 똑같이 판 위 모든 구름이 연해짐.
+  // 끝나 감 1.5초 = 0.2초마다 원래 색 ↔ 연한 색(초당 2.5번, 경고음 '똑·딱' 0.4초 박자와 맞춤). 모션 줄이기면 깜빡이지 않고 연한 색 유지
+  function cloudSunny(run, still) {
+    if (run.sun <= 0) return false;
+    if (run.sun > T.sunWarn || still) return true;
+    return Math.floor((T.sunWarn - run.sun) / 200) % 2 === 1;
+  }
   // V: {tn(연출 ms), still, demo, fx, hintFinger, sw state...}
   function drawScene(c, L, run, V) {
     var tn = V.tn, still = V.still, m = run.m, C = L.C, st = run.stageT, s = run.sw;
@@ -3022,12 +3058,14 @@ var Draw = (function () {
     run.clouds.forEach(function (cl) { if (cl.on) items.push({ r: cl.r, cl: cl }); });
     items.push({ r: s.r + 0.001, sw: true });
     items.sort(function (a, b) { return a.r - b.r; });
+    var sunnyNow = cloudSunny(run, still);
     items.forEach(function (it) {
       if (it.sw) {
         var stt = V.demo ? (run.sun > 0 ? (run.sun <= T.sunWarn ? 'powerEnd' : 'power') : 'normal') : swioState(run, tn);
         if (s.dir) run._face = Dr.AD[s.dir];
         var hop = 0;
         if (stt === 'win' && !still && fx) { var e2 = fx.el % 440; hop = fx.el < 880 ? Math.sin(Math.min(1, e2 / 220) * Math.PI) * C * 0.25 : 0; }
+        if (run.sun > 0 && (stt === 'power' || stt === 'powerEnd')) Dr.drawSunAura(c, P, Dr.px(L, s.c), Dr.py(L, s.r), C, tn, still);
         Dr.drawSwio(c, P, { x: Dr.px(L, s.c), y: Dr.py(L, s.r), C: C, dir: run._face || 'D', t: tn, moving: !!s.dir && (G.mode === 'play' || V.demo), state: stt, stitch: run.sun / T.sunWarn, still: still, hop: hop });
         return;
       }
@@ -3039,7 +3077,7 @@ var Draw = (function () {
       var look = null;
       if (cl.kind === 3 && cl.state === 'watch') { var lx = s.c - cl.c, ly = s.r - cl.r; look = Math.abs(lx) > Math.abs(ly) ? [Math.sign(lx), 0] : [0, Math.sign(ly)]; }
       if (cl.kind === 0 && (cl.state === 'trail' || cl.state === 'seek')) look = [0, 1];
-      Dr.drawChaser(c, P, { x: x, y: y, C: C, kind: cl.kind, dir: cl.dir || cl.aimDir || 'down', t: tn, state: cl.state, scale: sc, alpha: alpha, still: still, look: look, wakeK: cl.state === 'wake' ? 1 - cl.timer / T.flat.wake : 0 });
+      Dr.drawChaser(c, P, { x: x, y: y, C: C, kind: cl.kind, dir: cl.dir || cl.aimDir || 'down', t: tn, state: cl.state, scale: sc, alpha: alpha, still: still, look: look, wakeK: cl.state === 'wake' ? 1 - cl.timer / T.flat.wake : 0, sunny: sunnyNow });
     });
     // 미리 넣은 방향 + 꺾을 칸
     if ((G.mode === 'play' || G.mode === 'ready' || G.mode === 'resume' || V.demo) && s.want) {
