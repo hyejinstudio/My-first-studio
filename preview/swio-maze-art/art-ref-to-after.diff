@@ -1,0 +1,203 @@
+--- art-ref.js	2026-12-12 02:02:01.526927387 +0000
++++ art-after.js	2026-12-12 02:05:31.485045000 +0000
+@@ -23,9 +23,9 @@
+       dim: 'rgba(234,246,253,.72)', nextArrow: 'rgba(34,38,58,.55)'
+     },
+     dark: {   // 사이트 다크 모드와 같은 원칙: 페이지는 밤하늘, 놀이판(종이 스티커)은 밝은 종이색 그대로 + 살짝 어둡게
+-      board: '#d3e3f0', boardDot: 'rgba(40,90,140,.20)', frame: '#f3efe6',
++      board: '#c5d6e5', boardDot: 'rgba(40,90,140,.20)', frame: '#e8e2d5',
+       ink: '#22263a', shadow: 'rgba(0,0,0,.55)', paper: '#f3efe6',
+-      wall: ['#c6e6d8', '#f3e3b4', '#f5d3c8', '#ddd5ea', '#f2d2dc'],
++      wall: ['#bcdccd', '#e9d8a8', '#ebc8bd', '#d2cae0', '#e8c7d1'],
+       wallTone: 'rgba(34,38,58,.08)',
+       body: '#fffaf0', bodyShade: '#f1e6cf', coral: '#f2795e', mint: '#67cba8', blush: '#f6a08c', hi: '#ffffff',
+       floorShadow: 'rgba(34,38,58,.20)',
+@@ -165,31 +165,17 @@
+     if (dir === 'U') ay = 2;
+     var bob = Math.sin(t / 160) * 2;
+     ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(60, 30); ctx.lineTo(62 + ax, 12 + ay + bob); ctx.stroke();
+-    ctx.fillStyle = st === 'caught' ? P.muted : P.coral; ctx.lineWidth = lw * 0.9;
++    ctx.fillStyle = P.coral; ctx.lineWidth = lw * 0.9;
+     ctx.beginPath(); ctx.arc(63 + ax, 9 + ay + bob, 10, 0, TAU); ctx.fill(); ctx.stroke();
+     ctx.fillStyle = P.hi; ctx.globalAlpha = .85; ell(ctx, 59.5 + ax, 5.5 + ay + bob, 3.2, 2.2, -0.5); ctx.fill(); ctx.globalAlpha = 1;
+     // 몸
+     ctx.fillStyle = P.body; ctx.lineWidth = lw; ctx.fill(SW_BODY); ctx.fillStyle = P.bodyShade; ctx.fill(SW_SHADE); ctx.stroke(SW_BODY);
+     // 몸 하이라이트
+-    ctx.fillStyle = P.hi; ell(ctx, 36, 46, 8, 4.5, -0.61); ctx.fill();
+-    // 역전(파워) = 민트 띠(목도리)를 두름. 끝날 때가 가까우면 띠 점선이 줄어듦
+-    if (st === 'power' || st === 'powerEnd') {
+-      ctx.fillStyle = P.mint; ctx.lineWidth = lw * 0.9;
+-      rr(ctx, 16, 84, 88, 22, 11); ctx.fill(); ctx.stroke();
+-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 5]); ctx.globalAlpha = .9;
+-      ctx.beginPath(); ctx.moveTo(24, 95); ctx.lineTo(96, 95); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+-      // 띠 끝자락이 이동 반대쪽으로 휘날림
+-      var tail = dir === 'L' ? 1 : dir === 'R' ? -1 : 0;
+-      if (tail) {
+-        ctx.fillStyle = P.mint; ctx.strokeStyle = P.ink; ctx.lineWidth = lw * 0.8;
+-        var bx = tail > 0 ? 100 : 20, flap = Math.sin(t / 90) * 4;
+-        ctx.beginPath(); ctx.moveTo(bx, 88); ctx.lineTo(bx + tail * 22, 84 + flap); ctx.lineTo(bx + tail * 20, 98 + flap); ctx.lineTo(bx, 100); ctx.closePath(); ctx.fill(); ctx.stroke();
+-      }
+-      ctx.strokeStyle = P.ink;
+-    }
++    if (dir !== 'U') { ctx.fillStyle = P.hi; ell(ctx, 36, 46, 8, 4.5, -0.61); ctx.fill(); }
+     // 얼굴 (위로 갈 때는 뒷모습: 얼굴 없음)
++    ctx.save(); ctx.clip(SW_BODY);   // 얼굴·볼이 몸 밖으로 삐져나오지 않게
+     if (dir !== 'U') {
+-      var fx = dir === 'L' ? -9 : dir === 'R' ? 9 : 0;
++      var fx = dir === 'L' ? -7 : dir === 'R' ? 7 : 0;
+       ctx.fillStyle = P.blush; ctx.globalAlpha = .8;
+       ell(ctx, 31 + fx, 81, 7.5, 4.2); ctx.fill(); ell(ctx, 89 + fx, 81, 7.5, 4.2); ctx.fill(); ctx.globalAlpha = 1;
+       if (st === 'caught') {        // 놀람: 흰자 큰 눈 + 작은 '오' 입
+@@ -214,7 +200,25 @@
+       }
+     } else {
+       // 뒷모습: 등 한가운데 작은 하이라이트 + 꼬리 같은 둥근 점(뒤임을 알림)
+-      ctx.fillStyle = P.bodyShade; ell(ctx, 60, 70, 14, 10); ctx.fill();
++      // 뒷모습: 가운데 타원 없이, 하이라이트를 반대편(오른쪽 위)으로 옮겨 '뒤통수'임을 알림
++      ctx.fillStyle = P.hi; ell(ctx, 84, 46, 8, 4.5, 0.61); ctx.fill();
++    }
++    ctx.restore();
++    ctx.lineWidth = lw; ctx.strokeStyle = P.ink; ctx.stroke(SW_BODY);   // 클립 경계 위로 먹선 다시
++    // 역전 (얼굴 뒤에 그려 입·볼을 가리지 않음)(파워) = 민트 띠(목도리)를 두름. 끝날 때가 가까우면 띠 점선이 줄어듦
++    if (st === 'power' || st === 'powerEnd') {
++      ctx.fillStyle = P.mint; ctx.lineWidth = lw * 0.9;
++      rr(ctx, 17, 90, 86, 18, 9); ctx.fill(); ctx.stroke();
++      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 5]); ctx.globalAlpha = .9;
++      ctx.beginPath(); ctx.moveTo(25, 99); ctx.lineTo(95, 99); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
++      // 띠 끝자락이 이동 반대쪽으로 휘날림
++      var tail = dir === 'L' ? 1 : dir === 'R' ? -1 : 0;
++      if (tail) {
++        ctx.fillStyle = P.mint; ctx.strokeStyle = P.ink; ctx.lineWidth = lw * 0.8;
++        var bx = tail > 0 ? 100 : 20, flap = Math.sin(t / 90) * 4;
++        ctx.beginPath(); ctx.moveTo(bx, 92); ctx.lineTo(bx + tail * 20, 88 + flap); ctx.lineTo(bx + tail * 18, 100 + flap); ctx.lineTo(bx, 104); ctx.closePath(); ctx.fill(); ctx.stroke();
++      }
++      ctx.strokeStyle = P.ink;
+     }
+     ctx.restore();
+   }
+@@ -231,12 +235,12 @@
+ 
+   /* ---------- 먹이 = 별 조각 (4갈래 반짝 별) — 둥근 점 아님 ---------- */
+   function drawFood(ctx, L, P, x, y, seed) {
+-    var r = clamp(L.C * 0.17, 3, 7), rot = ((seed * 37) % 8) * 0.1;   // 칸마다 살짝 다른 기울기(고정)
++    var r = clamp(L.C * 0.20, 3.8, 8), rot = ((seed * 37) % 8) * 0.1;   // 칸마다 살짝 다른 기울기(고정)
+     ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+     ctx.beginPath();
+-    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, rr2 = i % 2 ? r * 0.42 : r; ctx.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); }
++    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, rr2 = i % 2 ? r * 0.36 : r; ctx.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); }
+     ctx.closePath(); ctx.fillStyle = P.star; ctx.fill();
+-    ctx.strokeStyle = P.starEdge; ctx.lineWidth = Math.max(1, r * 0.22); ctx.lineJoin = 'round'; ctx.stroke();
++    ctx.strokeStyle = P.starEdge; ctx.lineWidth = Math.max(1, r * 0.17); ctx.lineJoin = 'round'; ctx.stroke();
+     ctx.restore();
+   }
+ 
+@@ -263,44 +267,42 @@
+     { name: '뭉게', col: '#8d9bb8' },
+     { name: '길쭉', col: '#a88fcf' },
+     { name: '뾰족', col: '#6f9a9c' },
+-    { name: '납작', col: '#a8907c' }
++    { name: '납작', col: '#a6a093' }
++  ];
++  /* 모든 구름: 가로 ≥ 세로 × 1.6, 울퉁불퉁한 쪽은 '위', 바닥은 반듯한 먹선(치마·톱니 밑단 금지).
++   * 봉우리 목록 [중심x, 중심y, 반지름] (R 단위) + 바닥 y + 좌우 끝 x. */
++  var CLOUD = [
++    { b: 0.42, w: 1.10, bumps: [[-0.62, 0.05, 0.40], [-0.12, -0.22, 0.52], [0.48, -0.02, 0.44]] },                     // 뭉게: 봉우리 3
++    { b: 0.34, w: 1.28, bumps: [[-0.85, 0.06, 0.30], [-0.35, -0.12, 0.42], [0.20, -0.18, 0.44], [0.75, 0.0, 0.34]] },  // 길쭉이: 낮고 김
++    null,                                                                                                              // 뾰족이: 아래 별도(뾰족 봉우리)
++    { b: 0.30, w: 1.24, bumps: [[-0.82, 0.10, 0.24], [-0.38, 0.0, 0.30], [0.08, -0.02, 0.30], [0.52, 0.02, 0.28], [0.92, 0.12, 0.22]] } // 납작이: 봉우리 5, 아주 낮음
+   ];
+-  function cloudPath(ctx, kind, R) {
++  // g = 바깥으로 키울 px(먹선용). 봉우리 원 + 바닥 둥근 사각형을 합친 모양(nonzero) → 속 선 없이 깔끔한 외곽.
++  function cloudPath(ctx, kind, R, g) {
++    g = g || 0;
+     ctx.beginPath();
+-    if (kind === 0) {           // 뭉게: 봉우리 3 + 평평한 바닥
+-      ctx.moveTo(-R * 0.95, R * 0.45);
+-      ctx.arc(-R * 0.5, R * 0.05, R * 0.48, Math.PI * 0.85, Math.PI * 1.6);
+-      ctx.arc(R * 0.05, -R * 0.28, R * 0.6, Math.PI * 1.1, Math.PI * 1.9);
+-      ctx.arc(R * 0.55, R * 0.08, R * 0.45, Math.PI * 1.4, Math.PI * 0.15);
+-      ctx.lineTo(R * 0.95, R * 0.45); ctx.quadraticCurveTo(R * 0.95, R * 0.62, R * 0.75, R * 0.62);
+-      ctx.lineTo(-R * 0.75, R * 0.62); ctx.quadraticCurveTo(-R * 0.95, R * 0.62, -R * 0.95, R * 0.45);
+-    } else if (kind === 1) {    // 길쭉: 가로로 긴 알약 + 봉우리 2
+-      ctx.moveTo(-R * 1.1, R * 0.2);
+-      ctx.arc(-R * 0.55, R * 0.05, R * 0.55, Math.PI, Math.PI * 1.75);
+-      ctx.arc(R * 0.3, -R * 0.12, R * 0.62, Math.PI * 1.2, Math.PI * 1.95);
+-      ctx.arc(R * 0.7, R * 0.1, R * 0.42, Math.PI * 1.6, Math.PI * 0.5);
+-      ctx.lineTo(-R * 0.6, R * 0.52); ctx.arc(-R * 0.6, R * 0.1, R * 0.42, Math.PI * 0.5, Math.PI);
+-    } else if (kind === 2) {    // 뾰족: 봉우리 2 + 톱니 바닥
+-      ctx.moveTo(-R * 0.9, R * 0.35);
+-      ctx.arc(-R * 0.3, -R * 0.05, R * 0.62, Math.PI * 0.95, Math.PI * 1.75);
+-      ctx.arc(R * 0.4, -R * 0.02, R * 0.55, Math.PI * 1.3, Math.PI * 0.1);
+-      ctx.lineTo(R * 0.9, R * 0.35);
+-      for (var i = 0; i < 4; i++) { var x0 = R * 0.9 - i * R * 0.45; ctx.lineTo(x0 - R * 0.22, R * 0.62); ctx.lineTo(x0 - R * 0.45, R * 0.35); }
+-    } else {                    // 납작: 낮고 넓은 안개 (봉우리 4개, 납작)
+-      ctx.moveTo(-R * 1.15, R * 0.35);
+-      ctx.arc(-R * 0.75, R * 0.1, R * 0.36, Math.PI * 0.9, Math.PI * 1.8);
+-      ctx.arc(-R * 0.2, -R * 0.02, R * 0.42, Math.PI * 1.15, Math.PI * 1.85);
+-      ctx.arc(R * 0.38, 0, R * 0.4, Math.PI * 1.15, Math.PI * 1.85);
+-      ctx.arc(R * 0.85, R * 0.12, R * 0.32, Math.PI * 1.3, Math.PI * 0.2);
+-      ctx.lineTo(R * 1.1, R * 0.42); ctx.quadraticCurveTo(R * 1.1, R * 0.52, R * 0.95, R * 0.52);
+-      ctx.lineTo(-R * 1.0, R * 0.52); ctx.quadraticCurveTo(-R * 1.15, R * 0.52, -R * 1.15, R * 0.35);
++    if (kind === 2) {           // 뾰족이: 위가 뾰족뾰족(번개 구름 머리), 바닥은 반듯 — 이 모양은 꺾은선이라 lineWidth로 먹선
++      var bY = R * 0.40, w = R * 1.12, top = [[-1.12, 0.10], [-0.86, -0.30], [-0.62, -0.08], [-0.30, -0.56], [-0.02, -0.20], [0.30, -0.60], [0.58, -0.16], [0.88, -0.34], [1.12, 0.08]];
++      ctx.moveTo(-w, bY - R * 0.12);
++      top.forEach(function (p) { ctx.lineTo(p[0] * R, p[1] * R); });
++      ctx.lineTo(w, bY - R * 0.12); ctx.quadraticCurveTo(w, bY, w - R * 0.14, bY); ctx.lineTo(-w + R * 0.14, bY); ctx.quadraticCurveTo(-w, bY, -w, bY - R * 0.12);
++      ctx.closePath(); return;
+     }
+-    ctx.closePath();
++    var k = CLOUD[kind], by = k.b * R, top = by - R * 0.42;
++    k.bumps.forEach(function (q) { ctx.moveTo(q[0] * R + q[2] * R + g, q[1] * R); ctx.arc(q[0] * R, q[1] * R, q[2] * R + g, 0, TAU); });
++    var x0 = -k.w * R - g, y0 = top - g, ww = 2 * k.w * R + 2 * g, hh = by - top + 2 * g, rad = R * 0.22 + g;
++    if (ctx.roundRect) { ctx.moveTo(x0 + rad, y0); ctx.roundRect(x0, y0, ww, hh, rad); } else ctx.rect(x0, y0, ww, hh);
++  }
++  // 몸 그리기: 먹선(키운 모양) → 색(제 크기)
++  function cloudBody(ctx, kind, R, lw, fill, ink) {
++    if (kind === 2) { cloudPath(ctx, 2, R); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke(); return; }
++    cloudPath(ctx, kind, R, lw / 2); ctx.fillStyle = ink; ctx.fill('nonzero');
++    cloudPath(ctx, kind, R, -lw / 2); ctx.fillStyle = fill; ctx.fill('nonzero');
+   }
+   // o: {x, y, C, kind, dir, t, state, frac(0..1 남은 역전), dark}
+   function drawChaser(ctx, P, o) {
+     var C = o.C, t = o.t || 0, k = CK[o.kind], st = o.state || 'chase';
+-    var R = C * (st === 'puff' ? 0.26 : 0.52);
++    var R = C * (st === 'puff' ? 0.26 : [0.60, 0.54, 0.58, 0.56][o.kind]);   // 납작해진 만큼 키워 쉬오와 비슷한 존재감
+     var col = k.col;   // 놀이판이 다크에서도 종이색이라 라이트·다크 같은 색
+     var d = { L: [-1, 0], R: [1, 0], U: [0, -1], D: [0, 1] }[o.dir || 'D'];
+     var float = Math.sin(t / 300 + o.kind) * C * 0.05;
+@@ -308,6 +310,7 @@
+     // 떠 있음 = 바닥 그림자가 몸과 떨어져 있음
+     ctx.fillStyle = P.floorShadow; ell(ctx, o.x, o.y + C * 0.40, R * 0.75, C * 0.09); ctx.fill();
+     ctx.translate(o.x, o.y - C * 0.08 + float);
++    ctx.rotate(d[0] * 0.10);   // 방향 = 몸 기울기(앞으로 쏠림)
+     if (st === 'scared') { var w = Math.sin(t / 45) * C * 0.03; ctx.translate(w, 0); }
+     var lw = Math.max(1.6, C * 0.075);
+     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+@@ -322,20 +325,20 @@
+       cloudPath(ctx, o.kind, R);
+       ctx.setLineDash([lw * 2.2, lw * 1.6]); ctx.strokeStyle = P.ink; ctx.lineWidth = lw; ctx.stroke(); ctx.setLineDash([]);
+     } else {
+-      ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = lw; ctx.stroke();
++      cloudBody(ctx, o.kind, R, lw, col, P.ink);
+       ctx.fillStyle = 'rgba(255,255,255,.55)'; ell(ctx, -R * 0.35, -R * 0.12, R * 0.18, R * 0.09, -0.5); ctx.fill();
+     }
+     // 종류 표식 (색 외 구분 2): 뭉게 = 빗방울 1개 / 길쭉 = 꼬리 바람줄 2개 / 뾰족 = 번개 꼬리 / 납작 = 안개 줄 2개
+     if (st !== 'puff') {
+       ctx.strokeStyle = P.ink; ctx.lineWidth = lw * 0.8;
+-      if (o.kind === 0) { ctx.fillStyle = '#7fc4ec'; ctx.beginPath(); ctx.moveTo(R * 0.2, R * 0.7); ctx.quadraticCurveTo(R * 0.38, R * 0.95, R * 0.2, R * 1.02); ctx.quadraticCurveTo(R * 0.02, R * 0.95, R * 0.2, R * 0.7); ctx.fill(); ctx.stroke(); }
+-      if (o.kind === 1) { ctx.beginPath(); ctx.moveTo(-R * 1.15, -R * 0.1); ctx.lineTo(-R * 1.45, -R * 0.1); ctx.moveTo(-R * 1.2, R * 0.2); ctx.lineTo(-R * 1.55, R * 0.2); ctx.stroke(); }
+-      if (o.kind === 2) { ctx.fillStyle = P.gold; ctx.beginPath(); ctx.moveTo(R * 0.05, R * 0.55); ctx.lineTo(-R * 0.15, R * 0.88); ctx.lineTo(R * 0.02, R * 0.86); ctx.lineTo(-R * 0.1, R * 1.12); ctx.lineTo(R * 0.22, R * 0.78); ctx.lineTo(R * 0.06, R * 0.8); ctx.closePath(); ctx.fill(); ctx.lineWidth = lw * 0.6; ctx.stroke(); }
+-      if (o.kind === 3) { ctx.beginPath(); ctx.moveTo(-R * 0.7, R * 0.78); ctx.lineTo(R * 0.1, R * 0.78); ctx.moveTo(-R * 0.2, R * 0.95); ctx.lineTo(R * 0.6, R * 0.95); ctx.stroke(); }
++      if (o.kind === 0) { ctx.fillStyle = '#7fc4ec'; ctx.beginPath(); ctx.moveTo(R * 0.2, R * 0.5); ctx.quadraticCurveTo(R * 0.4, R * 0.8, R * 0.2, R * 0.88); ctx.quadraticCurveTo(R * 0.0, R * 0.8, R * 0.2, R * 0.5); ctx.fill(); ctx.stroke(); }
++      if (o.kind === 1) { ctx.beginPath(); ctx.moveTo(-R * 1.4, -R * 0.05); ctx.lineTo(-R * 1.7, -R * 0.05); ctx.moveTo(-R * 1.4, R * 0.2); ctx.lineTo(-R * 1.8, R * 0.2); ctx.stroke(); }
++      if (o.kind === 2) { ctx.fillStyle = P.gold; ctx.beginPath(); ctx.moveTo(R * 0.08, R * 0.40); ctx.lineTo(-R * 0.14, R * 0.72); ctx.lineTo(R * 0.03, R * 0.70); ctx.lineTo(-R * 0.08, R * 0.98); ctx.lineTo(R * 0.24, R * 0.62); ctx.lineTo(R * 0.08, R * 0.64); ctx.closePath(); ctx.fill(); ctx.lineWidth = lw * 0.6; ctx.stroke(); }
++      if (o.kind === 3) { ctx.beginPath(); ctx.moveTo(-R * 0.8, R * 0.56); ctx.lineTo(R * 0.1, R * 0.56); ctx.moveTo(-R * 0.3, R * 0.74); ctx.lineTo(R * 0.7, R * 0.74); ctx.stroke(); }
+     }
+     // 얼굴: 눈이 진행 방향을 봄
+-    var ex = d[0] * R * 0.12, ey = d[1] * R * 0.08 + R * 0.12, es = R * 0.24;
+-    if (o.kind === 3) ey += R * 0.02;
++    var ex = 0, ey = R * 0.10, es = R * 0.24;   // 눈은 가운데 고정(눈동자로 방향을 보이지 않음)
++    if (o.kind === 3) { ey = R * 0.04; es = R * 0.2; }   // 납작이: 몸이 낮아 얼굴을 조금 작게
+     ctx.fillStyle = P.ink; ctx.strokeStyle = P.ink;
+     if (st === 'scared') {           // >< 눈 + 물결 입 대신 작은 '흐' 세모 입 + 땀
+       ctx.lineWidth = lw * 0.8;
