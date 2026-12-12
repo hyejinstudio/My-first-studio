@@ -147,6 +147,20 @@
   .labbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 max(16px, env(safe-area-inset-left)) 10px; }
   .labbar .note { font-size: 13px; color: var(--muted); flex: 1 1 200px; }
   #labFrame { display: block; width: 100%; height: calc(100dvh - 150px); min-height: 520px; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
+  /* 실험실 탭: 화면 한 장에 꼭 맞게(바깥 페이지는 스크롤 안 함). 게임 안을 만지면 바깥 페이지가 안 움직여서
+     틀이 화면보다 길면 아래가 안 보이던 문제(2026-12-12 폰에서 발견) */
+  body.labmode { height: 100vh; height: 100dvh; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column;
+    padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 0; }
+  body.labmode main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+  body.labmode .head { margin-bottom: 8px; }
+  body.labmode h1 { font-size: 20px; }
+  body.labmode #stamp { display: none; }
+  body.labmode .tabs { margin-bottom: 8px; }
+  body.labmode .labpane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body.labmode .labbar { margin-bottom: 8px; }
+  body.labmode .labbar .btn { height: 40px; padding: 0 12px; font-size: 14px; }
+  body.labmode #labFrame { flex: 1; height: auto; min-height: 0; }
+  @media (max-width: 640px) { body.labmode .labbar .note { display: none; } }
   @media (max-width: 640px) {
     .barcell { display: none; }
     th.hide-s, td.hide-s { display: none; }
@@ -190,6 +204,7 @@
     <div class="labbar">
       <button class="btn" id="labHome" type="button">실험실 목록</button>
       <button class="btn" id="labReload" type="button">새로고침</button>
+      <button class="btn" id="labOpen" type="button">새 탭으로</button>
       <span class="note">출시 전 게임이에요. 여기 기록은 순위표에 올라가지 않아요.</span>
     </div>
     <iframe id="labFrame" title="실험실" allow="autoplay; fullscreen"></iframe>
@@ -267,7 +282,7 @@
   }
 
   function showLogin() {
-    $('login').hidden = false; $('dash').hidden = true; $('tools').hidden = true; $('tabs').hidden = true; $('labPane').hidden = true;
+    $('login').hidden = false; $('dash').hidden = true; $('tools').hidden = true; $('tabs').hidden = true; $('labPane').hidden = true; document.body.classList.remove('labmode');
     try { sessionStorage.removeItem('swio-admin-ok'); } catch (e) {}
     $('labFrame').removeAttribute('src');
     $('stamp').textContent = '관리자 전용 페이지예요.';
@@ -518,6 +533,7 @@
     var lab = t === 'lab';
     $('tabStats').setAttribute('aria-selected', String(!lab)); $('tabLab').setAttribute('aria-selected', String(lab));
     $('dash').hidden = lab; $('tools').hidden = lab; $('labPane').hidden = !lab;
+    document.body.classList.toggle('labmode', lab);
     if (lab && !$('labFrame').getAttribute('src')) $('labFrame').setAttribute('src', LAB_URL);
     try { history.replaceState(null, '', lab ? '#lab' : location.pathname + location.search); } catch (e) {}
     if (!lab && lastDaily) renderDaily(lastDaily);
@@ -525,6 +541,11 @@
   $('tabStats').addEventListener('click', function () { showTab('stats'); });
   $('tabLab').addEventListener('click', function () { showTab('lab'); });
   $('labHome').addEventListener('click', function () { $('labFrame').setAttribute('src', LAB_URL + '&t=' + Date.now()); });
+  $('labOpen').addEventListener('click', function () {
+    var f = $('labFrame'), u = f.getAttribute('src') || LAB_URL;
+    try { u = f.contentWindow.location.href; } catch (e) {}
+    window.open(u, '_blank');
+  });
   $('labReload').addEventListener('click', function () {
     var f = $('labFrame');
     try { f.contentWindow.location.reload(); } catch (e) { f.setAttribute('src', f.getAttribute('src')); }
