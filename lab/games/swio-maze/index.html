@@ -61,6 +61,7 @@
 
   /* 상단 바 */
   .top { flex: none; height: 52px; width: var(--sw, 600px); display: flex; align-items: center; gap: 8px; }
+  body.steer .top, body.steer .app { touch-action: none; }   /* v1.7: 게임 중엔 상단 바 빈 곳에서도 밀기 */
   body.low .top { display: none; }
   .home {
     flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; margin-left: -8px;
@@ -1083,7 +1084,7 @@ var Engine = (function () {
     recess: [90000, 90000, 100000], late: 1.10,
     windEvery: 6000, windWarn: 1500,
     popBack: 8000, popWarn: 1000, enterWarn: 1000,
-    hit: 0.60, lateTurn: 0.20, safe: 3,
+    hit: 0.60, lateTurn: 0.20, lateTurnHuman: 0.36, safe: 3,   // v1.7: 사람 입력 모서리 도움 0.36칸 ≈ 60ms(쉬오 6칸/초). 봇은 0.20 그대로
     // 납작이 집(A·B)과 바로 옆 칸의 별: design 원안 true(별 있음). 쉬는 납작이는 집 칸에 깔려 있고 구역 입구가 모두 집에서 R칸이라
     // 집 별은 해님 사탕으로 그 납작이를 흩뜨려야만, 바로 옆 별은 0.03초 안에 뒤돌아야만 먹을 수 있다 → 사탕을 다른 데 쓰면 판을 못 깸.
     // false = 그 칸들에 별 없음(안개 한가운데 = 납작이 자리). CEO 확인 필요
@@ -1297,7 +1298,8 @@ var Engine = (function () {
   };
 
   // ----- 입력 (design 3절 예약 규칙) -----
-  Run.prototype.input = function (d) {
+  // lt: 갈림길 중심을 지나친 뒤 몇 칸까지 되돌려 꺾어 줄지(기본 T.lateTurn = 봇·시뮬레이터). 사람 입력은 앱이 T.lateTurnHuman을 넘긴다(v1.7)
+  Run.prototype.input = function (d, lt) {
     if (!DV[d] || this.end || this.halt || this.cleared) return null;
     var s = this.sw, m = this.m;
     if (s.dir && d === OPP[s.dir]) { s.dir = d; s.want = null; return 'reverse'; }
@@ -1309,16 +1311,16 @@ var Engine = (function () {
     if (d === s.dir) { s.want = null; return 'same'; }
     var v = DV[s.dir], ax = v[0] ? 'r' : 'c', x = s[ax], sg = v[0] || v[1];
     var base = sg > 0 ? Math.floor(x + 1e-9) : Math.ceil(x - 1e-9), passed = Math.abs(x - base);
-    if (passed <= T.lateTurn + 1e-9) {
+    if (passed <= (lt != null ? lt : T.lateTurn) + 1e-9) {
       var ci = ax === 'r' ? base * COLS + Math.round(s.c) : Math.round(s.r) * COLS + base;
       if (isOpen(m, ci, d)) { s[ax] = base; s.dir = d; s.want = null; return 'late'; }
     }
     s.want = d; return 'want';
   };
-  Run.prototype.inputAt = function (tMs, d) {
+  Run.prototype.inputAt = function (tMs, d, lt) {
     var tt = Math.round(tMs / STEP) * STEP;
     if (tt > this.t) this.advanceTo(tt);
-    return this.input(d);
+    return this.input(d, lt);
   };
   Run.prototype.swioDecide = function (e) {
     var m = this.m, i = near(e);
@@ -2765,8 +2767,8 @@ var Draw = (function () {
     G.lastDir = d;
     if (!canSteer()) return;
     var run = G.run;
-    if (G.mode === 'play') run.inputAt(gameT(ts), d);
-    else run.input(d);   // 준비·재개 준비 중 = 시계가 멈춘 채로 예약(출발하자마자 그 방향)
+    if (G.mode === 'play') run.inputAt(gameT(ts), d, T.lateTurnHuman);
+    else run.input(d, T.lateTurnHuman);   // 준비·재개 준비 중 = 시계가 멈춘 채로 예약(출발하자마자 그 방향)
     if (!G.gotInput) { G.gotInput = true; }
   }
   function stagePt(e) { var r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -2777,34 +2779,42 @@ var Draw = (function () {
     }
     return null;
   }
+  // v1.7: 화면 어디서든(미로 위·아래 빈 곳·패드 주변·상단 바의 버튼 아닌 곳) 짧게 밀면 방향. 버튼·링크·덮개 화면(시작·Tip·일시정지·결과)은 제외
   var ptr = null;
-  stage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest && e.target.closest('button, a, .hud')) return;
+  function steerTarget(e) { var t = e.target; if (!t || !t.closest) return true; return !t.closest('button, a, .overlay, input, textarea, [role="dialog"]'); }
+  function steering() { return !!G.run && (G.mode === 'play' || G.mode === 'ready' || G.mode === 'resume' || G.mode === 'caught' || G.mode === 'clear'); }
+  function swipeTh() { return Math.max(8, Math.min(10, Math.round(window.innerWidth * 0.025))); }   // 폰 360px 9px · 412px 이상 10px (예전 18px)
+  document.addEventListener('pointerdown', function (e) {
+    if (!steering() || !steerTarget(e)) return;
     if (e.button != null && e.button > 0 && e.pointerType === 'mouse') return;
     e.preventDefault(); Sound.unlock();
-    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-    var p = stagePt(e);
-    ptr = { id: e.pointerId, x: p.x, y: p.y, last: null };
-    var w = wedgeAt(p);
+    try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch (err) {}
+    ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, last: null };
+    var w = wedgeAt(stagePt(e));
     if (w) { dirInput(w, e.timeStamp); ptr.last = w; }
   }, { passive: false });
-  stage.addEventListener('pointermove', function (e) {
+  document.addEventListener('pointermove', function (e) {
     if (!ptr || ptr.id !== e.pointerId) return;
-    var p = stagePt(e), dx = p.x - ptr.x, dy = p.y - ptr.y, th = Math.min(18, (L ? L.C : 30) * 0.6);
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < th) return;
-    var d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
-    ptr.x = p.x; ptr.y = p.y;   // 기준점 갱신(한 획에 여러 방향)
+    var dx = e.clientX - ptr.x, dy = e.clientY - ptr.y, ax = Math.abs(dx), ay = Math.abs(dy);
+    if (Math.max(ax, ay) < swipeTh()) {
+      // 같은 방향으로 계속 밀면 기준점이 따라와서, 손가락을 돌리는 순간부터 다시 문턱만큼만 밀면 새 방향(한 획 여러 방향)
+      if (ptr.last) { var v = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[ptr.last]; if (dx * v[0] + dy * v[1] > 0 && (v[0] ? ax > ay * 2 : ay > ax * 2)) { ptr.x = e.clientX; ptr.y = e.clientY; } }
+      return;
+    }
+    var d = ax > ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    ptr.x = e.clientX; ptr.y = e.clientY;
     if (d === ptr.last) return;
     ptr.last = d;
     dirInput(d, e.timeStamp);
   });
   function endPtr(e) { if (ptr && ptr.id === e.pointerId) ptr = null; }
-  stage.addEventListener('pointerup', endPtr); stage.addEventListener('pointercancel', endPtr);
+  document.addEventListener('pointerup', endPtr); document.addEventListener('pointercancel', endPtr);
   ['contextmenu', 'selectstart', 'dblclick', 'gesturestart', 'dragstart'].forEach(function (t) {
     document.addEventListener(t, function (e) { if (!(e.target.closest && e.target.closest('a'))) e.preventDefault(); }, { passive: false });
   });
-  stage.addEventListener('touchstart', function (e) { if (!(e.target.closest && e.target.closest('button, a'))) e.preventDefault(); }, { passive: false });
-  stage.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  // 스크롤·당겨서 새로고침·뒤로 가기 제스처 막기(관리자 iframe 안에서도 부모 페이지가 끌려가지 않게). 덮개 화면 안 스크롤은 그대로
+  document.addEventListener('touchstart', function (e) { if (steering() && steerTarget(e)) e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) { if (steerTarget(e) && (steering() || (e.target.closest && e.target.closest('#stage')))) e.preventDefault(); }, { passive: false });
   window.addEventListener('pointerup', function () { Sound.unlock(); }, { passive: true });
 
   var KEYDIR = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', W: 'up', s: 'down', S: 'down', a: 'left', A: 'left', d: 'right', D: 'right' };
@@ -2951,6 +2961,7 @@ var Draw = (function () {
     requestAnimationFrame(frame);
     var tn = now(), dt = Math.min(100, tn - G.lastReal); G.lastReal = tn;
     syncClock(tn);
+    var stOn = steering(); if (stOn !== G.steerCls) { G.steerCls = stOn; document.body.classList.toggle('steer', stOn); }
     if (G.mode === 'ready') {
       if (G.readyKind === 'start' && tn - G.readyAt >= 900 && $('banner').firstChild && $('banner').firstChild.textContent !== '출발!') setBanner('출발!', '');
       if (G.readyKind === 'respawn' && tn - G.readyAt >= 800) setBanner(null);
