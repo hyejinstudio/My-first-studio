@@ -284,6 +284,7 @@
     .rcalc { gap: 2px 6px; } .rcalc .v { font-size: 16px; } .rcalc .nm { font-size: 13px; }
     .rpic, .rpic svg { width: 48px; height: 48px; }
     .rtimes .chip { padding: 2px 7px; }
+    .rtimes { gap: 4px; } .rtimes b { font-size: 14px; }   /* v1.5.1: 「1라운드」 칩이 길어져 낮은 화면에서 한 줄 덜 쓰게 */
     .rend { font-size: 16px; }
   }
   /* Tip 영상 (v1.5) */
@@ -331,9 +332,11 @@
 
   /* 상단 바 너비 구간 */
   body.tb-720 .title { display: none; }
+  body.tb-600 .home .full { display: none; }   /* v1.5.1: 「라운드」 글자가 길어 600 미만은 ← 만 */
+  body.tb-600 .home .short { display: inline; }
   body.tb-480 .home .full { display: none; }
   body.tb-480 .home .short { display: inline; }
-  body.tb-480 #stagePill { display: none; }
+  body.tb-540 #stagePill { display: none; }   /* v1.5.1: 라운드 알약은 540 미만에서 숨김(배너·일시정지에 표시) */
   body.tb-480 .bar { width: 40px; }
   body.tb-480 .life { width: 18px; height: 18px; }
   body.tb-480 .top { gap: 5px; }
@@ -1025,11 +1028,11 @@ var Engine = (function () {
       '#......S......#',
       '###############'
     ],
-    [
+    [   // v1.6 (2026-12-13): 오른쪽 위 납작이 B를 (3,11) 방으로 옮김 — 오른쪽 기둥을 도는 고리 안개 없앰, (2,11) 막음
       '###############',
-      '#....N........#',   // (1,10) 길: 오른쪽 위 주머니로 B 집 옆을 안 지나고 들어감 (CEO 결정 2026-12-12)
-      '#.#####.#.#.#.#',
-      '#.#####...#.B.#',
+      '#....N........#',
+      '#.#####.#.###.#',
+      '#.#####.#..B..#',
       '#.#####.#####.#',
       '#.#####.......#',
       '#.#####.#.###.#',
@@ -1044,23 +1047,23 @@ var Engine = (function () {
       '#......S......#',
       '###############'
     ],
-    [
+    [   // v1.6 (2026-12-13): 새 도면 — 막다른 길 0, 긴 외길 줄임, 납작이 A·B는 큰길에서 비켜난 방 안, 비대칭
       '###############',
       '#..N..#.......#',
-      '#.###.#.###.#.#',
-      '#.....#.###.B.#',
-      '#.###.#.#####.#',   // (4,5) 길: 둥지 주머니 입구를 2곳으로 (CEO 결정 2026-12-12)
-      '#........o....#',
+      '#.###.#.#.###.#',
+      '#.....#.#..B..#',
       '#.#.###.#.###.#',
-      '#.#.....#.....#',
-      '#.#.###.###.#.#',
-      '#.#...A...#..W#',
-      '#.#######.###.#',
-      '#.#######.###.#',
-      '#.#######.###.#',
+      '#......o......#',
+      '#.###.#.###.#.#',
+      '#.....#.....#.#',
+      '#.#.#####.#.#.#',
+      '#...#..A..#.W.#',
+      '#.#.#.#.#.###.#',
+      '#...#.....#...#',
+      '#.#.#.###.#.#.#',
       '#.............#',
-      '#.###.###.###.#',
-      '#..o#..S..#...#',
+      '#.###.#.#.###.#',
+      '#.o....S......#',
       '###############'
     ]
   ];
@@ -1069,7 +1072,7 @@ var Engine = (function () {
   var DV = { up: [-1, 0], right: [0, 1], down: [1, 0], left: [0, -1] };
   var OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
   var NAMES = ['뭉게', '길쭉이', '뾰족이', '납작이'];
-  var STARS_EXPECT = [113, 105, 109];   // 도면 별 수(design). coreStars false면 납작이 자리 6칸을 뺀 수와 비교
+  var STARS_EXPECT = [113, 104, 128];   // v1.6: 도면 2·3 바뀜   // 도면 별 수(design). coreStars false면 납작이 자리 6칸을 뺀 수와 비교
   // 밸런스 수치 (design.md 확정표). 봇 측정 뒤 조정하면 design.md 변경 이력에 기록
   var T = {
     mungge: { sp: [0.85, 0.90, 0.95], life: [8000, 9000, 10000], D: [4, 5, 6], lost: 0.70 },
@@ -1235,6 +1238,7 @@ var Engine = (function () {
     this.catches = []; this.pops = 0;
     this.end = null; this.endT = null; this.halt = null; this.cleared = false; this.stagesCleared = 0;
     this.firstStage = o.stage || 1;
+    this.noCandy = !!o.noCandy;   // 측정용(v1.6): 사탕을 먹지 않는 판(봇 '사탕 없이' 측정). 게임에서는 쓰지 않음
     this.driver = null;
     this.loadStage(this.firstStage);
   }
@@ -1385,6 +1389,7 @@ var Engine = (function () {
       if (Math.abs(s.r - r) + Math.abs(s.c - c) > 0.5 + 1e-9) continue;
       var i = r * COLS + c;
       if (this.eaten[i] || !m.kind[i]) continue;
+      if (m.kind[i] === 2 && this.noCandy) continue;
       this.eaten[i] = 1;
       if (m.kind[i] === 1) { this.starsLeft--; this.n.stars++; this.score += 10; this.emit('star', { cell: i }); }
       else {
@@ -1799,7 +1804,7 @@ var Engine = (function () {
         var tg = {}; run.clouds.forEach(function (c) { if (c.on && !(c.kind === 2 && c.state === 'strike')) tg[near(c)] = 1; });
         var hp = this.plan(run, function (x) { return tg[x]; }, 0, null);
         if (hp && hp.t < (run.sun - 600) / 1000) return this.act(run, hp.path);
-      } else if (run.sun <= 0 && m.candy.some(function (x) { return !run.eaten[x]; })) {
+      } else if (run.sun <= 0 && !run.noCandy && m.candy.some(function (x) { return !run.eaten[x]; })) {
         var close = run.clouds.filter(function (c) { return c.on && c.kind !== 3 && D(m, s.cell, near(c)) <= 7; }).length;
         if (close >= 1) { var cp = this.plan(run, function (x) { return m.kind[x] === 2 && !run.eaten[x]; }, margin, dz, mf); if (cp && cp.t < 2.0) return this.act(run, cp.path); }
       }
@@ -1810,7 +1815,7 @@ var Engine = (function () {
       if (fp && fp.t < (run.sun - 700) / 1000) return this.act(run, fp.path);
     }
     r = this.plan(run, star, margin, dz, mf);
-    if (!r && this.name === 'careful' && run.sun <= 0 && m.candy.some(function (x) { return !run.eaten[x]; })) {   // 막혔으면 사탕
+    if (!r && this.name === 'careful' && run.sun <= 0 && !run.noCandy && m.candy.some(function (x) { return !run.eaten[x]; })) {   // 막혔으면 사탕
       r = this.plan(run, function (x) { return m.kind[x] === 2 && !run.eaten[x]; }, margin, dz, mf);
     }
     if (!r) {   // 안전한 별이 없으면: ① 쉬고 있는 납작이 구역 가장자리로 꾀어내기 ② 위험에서 먼 곳 ③ 그냥 별
@@ -1839,7 +1844,7 @@ var Engine = (function () {
 
   function simulate(o) {
     o = o || {};
-    var run = new Run({ seed: o.seed, stage: o.stage });
+    var run = new Run({ seed: o.seed, stage: o.stage, noCandy: o.noCandy });
     if (o.bot) { var b = typeof o.bot === 'string' ? { name: o.bot } : o.bot; run.driver = new Bot(b.name, run.seed, b.react); }
     var ins = (o.inputs || []).slice().sort(function (a, b) { return a.t - b.t; }), k = 0, cap = o.capMs || 60 * 60 * 1000, maxSt = o.maxStages || 40;
     while (!run.end && run.t < cap) {
@@ -1859,7 +1864,7 @@ var Engine = (function () {
     var bot = typeof o.bot === 'string' ? { name: o.bot } : o.bot;
     var sc = [], len = [], reached = [], causes = {}, c4 = {}, kinds4 = [0, 0, 0, 0], entered = {}, cleared = {}, timeouts = 0, capped = 0, pe = 0, pc = 0;
     seeds.forEach(function (seed) {
-      var r = simulate({ seed: seed, bot: bot, capMs: o.capMs, maxStages: o.maxStages });
+      var r = simulate({ seed: seed, bot: bot, capMs: o.capMs, maxStages: o.maxStages, stage: o.stage, noCandy: o.noCandy });
       sc.push(r.score); len.push(r.endT); reached.push(r.reached);
       if (r.timeout) timeouts++; if (r.capped) capped++;
       for (var n = 1; n <= r.reached; n++) { entered[n] = (entered[n] || 0) + 1; if (r.stageTimes[n - 1] != null) { cleared[n] = (cleared[n] || 0) + 1; if (n >= 10) pc++; } if (n >= 10) pe++; }
@@ -2564,7 +2569,7 @@ var Draw = (function () {
     var W = vw - pxv(bs.paddingLeft) - pxv(bs.paddingRight), H = vh - pxv(bs.paddingTop) - pxv(bs.paddingBottom);
     var SW = Math.floor(Math.min(W, 1400)), SH = Math.max(200, Math.floor(H - (low ? 0 : 60)));
     root.setProperty('--sw', SW + 'px'); root.setProperty('--sh', SH + 'px');
-    body.classList.toggle('tb-720', SW < 720); body.classList.toggle('tb-480', SW < 480);
+    body.classList.toggle('tb-720', SW < 720); body.classList.toggle('tb-600', SW < 600); body.classList.toggle('tb-540', SW < 540); body.classList.toggle('tb-480', SW < 480);
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(SW * dpr); cv.height = Math.round(SH * dpr);
     L = Dr.layout(SW, SH, COLS, ROWS);
