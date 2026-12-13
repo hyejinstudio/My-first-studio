@@ -374,7 +374,7 @@
     <a class="home" id="homeLink" href="../../" aria-label="게임 목록"><span class="full">← 게임 목록</span><span class="short">←</span></a>
     <h1 class="title">쉬오 미로</h1>
     <div class="pill score" id="scorePill" role="img" aria-label="0점"><b class="num" id="scoreNum">0</b><span class="unit">점</span></div>
-    <div class="pill" id="stagePill" role="img" aria-label="판 1"><span class="lb">판</span><b class="num" id="stageNum">1</b></div>
+    <div class="pill" id="stagePill" role="img" aria-label="라운드 1"><span class="lb">라운드</span><b class="num" id="stageNum">1</b></div>
     <div class="pill" id="starPill" role="img" aria-label="별"><svg aria-hidden="true"><use href="#icStar"/></svg><span class="bar" id="starBar"><i></i></span></div>
     <div class="pill" id="recessPill" role="img" aria-label="쉬는 시간"><svg aria-hidden="true"><use href="#icClock"/></svg><span class="bar" id="recessBar"><i></i></span></div>
     <div class="pill" id="windPill" role="img" aria-label="바람" hidden><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#icPin"/></svg><svg class="warr" id="windArr" viewBox="0 0 24 24" aria-hidden="true"><use href="#icArrow"/></svg><span class="nx" id="windNx" hidden>다음</span><svg class="warr next" id="windNext" viewBox="0 0 24 24" aria-hidden="true" hidden><use href="#icArrow"/></svg></div>
@@ -438,7 +438,7 @@
     <div class="pbig" aria-hidden="true">Ⅱ</div>
     <div class="pinfo">
       <span class="pk"><b class="num" id="pScore">0</b>점</span>
-      <span class="pk">판 <b class="num" id="pStage">1</b></span>
+      <span class="pk">라운드 <b class="num" id="pStage">1</b></span>
       <span class="pk">목숨 <b class="num" id="pLives">3</b></span>
     </div>
     <button class="primary" id="resumeBtn" type="button">계속하기</button>
@@ -2668,11 +2668,11 @@ var Draw = (function () {
       if (run.stage === 4) addBubble('이제 구름 넷이 다 나와요', function () { return [G.run.sw.r, G.run.sw.c]; });
     }
     else setBanner('다시 출발!', '');
-    $('stageNum').textContent = run.stage; $('stagePill').setAttribute('aria-label', '판 ' + run.stage);
-    live(kind === 'start' ? '판 ' + run.stage + ' 시작' : '다시 출발');
+    $('stageNum').textContent = run.stage; $('stagePill').setAttribute('aria-label', '라운드 ' + run.stage);
+    live(kind === 'start' ? '라운드 ' + run.stage + ' 시작' : '다시 출발');
   }
   var MAZE_NAME = ['맑음', '바람', '소나기'];
-  function stageTitle(run) { return '판 ' + run.stage + ' · ' + MAZE_NAME[run.P.maze - 1]; }
+  function stageTitle(run) { return '라운드 ' + run.stage + ' · ' + MAZE_NAME[run.P.maze - 1]; }
   function skipReady() { if (G.mode === 'ready') { G.mode = 'play'; setBanner(null); unfreeze(); } }
   function beginFromButton(entry) { Sound.unlock(); Sound.play('button'); startGame({ tip: true, entry: entry || 'menu' }); }
   // Tip 영상(v1.5): 판 1·2·3 시작 전. 처음 보면 판 1 = 2회(판 2·3 = 1회, CEO 결정), 본 적 있으면 「시작」으로 연 게임만 1회, 「다시」·「처음부터」는 생략
@@ -2885,15 +2885,15 @@ var Draw = (function () {
     freeze(run.t); G.mode = 'clear';
     G.fx = { kind: 'clear', el: 0, bonus: ev ? ev.bonus : 0, clearPts: ev ? ev.clearPts : run.P.clear, lap: ev ? ev.lap : false, lifeUp: ev ? ev.lifeUp : false, bannered: false, lapShown: false };
     G.bubbles = [];
-    live('판 ' + run.stage + ' 클리어');
+    live('라운드 ' + run.stage + ' 클리어');
     if (G.first && run.stage === 1) markSeen();
   }
   function stepClear(dt) {
     var fx = G.fx; fx.el += dt;
-    if (!fx.bannered && fx.el >= (reduced() ? 0 : 1100)) { fx.bannered = true; setBanner('판 클리어!', 'mint', '+' + fmt(fx.clearPts + fx.bonus)); }
+    if (!fx.bannered && fx.el >= (reduced() ? 0 : 1100)) { fx.bannered = true; setBanner('라운드 클리어!', 'mint', '+' + fmt(fx.clearPts + fx.bonus)); }
     if (fx.lap && !fx.lapShown && fx.el >= (reduced() ? 0 : 1500)) {   // 한 바퀴(3의 배수 판): 목숨 +1 (최대 3)
       fx.lapShown = true;
-      if (fx.lifeUp) { setBanner('3판마다 목숨 +1!', 'mint'); Sound.play('life'); updateTop(true); live('3판마다 목숨 +1'); var lv = $('lives').children[G.run.lives - 1]; if (lv) { lv.classList.remove('gain'); void lv.offsetWidth; lv.classList.add('gain'); } }
+      if (fx.lifeUp) { setBanner('3라운드마다 목숨 +1!', 'mint'); Sound.play('life'); updateTop(true); live('3라운드마다 목숨 +1'); var lv = $('lives').children[G.run.lives - 1]; if (lv) { lv.classList.remove('gain'); void lv.offsetWidth; lv.classList.add('gain'); } }
     }
     if (fx.el >= 2200) {
       var run = G.run; G.fx = null; setBanner(null);
@@ -3141,7 +3141,7 @@ var Draw = (function () {
     ariaScene(run);
   }
   function ariaScene(run) {
-    var t = '쉬오 미로, 판 ' + run.stage + ', 별 ' + run.starsLeft + '개 남음';
+    var t = '쉬오 미로, 라운드 ' + run.stage + ', 별 ' + run.starsLeft + '개 남음';
     if (t !== G.lastAria) { G.lastAria = t; cv.setAttribute('aria-label', t); }
   }
 
@@ -3205,24 +3205,24 @@ var Draw = (function () {
     $('rScore').textContent = fmt(r.score);
     $('rPic').innerHTML = sv(r.isNew ? 'm-hype' : 'm-sleepy', '-6 -10 132 128');
     $('rEnd').innerHTML = '';
-    $('rEnd').appendChild(document.createTextNode('판 ' + r.reached + '에서 목숨을 다 썼어요 · ' + secTxt(r.endT)));
+    $('rEnd').appendChild(document.createTextNode('라운드 ' + r.reached + '에서 목숨을 다 썼어요 · ' + secTxt(r.endT)));
     var sub = document.createElement('div'); sub.className = 'rsub';
-    ['도달한 판 ' + r.reached, '깬 판 ' + r.stagesCleared + '개'].forEach(function (t, i) { if (i) sub.appendChild(document.createTextNode(' · ')); var sp = document.createElement('span'); sp.textContent = t; sub.appendChild(sp); });
+    ['도달한 라운드 ' + r.reached, '깬 라운드 ' + r.stagesCleared + '개'].forEach(function (t, i) { if (i) sub.appendChild(document.createTextNode(' · ')); var sp = document.createElement('span'); sp.textContent = t; sub.appendChild(sp); });
     $('rEnd').appendChild(sub);
     var h = '';
     function row(ic, name, val) { h += '<span>' + ic + '</span><span class="nm">' + name + '</span><b class="num v">+' + fmt(val) + '</b>'; }
     row(sv('icStar'), '반짝 별 ' + b.stars.n + '개', b.stars.pts);
     row(sv('icCandy'), '해님 사탕 ' + b.candy.n + '개', b.candy.pts);
     row(sv('icCloud'), '흩뜨린 구름 ' + b.pop.n + '번', b.pop.pts);
-    row(sv('icDone'), '깬 판 ' + b.clear.n + '개', b.clear.pts);
+    row(sv('icDone'), '깬 라운드 ' + b.clear.n + '개', b.clear.pts);
     row(sv('icClock'), '쉬는 시간 보너스', b.recess.pts);
-    if (r.lifeUps.length) h += '<span><svg viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-face"/></svg></span><span class="nm">3판마다 목숨 +1 <i>(' + r.lifeUps.length + '번)</i></span><b></b>';
+    if (r.lifeUps.length) h += '<span><svg viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-face"/></svg></span><span class="nm">3라운드마다 목숨 +1 <i>(' + r.lifeUps.length + '번)</i></span><b></b>';
     $('rCalc').innerHTML = h;
     // 판별 시간 칩(최대 12칩, 넘으면 앞부분을 "판1~k 합" 한 칩으로)
-    var chips = r.stageTimes.map(function (v, i) { return { lab: '판' + (i + 1), ms: v }; });
+    var chips = r.stageTimes.map(function (v, i) { return { lab: (i + 1) + '라운드', ms: v }; });
     if (chips.length > 12) {
       var k = chips.length - 11, sum = 0; chips.slice(0, k).forEach(function (c) { sum += c.ms || 0; });
-      chips = [{ lab: '판1~' + k + ' 합', ms: sum, sum: true }].concat(chips.slice(k));
+      chips = [{ lab: '1~' + k + '라운드 합', ms: sum, sum: true }].concat(chips.slice(k));
     }
     $('rTimes').innerHTML = chips.map(function (c) { return '<span class="chip' + (c.ms == null ? ' miss' : '') + '">' + c.lab + ' ' + (c.ms == null ? '—' : c.sum ? secTxt(c.ms) : '<b class="num">' + Math.floor(c.ms / 1000) + '</b>초') + '</span>'; }).join('');
     $('recLine').innerHTML = '<span>최고</span><b class="num">' + fmt(r.best || 0) + '</b><span>점</span>' + (r.isNew ? '<span class="badge">새 기록</span>' : '');
