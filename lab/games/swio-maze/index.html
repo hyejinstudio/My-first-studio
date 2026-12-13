@@ -2216,7 +2216,20 @@ var Draw = (function () {
     ctx.save();
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
     ctx.fillStyle = P.floorShadow; ell(ctx, o.x, o.y + C * 0.40, R * 0.75, C * 0.09); ctx.fill();
+    var rideV = o.kind === 1 && st === 'ride' && DV[o.dir] ? DV[o.dir] : null;   // v1.6.1: 바람 탄 길쭉이(빠름) = 뒤로 긴 속도선 + 진행 방향으로 늘어난 몸. 떠밀림(느림)은 없음
+    if (rideV) {
+      var ux = rideV[0], uy = rideV[1], nx = -uy, ny = ux, cy0 = o.y - C * 0.08;
+      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = P.ink; ctx.lineWidth = Math.max(1.4, C * 0.07); ctx.globalAlpha = 0.7;
+      ctx.beginPath();
+      [-0.42, 0, 0.42].forEach(function (k, j) {
+        var wob = still ? 0 : Math.sin(t / 60 + j * 2.1) * 0.18, l0 = R * 1.15, l1 = l0 + C * (j === 1 ? 1.25 : 0.9) * (1 + wob);
+        var bx = o.x + nx * R * k, by = cy0 + ny * R * k;
+        ctx.moveTo(bx - ux * l0, by - uy * l0); ctx.lineTo(bx - ux * l1, by - uy * l1);
+      });
+      ctx.stroke(); ctx.restore();
+    }
     ctx.translate(o.x, o.y - C * 0.08 + (squash < 1 ? C * 0.12 * (1 - squash) / 0.14 : float));
+    if (rideV) { if (rideV[0]) ctx.scale(1.18, 0.9); else ctx.scale(0.9, 1.18); }
     ctx.rotate(d[0] * 0.10);   // 방향 = 몸 기울기(눈은 가운데 고정)
     if (o.lean) ctx.rotate(o.lean);
     if (st === 'drift' && !still) ctx.rotate(Math.sin(t / 220) * 0.08);
@@ -2345,22 +2358,25 @@ var Draw = (function () {
     ctx.restore();
   }
   // 바람 줄무늬: 바닥 칸마다 짧은 줄이 지금 방향으로 흐름. mix(0..1) = 다음 방향 섞임(예고)
-  function drawWind(ctx, L, P, cells, COLS, dir, next, mix, t, still) {
+  // fast: {칸 번호: 1} — 바람 탄 길쭉이 앞 칸(v1.6.1). 그 칸 줄은 3배 빨리 흐르고 길고 진함
+  function drawWind(ctx, L, P, cells, COLS, dir, next, mix, t, still, fast) {
     var C = L.C;
-    function layer(dd, alpha) {
+    function layer(dd, alpha, fs) {
       var d = DV[dd]; if (!d) return;
       ctx.globalAlpha = alpha; ctx.strokeStyle = P.wind; ctx.lineWidth = Math.max(1.2, C * 0.06); ctx.lineCap = 'round';
       ctx.beginPath();
       cells.forEach(function (i) {
-        var r = (i / COLS) | 0, c = i % COLS, seed = ((r * 7 + c * 13) % 5) / 5, ph = still ? seed : ((t / 700) + seed) % 1;
+        var isF = !!(fs && fs[i]);
+        var r = (i / COLS) | 0, c = i % COLS, seed = ((r * 7 + c * 13) % 5) / 5, ph = still ? seed : ((t / (isF ? 230 : 700)) + seed) % 1;
         var off = (ph - 0.5) * C * 0.8, x = px(L, c), y = py(L, r), side = ((r + c) % 2 ? 0.22 : -0.22) * C;
-        var ox = x + d[0] * off + d[1] * side, oy = y + d[1] * off + d[0] * side, len = C * 0.28;
+        var ox = x + d[0] * off + d[1] * side, oy = y + d[1] * off + d[0] * side, len = C * (isF ? 0.5 : 0.28);
         ctx.moveTo(ox - d[0] * len / 2, oy - d[1] * len / 2); ctx.lineTo(ox + d[0] * len / 2, oy + d[1] * len / 2);
+        if (isF) { var o2 = (((ph + 0.5) % 1) - 0.5) * C * 0.8, qx = x + d[0] * o2 - d[1] * side, qy = y + d[1] * o2 - d[0] * side; ctx.moveTo(qx - d[0] * len / 2, qy - d[1] * len / 2); ctx.lineTo(qx + d[0] * len / 2, qy + d[1] * len / 2); }
       });
       ctx.stroke();
     }
     ctx.save();
-    layer(dir, next ? 1 - mix * 0.6 : 1);
+    layer(dir, next ? 1 - mix * 0.6 : 1, fast);
     if (next && mix > 0) layer(next, mix);
     ctx.restore();
   }
@@ -2987,7 +3003,9 @@ var Draw = (function () {
     // 바람 줄무늬
     if (run.wind) {
       var w = run.wind, mix = w.next ? Math.max(0, Math.min(1, 1 - (w.changeAt - st) / T.windWarn)) : 0;
-      Dr.drawWind(c, L, P, m.cells, COLS, w.dir, w.next, mix, tn, still);
+      var fastG = null;   // v1.6.1: 바람 탄 길쭉이 앞 4칸은 바닥 바람 줄이 빨리 흐름(화면 = 규칙: ride 빠름)
+      run.clouds.forEach(function (cl) { if (cl.kind !== 1 || !cl.on || cl.state !== 'ride' || !cl.dir) return; fastG = fastG || {}; var j = Math.round(cl.r) * COLS + Math.round(cl.c); for (var k = 0; k < 4; k++) { j = E.nbr(j, cl.dir); if (j < 0 || !m.open[j]) break; fastG[j] = 1; } });
+      Dr.drawWind(c, L, P, m.cells, COLS, w.dir, w.next, mix, tn, still, fastG);
     }
     // 발자국
     var life = run.P.life, feet = [];
@@ -3354,7 +3372,7 @@ var Draw = (function () {
       gil: '길쭉이는 바람개비 방향으로 흘러요. 바람이 바뀌기 전에 다음 방향이 보여요',
       spiky: '뾰족이와 같은 줄에 서면 번개 줄이 생기고 돌진해요. 줄을 바꾸면 피해요'
     };
-    var STILL = { sun: [1450, 2300], mung: [1300, 3000], flat: [1600, 3300], gil: [1800, 3100], spiky: [2100, 6000] };
+    var STILL = { sun: [1450, 2300], mung: [1300, 3000], flat: [1600, 3300], gil: [1000, 2600], spiky: [2100, 6000] };
     var DIRV = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
     function dirOf(dr, dc) { return Math.abs(dc) >= Math.abs(dr) ? (dc > 0 ? 'right' : 'left') : (dr > 0 ? 'down' : 'up'); }
     // 키프레임 [[t, r, c], …] 사이 일정 속도 직선. 방향 = 움직이는 쪽, 멈추면 마지막 방향
@@ -3435,17 +3453,20 @@ var Draw = (function () {
           return f;
         } };
       })(),
-      gil: (function () {
-        var sw = track([[0, 0, 6], [400, 0, 6], [1400, 2, 6], [2000, 2, 4.8], [2930, 2, 2.93]], 'down');
-        var gl = track([[0, 2, 4], [400, 2, 4], [2000, 2, 0], [2930, 2, 2.33]], 'left');
+      gil: (function () {   // v1.6.1: 막힌 곳에서 느릿느릿(drift) → 바람 방향 곧은 길에서 확 빨라져 쭉(ride) → 다음 바람 예고 → 바뀐 바람 타고 빠르게 와서 잡힘
+        var sw = track([[0, 0, 8], [400, 0, 8], [4100, 0, 2.6]], 'left');
+        var gl = track([[0, 3, 8], [400, 3, 8], [1700, 2, 8], [3500, 2, 2], [4100, 0, 2]], 'up');
         var smp = sample(sw, 6000, null);
-        return { grid: 'B', bad: 2930, at: function (t) {
-          var tf = Math.min(t, 2930), p = sw(tf), q = gl(tf), v = smp(tf);
-          var f = { sw: { r: p.r, c: p.c, dir: p.dir, moving: p.moving && t < 2930, state: t >= 2930 ? 'caught' : 'normal' },
-            clouds: [{ kind: 1, r: q.r, c: q.c, dir: tf >= 2000 ? 'right' : 'left', state: 'ride' }],
-            stars: [[1, 6], [2, 6], [2, 5], [2, 3], [2, 2], [0, 1], [0, 3], [4, 2], [4, 5], [4, 8]], visit: v, feet: [], noFeet: true,
-            wind: { dir: t >= 2000 ? 'right' : 'left', next: t >= 500 && t < 2000 ? 'right' : null, mix: t >= 500 && t < 2000 ? (t - 500) / 1500 : 0 } };
-          if (t >= 2930) f.caught = { el: t - 2930, ci: 0 };
+        function ahead(r, c, d) { var v = DIRV[d], out = [], rr = Math.round(r), cc = Math.round(c); for (var k = 0; k < 4; k++) { rr += v[0]; cc += v[1]; if (rr < 0 || cc < 0 || rr > 4 || cc > 8 || GRID.B[rr + 1][cc + 1] === '#') break; out.push([rr, cc]); } return out; }
+        return { grid: 'B', bad: 4100, at: function (t) {
+          var tf = Math.min(t, 4100), p = sw(tf), q = gl(tf), v = smp(tf);
+          var ride = tf >= 1700 && tf < 4100, gd = tf < 1700 ? 'up' : tf < 3500 ? 'left' : 'up';
+          var f = { sw: { r: p.r, c: p.c, dir: p.dir, moving: p.moving && t < 4100, state: t >= 4100 ? 'caught' : 'normal' },
+            clouds: [{ kind: 1, r: q.r, c: q.c, dir: gd, state: t >= 4100 ? '' : ride ? 'ride' : (tf >= 400 ? 'drift' : '') }],
+            stars: [[0, 7], [0, 6], [0, 5], [0, 4], [0, 3], [0, 1], [2, 5], [2, 3], [4, 1], [4, 4], [4, 7]], visit: v, feet: [], noFeet: true,
+            wind: { dir: t >= 3500 ? 'up' : 'left', next: t >= 2000 && t < 3500 ? 'up' : null, mix: t >= 2000 && t < 3500 ? (t - 2000) / 1500 : 0 } };
+          if (ride) f.wind.fast = ahead(q.r, q.c, gd);
+          if (t >= 4100) f.caught = { el: t - 4100, ci: 0 };
           return f;
         } };
       })(),
@@ -3549,7 +3570,8 @@ var Draw = (function () {
       if (f.zone) Dr.drawZone(x, Lm, P, f.zone.map(function (z) { return idx(z[0], z[1]); }), COLSm, f.zoneFlash || 0, tn);
       if (f.wind) {
         var cells = []; for (var r = 1; r < g.length - 1; r++) for (var c = 1; c < COLSm - 1; c++) if (g[r][c] !== '#') cells.push(r * COLSm + c);
-        Dr.drawWind(x, Lm, P, cells, COLSm, f.wind.dir, f.wind.next, f.wind.mix, tn, still);
+        var fastM = null; if (f.wind.fast) { fastM = {}; f.wind.fast.forEach(function (z) { fastM[(z[0] + 1) * COLSm + z[1] + 1] = 1; }); }
+        Dr.drawWind(x, Lm, P, cells, COLSm, f.wind.dir, f.wind.next, f.wind.mix, tn, still, fastM);
         if (cd.pill) {   // 바람개비 알약 사본
           var ROT = { right: 0, down: 90, left: 180, up: -90 };
           cd.pill.querySelector('.big').style.transform = 'rotate(' + ROT[f.wind.dir] + 'deg)';
