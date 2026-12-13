@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쉬오 미로</title>
-<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="쉬오 미로">
@@ -3225,7 +3224,7 @@ var Draw = (function () {
     $('ovResult').hidden = false;
     paintResult(r);
     var lbSlot = $('lbSlot'); lbSlot.innerHTML = '';
-    try { window.Leaderboard && Leaderboard.report({ game: 'swio-maze', score: r.score, eligible: true, reason: '', slot: lbSlot }); } catch (e) {}
+    try { window.Leaderboard && Leaderboard.report({ game: 'swio-maze', score: r.score, eligible: !run.tainted, reason: run.tainted ? 'test' : '', slot: lbSlot }); } catch (e) {}
     G.resultLockUntil = now() + 800;
     ['againBtn', 'menuBtn'].forEach(function (id) { $(id).disabled = true; });
     setTimeout(function () { ['againBtn', 'menuBtn'].forEach(function (id) { $(id).disabled = false; }); if (!$('ovResult').hidden && FINE.matches) $('againBtn').focus({ preventScroll: true }); }, 800);
@@ -3782,6 +3781,11 @@ var Draw = (function () {
     mode: function () { return G.mode; },
     soundState: function () { return { power: Sound.isPower(), muted: Sound.isMuted() }; }
   };
+  // 출시(v1.7): 테스트 훅으로 판을 바꾸면 그 판은 '테스트 판' — 순위표에 올리지 않는다
+  ['start', 'advance', 'setLives', 'setRecess', 'setWind', 'setSun', 'teleport', 'placeCloud', 'hideCloud', 'eatAllBut', 'autoPlay'].forEach(function (k) {
+    var f = window.__maze[k];
+    window.__maze[k] = function () { var out = f.apply(this, arguments); if (G.run) G.run.tainted = true; return out; };
+  });
 
   // ---------- 시작 ----------
   window.addEventListener('resize', layout);
@@ -3800,5 +3804,6 @@ var Draw = (function () {
   } catch (e) { go(); }
 })();
 </script>
+<script src="../../lib/leaderboard.js?v=16" defer></script>
 </body>
 </html>
