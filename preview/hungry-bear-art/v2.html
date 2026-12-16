@@ -103,6 +103,12 @@
 
   <div id="designs"></div>
 
+  <section class="card" id="chewA">
+    <h2>A안 씹기 고침 — 볼이 얼굴판째 부풀어요</h2>
+    <p class="note">왼쪽 대기 → 가운데 씹기 → 오른쪽 씹기 끝(대기로 복귀). 볼 불룩은 얼굴판 선 하나로 이어지고, 귀는 머리 위 갈색 반원 두 개뿐이에요.</p>
+    <div class="cmp" id="chewgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  </section>
+
   <section class="card" id="poses">
     <h2>세 안 큰 전신 — 대기 · 먹기</h2>
     <p class="note">곰 한 마리를 크게. 왼쪽 대기, 오른쪽 입 벌려 받아먹기.</p>
@@ -504,17 +510,23 @@ function face(c, s) {
 }
 
 /* ===== A 언덕곰 — 산처럼 넓은 통짜 + 달 얼굴판 + 목도리 ===== */
-var PA2 = { fur: '#6b3424', face: '#e6bd93' };
-var FA = { ex: [88, 132], ey: 111, by: 97, brow: 'flat', er: 4.6, mw: 30, sweat: [170, 70], spark: 'M44 70 L34 62 M176 70 L186 62 M110 56 L110 44',
+var PA2 = { fur: '#6b3424', face: '#e6bd93', earIn: '#9a5a40', blush: '#eea08a' };
+var FA = { ex: [88, 132], ey: 111, by: 97, brow: 'flat', er: 4.6, mw: 30, sweat: [176, 96], spark: 'M30 92 L18 86 M190 92 L202 86 M110 46 L110 34',
   idle: 'M110 133 V136 M100 140 Q105 145 110 136 Q115 145 120 140',
   nose: function () { return '<path fill="' + LINE + '" d="M101 125 Q110 120 119 125 Q117 133 110 134 Q103 133 101 125 Z"/>'; } };
 function bearA2(b, s) {
   var P = PA2, h = shadow() + ringFor(s);
   h += legs([74, 146], P.fur, 210);
-  h += ear(66, 70, 14, P.fur) + ear(154, 70, 14, P.fur);
+  [[60, 64, 1], [160, 64, -1]].forEach(function (e) {
+    h += '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="17" fill="' + P.fur + '"' + o() + '/><circle cx="' + (e[0] - e[2]) + '" cy="' + (e[1] + 1) + '" r="8.5" fill="' + P.earIn + '"/>';
+  });
   h += '<path fill="' + P.fur + '"' + o() + ' d="M110 54 C170 54 206 100 210 160 C213 210 190 238 110 240 C30 238 7 210 10 160 C14 100 50 54 110 54 Z"/>';
-  if (s === 'chew') h += '<circle cx="58" cy="136" r="17" fill="' + P.face + '"' + o() + '/><circle cx="162" cy="136" r="17" fill="' + P.face + '"' + o() + '/>';
-  h += '<ellipse cx="110" cy="124" rx="54" ry="40" fill="' + P.face + '"' + o() + '/>';
+  // 얼굴판: 씹기일 때만 아래 양 볼이 빵빵하게 부푼 한 덩어리 (씹기 끝나면 원래 타원으로)
+  if (s === 'chew') {
+    h += '<path fill="' + P.face + '"' + o() + ' d="M110 84 C140 84 162 98 165 116 C178 122 182 146 168 158 C154 168 132 167 110 167 C88 167 66 168 52 158 C38 146 42 122 55 116 C58 98 80 84 110 84 Z"/>';
+    h += '<ellipse cx="66" cy="142" rx="11" ry="7" fill="' + P.blush + '"/><ellipse cx="154" cy="142" rx="11" ry="7" fill="' + P.blush + '"/>';
+    h += '<path fill="none"' + o(lw(.7)) + ' d="M88 148 l-6 4 M132 148 l6 4"/>';
+  } else h += '<ellipse cx="110" cy="124" rx="54" ry="40" fill="' + P.face + '"' + o() + '/>';
   // 목도리 (단색) + 매듭 번호
   h += '<path fill="' + M2[b].c + '"' + o() + ' d="M28 158 Q110 192 192 158 L194 175 Q110 211 26 175 Z"/>';
   h += '<rect x="92" y="180" width="36" height="32" rx="12" fill="' + M2[b].c + '"' + o() + '/>' + num(110, 197, b, 24);
@@ -665,6 +677,7 @@ function designSection(k) {
   return h + '</section>';
 }
 
+document.getElementById('chewgrid').innerHTML = [['idle', '대기'], ['chew', '씹기'], ['idle', '씹기 끝 (290ms 뒤)']].map(function (x) { return '<figure>' + cellSVG('A', 0, x[0], 0, 'A안 ' + x[1]) + '<figcaption><b>' + x[1] + '</b></figcaption></figure>'; }).join('');
 document.getElementById('designs').innerHTML = ['A', 'B', 'C'].map(designSection).join('');
 document.getElementById('posegrid').innerHTML = ['A', 'B', 'C'].map(function (k) {
   return '<div class="pose"><h3>' + k + '안 ' + INFO[k].title + '</h3><div class="pair"><figure>' + poseSVG(k, 'idle', k + '안 대기 전신') + '<figcaption><b>대기</b></figcaption></figure><figure>' + poseSVG(k, 'open', k + '안 먹기 전신') + '<figcaption><b>먹기</b></figcaption></figure></div></div>';
