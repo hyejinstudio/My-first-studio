@@ -149,7 +149,7 @@
   #labFrame { display: block; width: 100%; height: calc(100dvh - 150px); min-height: 520px; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
   /* 실험실 탭: 화면 한 장에 꼭 맞게(바깥 페이지는 스크롤 안 함). 게임 안을 만지면 바깥 페이지가 안 움직여서
      틀이 화면보다 길면 아래가 안 보이던 문제(2026-12-12 폰에서 발견) */
-  body.labmode { height: 100vh; height: 100dvh; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column;
+  body.labmode { height: 100vh; height: 100svh; height: var(--appH, 100svh); overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column;
     padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 0; }
   body.labmode main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
   body.labmode .head { margin-bottom: 8px; }
@@ -528,12 +528,21 @@
   /* ---------- 탭 ---------- */
   var curTab = /lab/.test(location.hash) ? 'lab' : 'stats';
   var LAB_URL = '../lab/?in=admin';
+  // 실제로 보이는 화면 높이(삼성 인터넷은 100dvh를 아래 툴바가 숨은 큰 높이로 잡아서 iframe 아래가 잘림 — 2026-12-16)
+  function fitApp() {
+    var vv = window.visualViewport, hgt = Math.round(vv ? vv.height : window.innerHeight);
+    if (hgt > 0) document.documentElement.style.setProperty('--appH', hgt + 'px');
+  }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitApp);
+  window.addEventListener('resize', fitApp);
+  window.addEventListener('orientationchange', function () { setTimeout(fitApp, 300); });
   function showTab(t) {
     curTab = t;
     var lab = t === 'lab';
     $('tabStats').setAttribute('aria-selected', String(!lab)); $('tabLab').setAttribute('aria-selected', String(lab));
     $('dash').hidden = lab; $('tools').hidden = lab; $('labPane').hidden = !lab;
     document.body.classList.toggle('labmode', lab);
+    fitApp();
     if (lab && !$('labFrame').getAttribute('src')) $('labFrame').setAttribute('src', LAB_URL);
     try { history.replaceState(null, '', lab ? '#lab' : location.pathname + location.search); } catch (e) {}
     if (!lab && lastDaily) renderDaily(lastDaily);
