@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>폭식 불곰 2차 · 미니멀 3안 · 쉬엄쉬엄 오락실 디자인실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#d6eefb; --dot:rgba(63,155,214,.16); --on-bg:#22263a; --on-bg-2:#34506a; --ink:#22263a; --paper:#fff; --muted:#4d5468; --shadow:#22263a; --skyc:#3f9bd6;
+    --tile:#fff0c4; --tone:rgba(34,38,58,.07); --pose:#f6f1e7; --th:#f3efe6;
+    --sky:#e8ebe4; --ridge:#d3dacb; --pine:#b3c0a8; --bank:#ddd0b6; --bank-edge:#c9b998; --river:#a7c0c4; --river-deep:#93b0b6; --stone:#c4c0b6;
+    color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#122038; --dot:rgba(160,200,240,.07); --on-bg:#eef2f8; --on-bg-2:#b7c6dc; --paper:#f3efe6; --muted:#4a5064; --shadow:rgba(0,0,0,.55); --tile:#f3e3b4; --pose:#e9e2d4; --th:#e6dfd0;
+    --sky:#171c22; --ridge:#1f272a; --pine:#26322e; --bank:#2a2722; --bank-edge:#36302a; --river:#22333a; --river-deep:#1c2a30; --stone:#3a3d42; color-scheme:dark; } }
+  * { box-sizing:border-box; }
+  html { overflow-x:hidden; }
+  body { margin:0; background:var(--bg) radial-gradient(var(--dot) 1.7px, transparent 2px) 0 0/18px 18px; color:var(--on-bg); font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:break-word; padding:24px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left)); }
+  main { max-width:1120px; margin:0 auto; }
+  .kicker { margin:0 0 4px; font:400 15px "Jua",sans-serif; color:var(--on-bg-2); }
+  h1 { margin:0 0 8px; font:400 min(34px,7.4vw)/1.2 "Jua",sans-serif; text-wrap:balance; }
+  .lead { margin:0 0 16px; line-height:1.6; max-width:62em; }
+  .jump { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 22px; }
+  .jump a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; padding:0 16px; border:3px solid var(--ink); border-radius:999px; background:var(--paper); color:var(--ink); font:400 17px "Jua",sans-serif; box-shadow:2px 3px 0 var(--shadow); text-decoration:none; text-wrap:balance; }
+  .jump a:focus-visible { outline:4px solid var(--skyc); outline-offset:3px; }
+  .card { background:var(--paper); color:var(--ink); border:3px solid var(--ink); border-radius:20px; padding:18px; box-shadow:5px 6px 0 var(--shadow); margin-bottom:26px; min-width:0; }
+  .card h2 { margin:0 0 4px; font:400 min(28px,7vw)/1.2 "Jua",sans-serif; text-wrap:balance; }
+  .card h2 .tag { display:inline-block; margin-right:8px; padding:0 10px; border:3px solid var(--ink); border-radius:10px; background:var(--c,#f7c548); color:var(--ink); transform:rotate(-3deg); }
+  .card h3 { margin:18px 0 6px; font:400 19px/1.3 "Jua",sans-serif; text-wrap:balance; }
+  .concept { margin:4px 0 10px; font-size:16px; line-height:1.6; font-weight:700; }
+  .note { margin:4px 0 8px; color:var(--muted); font-size:14px; line-height:1.6; }
+  .meta { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); margin:10px 0 4px; }
+  .meta div { border:2px solid var(--ink); border-radius:12px; padding:8px 12px; font-size:14px; line-height:1.55; }
+  .meta b { font:400 16px "Jua",sans-serif; display:block; }
+  .meta ul { margin:2px 0 0; padding-left:18px; }
+  table.ref { width:100%; border-collapse:separate; border-spacing:0; border:2.5px solid var(--ink); border-radius:14px; overflow:hidden; font-size:15px; line-height:1.55; }
+  table.ref th, table.ref td { padding:9px 12px; text-align:left; vertical-align:top; border-bottom:2px solid rgba(34,38,58,.14); }
+  table.ref tr:last-child th, table.ref tr:last-child td { border-bottom:0; }
+  table.ref thead th { background:var(--th); font:400 17px "Jua",sans-serif; }
+  table.ref tbody th { font:400 16px "Jua",sans-serif; white-space:nowrap; width:1%; }
+  table.ref td + td { border-left:2px solid rgba(34,38,58,.14); }
+  @media (max-width:600px) { table.ref, table.ref tbody, table.ref tr, table.ref td, table.ref th { display:block; width:auto; } table.ref thead { display:none; } table.ref td + td { border-left:0; } table.ref tbody th { padding-bottom:0; white-space:normal; width:auto; } table.ref td { border-bottom:0; padding-top:4px; } table.ref td::before { content:attr(data-h); display:block; font:400 14px "Jua",sans-serif; color:var(--muted); } table.ref tr { border-bottom:2px solid rgba(34,38,58,.14); padding-bottom:6px; } table.ref tr:last-child { border-bottom:0; } }
+  figure { margin:0; min-width:0; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:4px; line-height:1.45; text-wrap:balance; }
+  figcaption b { font:400 15px "Jua",sans-serif; color:var(--ink); }
+  svg { display:block; }
+  .scene { width:100%; height:auto; border:2.5px solid var(--ink); border-radius:14px; overflow:hidden; }
+  .hero { display:grid; gap:16px; grid-template-columns:1fr; align-items:start; }
+  @media (min-width:760px) { .hero { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); } }
+  .states { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr)); }
+  .states figure svg, .cmp svg { width:100%; height:auto; border:2px solid var(--ink); border-radius:12px; }
+  .real { display:grid; gap:14px; }
+  .real svg { max-width:100%; height:auto; border:2px solid var(--ink); border-radius:10px; }
+  .cmp { display:grid; gap:10px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  @media (max-width:520px) { .cmp { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .cmprow { margin-bottom:14px; }
+  .cmprow h3 { margin-top:6px; }
+  .art { display:grid; place-items:center; overflow:hidden; aspect-ratio:4/3; border:2.5px solid var(--ink); border-radius:14px; background-color:var(--tile);
+    background-image:radial-gradient(var(--tone) 1.4px, transparent 1.7px); background-size:10px 10px; }
+  .art svg { width:64%; height:auto; max-height:84%; }
+  .art.d { background-color:#f3e3b4; }
+  .icgrid { display:grid; gap:14px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:640px) { .icgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .icgrid .row2 { display:flex; gap:8px; margin-top:8px; align-items:flex-end; }
+  .icgrid .row2 .art { width:96px; }
+  .icgrid .row2 .art.s { width:56px; border-width:2px; border-radius:9px; }
+  .icgrid.old { margin-top:10px; }
+  .icgrid.old .art { opacity:.92; }
+  .poses { display:grid; gap:14px; grid-template-columns:1fr; }
+  @media (min-width:1000px) { .poses { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .pose { border:2.5px solid var(--ink); border-radius:16px; background:var(--pose); padding:10px; }
+  .pose .pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; max-width:640px; }
+  .pose svg { width:100%; height:auto; }
+  .pose h3 { margin:0 0 4px; }
+  .handoff { line-height:1.65; font-size:15px; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">디자인실 시안 2차 · 폭식 불곰을 찾아라</p>
+  <h1>불곰 2차 — 납작 평면 미니멀 3안</h1>
+  <p class="lead">"이런 느낌"으로 주신 참고 그림에서 <b>그리는 방식</b>만 가져왔어요. 한 가지 털색으로 칠한 통짜 몸, 얇은 검정 선 하나, 점 눈·작은 코, 표정은 눈썹과 입으로 크게. 생김새(몸 비율·얼굴 배치·털색·자세)는 시베리안 불곰답게 새로 잡았어요. 세 마리는 모양이 똑같고 <b>표시 하나(색 + 번호)</b>로만 구분돼요. 게임 그리기 규격(상자 220×260, 발 y 252, 입 중심 110·140, 상태 7가지)은 1차와 같아요.</p>
+  <nav class="jump" aria-label="바로 가기">
+    <a href="#A">A 언덕곰</a><a href="#B">B 배불뚝</a><a href="#C">C 볼털곰</a><a href="#poses">큰 전신</a><a href="#icons">홈 아이콘</a><a href="#v1">1차와 비교</a><a href="./">1차 시안</a><a href="../../games/hungry-bear/">게임 열기</a>
+  </nav>
+
+  <section class="card" id="ref">
+    <h2>참고 느낌에서 가져온 것 / 일부러 다르게 한 것</h2>
+    <p class="note">참고 그림은 상용 애니메이션 캐릭터라서 이 페이지에 싣지 않았고, 그 캐릭터를 닮게 그리지 않았어요.</p>
+    <table class="ref">
+      <thead><tr><th scope="col">항목</th><th scope="col">가져온 것 (스타일)</th><th scope="col">일부러 다르게 한 것 (생김새)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">칠·선</th><td data-h="가져온 것">한 가지 털색 평면 칠, 그라데이션·털 결 없음. 얇고 균일한 검정 선 하나</td><td data-h="다르게 한 것">털색은 밝은 황갈색이 아니라 짙은 적갈색·초콜릿·밤색 (세 안 모두 다른 색)</td></tr>
+        <tr><th scope="row">몸</th><td data-h="가져온 것">머리와 몸이 이어진 큰 통짜 덩어리, 작은 귀, 짧은 다리, 몸에 붙은 큰 둥근 팔</td><td data-h="다르게 한 것">키 큰 젤리빈이 아니라 <b>옆으로 넓은 산·서양배·혹 언덕</b>. 키보다 폭이 넓어요</td></tr>
+        <tr><th scope="row">얼굴</th><td data-h="가져온 것">작은 점 눈, 작은 코, 눈썹 한 줄 + 입 모양으로 표정</td><td data-h="다르게 한 것">옆으로 튀어나온 주둥이 없음. 정면을 본 <b>넓적하고 짧은 얼굴</b>, 눈은 얼굴 한가운데 낮게</td></tr>
+        <tr><th scope="row">자세</th><td data-h="가져온 것">자세와 표정만으로 웃기는 캐릭터성</td><td data-h="다르게 한 것">손을 허리에 얹지 않음. <b>배를 감싸거나 배 위에 얹은 먹보 자세</b>, 먹는 순간 큰 입이 주인공</td></tr>
+        <tr><th scope="row">고유 표식</th><td data-h="가져온 것">장식·소품을 뺀 미니멀함</td><td data-h="다르게 한 것">불곰 특징 하나씩: A 연한 달 얼굴판, B 둥근 배 무늬, C 어깨 혹 + 볼털. 소품은 구분 표시 하나만</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div id="designs"></div>
+
+  <section class="card" id="poses">
+    <h2>세 안 큰 전신 — 대기 · 먹기</h2>
+    <p class="note">곰 한 마리를 크게. 왼쪽 대기, 오른쪽 입 벌려 받아먹기.</p>
+    <div class="poses" id="posegrid"></div>
+  </section>
+
+  <section class="card" id="icons">
+    <h2>홈 카드 아이콘 (64×64)</h2>
+    <p class="note">홈 카드 그림 칸(해바라기 옅은색 #FFF0C4, 다크 #F3E3B4 + 망점) 그대로. 큰 칸은 iPad 카드 크기, 작은 칸은 폰 카드(약 96px)와 더 작은 크기. 아래 줄은 1차 A·B·C.</p>
+    <div class="icgrid" id="icgrid"></div>
+    <h3>1차 아이콘 (참고)</h3>
+    <div class="icgrid old" id="icgrid1"></div>
+  </section>
+
+  <section class="card" id="v1">
+    <h2>1차 A·B·C와 나란히</h2>
+    <p class="note">같은 상태(대기 · 입 벌림)를 같은 크기로. 1차는 털 결·소품·무늬가 많고, 2차는 선 하나·색 하나로 덜어냈어요.</p>
+    <div id="cmpv1"></div>
+  </section>
+
+  <section class="card">
+    <h2>개발진에게 넘길 때</h2>
+    <ul class="handoff">
+      <li>1차와 같은 규격이에요: 인라인 SVG 문자열 &lt;g&gt;, 상자 220×260, 발 y 252, 입 중심 (110, 140). 연어 비행 상수(입 yF−112)를 그대로 쓸 수 있어요.</li>
+      <li>상태 7가지(대기 · 입 벌림 · 덥석 · 씹기 · 헛물기 · 정답 · 오답)는 이 페이지의 <code>bearA2·bearB2·bearC2(b, s)</code>를 그대로 옮기면 돼요. 선 굵기는 <code>LW</code> 하나로 정해요(게임 3.5, 아이콘 6).</li>
+      <li>공정성: 세 곰은 구분 표시(색 + 번호) 말고는 픽셀이 같아요. 덥석의 꼬리·씹기의 볼 불룩은 씹기가 끝나면 반드시 사라져야 해요.</li>
+      <li>구분 색이 하늘 #8CC8EC · 노랑 #F5C84C · 풀잎 #86CF9F로 바뀌어요. 번호는 진한 남색 글자(#22263A, 세 색 모두 대비 7:1 이상). 접근성 이름도 "1번 하늘 목도리 곰"처럼 바꿔 주세요.</li>
+      <li>다크 모드에서는 강가 배경만 어두워지고 곰 색은 그대로예요. 검정 선이 어두운 하늘에 묻히므로 털색 면이 실루엣을 잡아 줘요.</li>
+      <li>실제 Safari(iPad)에서는 확인하지 못했어요. Chromium 에뮬레이션으로만 봤어요.</li>
+    </ul>
+  </section>
+</main>
+<script>
+/* ===== 1차 시안 그리는 함수 (index.html에서 그대로 복사, 비교용) ===== */
+var V1 = (function () {
+/* ===== 공통 ===== */
+var INK = '#22263a';
+// 곰 구분 색 (1 단풍 · 2 도토리 · 3 솔방울). c = 면, d = 진한 면, l = 옅은 면, ink = 글자(흰 바탕 4.5:1 이상)
+var M = [
+  { name: '단풍', c: '#ef7d5f', d: '#cc5a3e', l: '#ffd2c4', ink: '#b8432b', item: 'leaf' },
+  { name: '도토리', c: '#f4c14a', d: '#cf9a24', l: '#ffe9ae', ink: '#80520c', item: 'acorn' },
+  { name: '솔방울', c: '#4fa98a', d: '#35846a', l: '#c4ead9', ink: '#26705a', item: 'cone' }
+];
+function st(c, w) { return ' stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; }
+function f2(x) { return Math.round(x * 10) / 10; }
+function polar(cx, cy, rx, ry, deg) { var a = deg * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; }
+// 들쭉날쭉한 털 가장자리 (각도는 SVG 기준: 270 = 위)
+function jag(cx, cy, rx, ry, a0, a1, n, amp) {
+  var d = '';
+  for (var i = 0; i <= n * 2; i++) {
+    var t = a0 + (a1 - a0) * i / (n * 2), k = i % 2 ? 1 + amp : 1;
+    var p = polar(cx, cy, rx * k, ry * k, t);
+    d += (i ? ' L' : 'M') + f2(p[0]) + ' ' + f2(p[1]);
+  }
+  return d;
+}
+// 불꽃 모양 털 고리 (끝이 위로 휘어 오름)
+function flameRing(cx, cy, rx, ry, a0, a1, n, len, rise) {
+  var span = (a1 - a0) / n, p0 = polar(cx, cy, rx, ry, a0), d = 'M' + f2(p0[0]) + ' ' + f2(p0[1]);
+  for (var i = 0; i < n; i++) {
+    var a = a0 + span * i, sx = (rx + len) / rx, sy = (ry + len) / ry;
+    var c1 = polar(cx, cy, rx * (1 + (sx - 1) * .75), ry * (1 + (sy - 1) * .75), a + span * .1);
+    var tp = polar(cx, cy, rx * sx, ry * sy, a + span * .62); tp[1] -= rise;
+    var c2 = polar(cx, cy, rx * (1 + (sx - 1) * .2), ry * (1 + (sy - 1) * .2), a + span * .9);
+    var b = polar(cx, cy, rx, ry, a + span);
+    d += ' Q' + f2(c1[0]) + ' ' + f2(c1[1]) + ' ' + f2(tp[0]) + ' ' + f2(tp[1]) + ' Q' + f2(c2[0]) + ' ' + f2(c2[1]) + ' ' + f2(b[0]) + ' ' + f2(b[1]);
+  }
+  return d + ' L' + cx + ' ' + cy + ' Z';
+}
+// 소품 그림 (가운데 0,0, 약 30 단위)
+function item(k, fill, line, w) {
+  var s = st(line, w);
+  if (k === 'leaf') return '<path fill="' + fill + '"' + s + ' d="M0 -15 L3.5 -8 L8 -11 L7.5 -4.5 L14 -6 L11 0 L14.5 2 L7 6 L8 10 L2.5 7.5 L1.4 15 L-1.4 15 L-2.5 7.5 L-8 10 L-7 6 L-14.5 2 L-11 0 L-14 -6 L-7.5 -4.5 L-8 -11 L-3.5 -8 Z"/>';
+  if (k === 'acorn') return '<path fill="' + fill + '"' + s + ' d="M-9 -1 Q-9 10 0 14 Q9 10 9 -1 Z"/><path fill="' + fill + '"' + s + ' d="M-12 0 Q-13 -11 0 -11 Q13 -11 12 0 Q0 3 -12 0 Z"/><path fill="none"' + s + ' d="M0 -11 Q1 -14 4 -15 M-6 -6 L-2 -2 M0 -8 L4 -3 M6 -7 L8 -4"/>';
+  return '<path fill="' + fill + '"' + s + ' d="M0 -15 Q10 -8 10 2 Q9 12 0 15 Q-9 12 -10 2 Q-10 -8 0 -15 Z"/><path fill="none"' + s + ' d="M-5 -9 Q0 -5 5 -9 M-9 -2 Q0 4 9 -2 M-9.5 5 Q0 11 9.5 5"/>';
+}
+// 연어 (게임과 같은 모양, 머리가 −x)
+function salmon(line) {
+  return '<g' + st(line, 2.4) + '><path fill="#b4553f" d="M-4 -10 L4 -15 L9 -9 Z"/><path fill="#b4553f" d="M17 0 L29 -10 L26 0 L29 10 Z"/>' +
+    '<path fill="#ef8a5f" d="M-27 0 Q-21 -12 0 -11 Q16 -9 20 0 Q16 9 0 11 Q-21 12 -27 0 Z"/><path fill="#fbd9c2" stroke="none" d="M-20 3 Q0 10 18 2 Q0 6 -20 3 Z"/>' +
+    '<path fill="none" stroke-width="1.6" d="M-14 -6 Q-11 0 -14 6"/><circle fill="#fffaf0" stroke-width="1.2" cx="-19" cy="-2.5" r="3"/><circle fill="' + line + '" stroke="none" cx="-19.6" cy="-2.5" r="1.5"/></g>';
+}
+// 입가에 삐죽 나온 연어 꼬리 (덥석)
+function tail(x, y, rot, line) {
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"' + st(line, 3) + '><path fill="#ef8a5f" d="M0 -6 Q10 -6 14 -2 L14 2 Q10 6 0 6 Z"/><path fill="#b4553f" d="M12 0 L26 -11 L22 0 L26 11 Z"/></g>';
+}
+var STAR = 'M0 -46 L8 -36 L20 -42 L20 -29 L33 -27 L26 -16 L36 -8 L26 0 L33 11 L20 13 L20 26 L8 20 L0 30 L-8 20 L-20 26 L-20 13 L-33 11 L-26 0 L-36 -8 L-26 -16 L-33 -27 L-20 -29 L-20 -42 L-8 -36 Z';
+var TXT = 'font-family="Jua, system-ui, sans-serif" text-anchor="middle" dominant-baseline="central"';
+function yum(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><path d="' + STAR + '" fill="#fff1c9"' + st(INK, 3.5) + '/><circle cx="-24" cy="34" r="4" fill="#fff1c9"' + st(INK, 2.5) + '/><text x="0" y="-5" font-size="27" fill="#8a3a12" ' + TXT + '>냠!</text></g>'; }
+function huh(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-36" y="-20" width="72" height="40" rx="20" fill="#e3ebf2" stroke="#5f7f9c" stroke-width="3" stroke-dasharray="7 5"/><text x="0" y="1" font-size="23" fill="#2c4660" ' + TXT + '>헛!</text></g>'; }
+function ringFor(state, b) {
+  if (state === 'ok') return '<ellipse cx="110" cy="252" rx="98" ry="15" fill="none" stroke="#5f9b6c" stroke-width="5"/>';
+  if (state === 'bad') return '<ellipse cx="110" cy="252" rx="98" ry="15" fill="none" stroke="#d64545" stroke-width="5" stroke-dasharray="10 7"/>';
+  return '';
+}
+function badgeFor(state, y) {
+  if (state === 'ok') return '<g transform="translate(110 ' + y + ')"><circle r="20" fill="#5f9b6c"' + st(INK, 3.5) + '/><path d="M-9 0 L-3 7 L10 -7" fill="none"' + st('#fff', 5) + '/></g>';
+  if (state === 'bad') return '<g transform="translate(110 ' + y + ')"><circle r="20" fill="#d64545"' + st(INK, 3.5) + '/><path d="M-7 -7 L7 7 M7 -7 L-7 7" fill="none"' + st('#fff', 5) + '/></g>';
+  return '';
+}
+
+/* ===== A 덥석이 — 동글 스티커 먹보 + 턱받이 ===== */
+var PA = { line: INK, fur: '#8a4a2b', furD: '#683520', furL: '#bd7c48', muz: '#f1d3a8', ear: '#e3a57c', pad: '#4a2a1e', mi: '#6b2a26', tg: '#e07b70', tooth: '#fffaf0' };
+function bearA(b, s) {
+  var P = PA, L = P.line, m = M[b], h = '';
+  h += '<ellipse cx="110" cy="252" rx="88" ry="8" fill="rgba(34,38,58,.16)"/>' + ringFor(s, b);
+  // 몸 + 어깨 혹 (머리보다 넓게 솟은 산 모양)
+  h += '<path fill="' + P.fur + '"' + st(L, 5) + ' d="M18 248 C2 200 6 126 44 90 C66 70 154 70 176 90 C214 126 218 200 202 248 Z"/>';
+  h += '<path fill="none"' + st(P.furL, 5) + ' d="M30 132 l8 -10 l4 8 l8 -12 M190 132 l-8 -10 l-4 8 l-8 -12"/>';
+  h += '<ellipse cx="110" cy="214" rx="56" ry="36" fill="' + P.muz + '"' + st(L, 4) + '/>';
+  // 뒷발 (발바닥이 보임)
+  [62, 158].forEach(function (x) {
+    h += '<ellipse cx="' + x + '" cy="242" rx="30" ry="15" fill="' + P.furD + '"' + st(L, 5) + '/>';
+    h += '<ellipse cx="' + x + '" cy="246" rx="11" ry="6" fill="' + P.pad + '"/><circle cx="' + (x - 11) + '" cy="236" r="3.4" fill="' + P.pad + '"/><circle cx="' + x + '" cy="233" r="3.4" fill="' + P.pad + '"/><circle cx="' + (x + 11) + '" cy="236" r="3.4" fill="' + P.pad + '"/>';
+  });
+  // 턱받이
+  h += '<path fill="' + m.c + '"' + st(L, 4.5) + ' d="M64 166 L156 166 L154 204 Q152 232 110 234 Q68 232 66 204 Z"/>';
+  h += '<path fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.6" stroke-dasharray="5 4" d="M72 176 L148 176 L146 204 Q144 224 110 226 Q76 224 74 204 Z"/>';
+  h += '<g transform="translate(84 204) scale(.72)">' + item(m.item, '#fff', L, 3) + '</g><g transform="translate(136 204) scale(.72)">' + item(m.item, '#fff', L, 3) + '</g>';
+  h += '<circle cx="110" cy="208" r="15" fill="#fff"' + st(L, 3.5) + '/><text x="110" y="209" font-size="22" fill="' + m.ink + '" ' + TXT + '>' + (b + 1) + '</text>';
+  // 팔 + 앞발
+  h += '<ellipse cx="40" cy="190" rx="20" ry="40" transform="rotate(14 40 190)" fill="' + P.fur + '"' + st(L, 5) + '/><ellipse cx="180" cy="190" rx="20" ry="40" transform="rotate(-14 180 190)" fill="' + P.fur + '"' + st(L, 5) + '/>';
+  [[44, 226], [176, 226]].forEach(function (p) {
+    h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="' + P.fur + '"' + st(L, 5) + '/>';
+    h += '<path fill="' + P.tooth + '"' + st(L, 2) + ' d="M' + (p[0] - 11) + ' ' + (p[1] + 16) + ' l2 7 l3 -6 Z M' + (p[0] - 2) + ' ' + (p[1] + 18) + ' l2 7 l3 -7 Z M' + (p[0] + 7) + ' ' + (p[1] + 16) + ' l2 6 l2 -7 Z"/>';
+  });
+  // 물결 목털 (갈기)
+  h += '<path fill="' + P.furL + '"' + st(L, 4.5) + ' d="M32 138 Q30 166 46 168 Q52 184 68 176 Q78 190 92 178 Q110 192 128 178 Q142 190 152 176 Q168 184 174 168 Q190 166 188 138 Z"/>';
+  // 머리
+  h += '<g class="head">';
+  h += '<path fill="' + P.fur + '"' + st(L, 5) + ' d="M94 46 C86 30 96 22 98 6 C108 18 112 20 114 10 C126 22 130 36 124 48 Z"/>';
+  h += '<path fill="none"' + st(P.furL, 4) + ' d="M100 34 Q101 24 100 16 M115 38 Q118 30 116 22"/>';
+  if (s === 'chew') h += '<circle cx="40" cy="128" r="22" fill="' + P.fur + '"' + st(L, 5) + '/><circle cx="180" cy="128" r="22" fill="' + P.fur + '"' + st(L, 5) + '/>';
+  h += '<path fill="' + P.fur + '"' + st(L, 5) + ' d="M44 108 L24 118 L40 124 L26 136 L50 138 Z M176 108 L196 118 L180 124 L194 136 L170 138 Z"/>';
+  h += '<circle cx="46" cy="54" r="19" fill="' + P.fur + '"' + st(L, 5) + '/><circle cx="48" cy="56" r="9" fill="' + P.ear + '"/>';
+  h += '<circle cx="174" cy="54" r="19" fill="' + P.fur + '"' + st(L, 5) + '/><circle cx="172" cy="56" r="9" fill="' + P.ear + '"/>';
+  h += '<ellipse cx="110" cy="102" rx="74" ry="62" fill="' + P.fur + '"' + st(L, 5) + '/>';
+  if (s === 'chew') h += '<path fill="' + P.fur + '" d="M30 120 Q40 104 52 112 L52 146 Q40 150 30 136 Z M190 120 Q180 104 168 112 L168 146 Q180 150 190 136 Z"/><path fill="none"' + st(L, 3) + ' d="M10 116 Q4 128 10 140 M210 116 Q216 128 210 140"/>';
+  // 눈썹 털
+  var by = (s === 'open' || s === 'miss') ? 66 : 76;
+  h += '<ellipse cx="80" cy="' + by + '" rx="12" ry="6" fill="' + P.furL + '"/><ellipse cx="140" cy="' + by + '" rx="12" ry="6" fill="' + P.furL + '"/>';
+  // 눈
+  if (s === 'chew' || s === 'ok') h += '<path fill="none"' + st(L, 5) + ' d="M72 98 Q82 86 92 98 M128 98 Q138 86 148 98"/>';
+  else if (s === 'gulp') h += '<path fill="none"' + st(L, 5) + ' d="M74 86 L88 94 L74 102 M146 86 L132 94 L146 102"/>';
+  else if (s === 'miss') h += '<circle cx="82" cy="92" r="11" fill="#fff"' + st(L, 3.5) + '/><circle cx="82" cy="93" r="3.4" fill="' + L + '"/><circle cx="138" cy="92" r="11" fill="#fff"' + st(L, 3.5) + '/><circle cx="138" cy="93" r="3.4" fill="' + L + '"/>';
+  else { var ry = s === 'open' ? 10.5 : 9; h += '<ellipse cx="82" cy="94" rx="7.5" ry="' + ry + '" fill="' + L + '"/><circle cx="79.5" cy="90" r="2.8" fill="#fff"/><ellipse cx="138" cy="94" rx="7.5" ry="' + ry + '" fill="' + L + '"/><circle cx="135.5" cy="90" r="2.8" fill="#fff"/>'; }
+  // 긴 주둥이
+  h += '<path fill="' + P.muz + '"' + st(L, 4) + ' d="M92 100 Q110 92 128 100 Q142 118 142 134 Q142 160 110 162 Q78 160 78 134 Q78 118 92 100 Z"/>';
+  // 입
+  if (s === 'open') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4.5) + ' d="M80 128 Q110 120 140 128 Q146 172 110 176 Q74 172 80 128 Z"/><ellipse cx="110" cy="163" rx="18" ry="8" fill="' + P.tg + '"/>';
+    h += '<path fill="' + P.tooth + '"' + st(L, 2) + ' d="M88 129 L93 140 L98 127 Z M122 127 L127 140 L132 129 Z"/>';
+  } else if (s === 'gulp') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4) + ' d="M88 134 Q110 150 132 134 Q110 142 88 134 Z"/>' + tail(128, 140, 28, L);
+  } else if (s === 'chew') {
+    h += '<circle cx="82" cy="142" r="13" fill="' + P.muz + '"/><circle cx="138" cy="142" r="13" fill="' + P.muz + '"/><path fill="none"' + st(L, 4) + ' d="M92 140 Q101 150 110 142 Q119 150 128 140"/>';
+  } else if (s === 'miss') {
+    h += '<path fill="' + P.tooth + '"' + st(L, 3.5) + ' d="M92 134 L128 134 Q128 148 110 149 Q92 148 92 134 Z"/><path fill="none"' + st(L, 1.8) + ' d="M93 141 H127 M101 134 V148 M110 134 V149 M119 134 V148"/>';
+    h += '<path fill="#9fcbee"' + st(L, 2.5) + ' d="M170 58 Q178 70 170 76 Q162 70 170 58 Z"/>';
+  } else if (s === 'ok') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4) + ' d="M92 134 Q110 130 128 134 Q126 156 110 157 Q94 156 92 134 Z"/><ellipse cx="110" cy="150" rx="9" ry="4" fill="' + P.tg + '"/>';
+  } else {
+    h += '<path fill="' + P.tg + '"' + st(L, 2.5) + ' d="M113 138 Q120 150 126 138"/>';
+    h += '<path fill="none"' + st(L, 3.8) + ' d="M110 122 L110 133 M94 136 Q102 143 110 133 Q118 143 126 136"/>';
+  }
+  h += '<path fill="' + L + '" d="M97 108 Q110 101 123 108 Q121 121 110 123 Q99 121 97 108 Z"/><ellipse cx="105" cy="107.5" rx="4" ry="2" fill="#fff" opacity=".6"/>';
+  if (s === 'miss') h += '<path fill="none"' + st('#5f7f9c', 4) + ' d="M88 104 L76 100 M132 104 L144 100 M110 98 L110 88"/>';
+  h += '</g>' + badgeFor(s, -6);
+  return h;
+}
+
+/* ===== B 묵직이 — 캄차카 어부 + 털모자 ===== */
+var PB = { line: '#2b1a12', fur: '#6a3720', furD: '#4c2515', tip: '#c08a52', muz: '#c8976a', muzL: '#e0b98e', ear: '#a56d4a', mi: '#5a2220', tg: '#cf7466', claw: '#f2e6d0', chest: '#7a4428' };
+function bearB(b, s) {
+  var P = PB, L = P.line, m = M[b], h = '';
+  h += '<ellipse cx="110" cy="252" rx="90" ry="8" fill="rgba(34,38,58,.18)"/>' + ringFor(s, b);
+  // 높은 어깨 혹 (밝은 털끝 갈기)
+  h += '<path fill="' + P.tip + '"' + st(L, 4) + ' d="' + jag(110, 150, 98, 96, 180, 360, 13, .09) + ' L208 248 L12 248 Z"/>';
+  h += '<path fill="' + P.fur + '"' + st(L, 4) + ' d="M16 248 C6 206 8 150 24 122 C38 86 66 70 110 70 C154 70 182 86 196 122 C212 150 214 206 204 248 Z"/>';
+  h += '<path fill="none"' + st(P.tip, 3.5) + ' d="M34 116 l7 -9 l3 8 l7 -10 M186 116 l-7 -9 l-3 8 l-7 -10 M24 160 l8 -6 l1 7 M196 160 l-8 -6 l-1 7"/>';
+  h += '<ellipse cx="110" cy="214" rx="52" ry="34" fill="' + P.chest + '"/>';
+  [62, 158].forEach(function (x) {
+    h += '<ellipse cx="' + x + '" cy="242" rx="31" ry="14" fill="' + P.furD + '"' + st(L, 4) + '/>';
+    h += '<path fill="' + P.claw + '"' + st(L, 1.8) + ' d="M' + (x - 16) + ' 236 l-2 -7 l5 4 Z M' + (x - 5) + ' 233 l-1 -8 l5 6 Z M' + (x + 6) + ' 233 l1 -8 l4 7 Z M' + (x + 16) + ' 236 l3 -7 l2 6 Z"/>';
+  });
+  h += '<circle cx="110" cy="206" r="17" fill="#fff" stroke="' + m.d + '" stroke-width="4"/><text x="110" y="207" font-size="22" fill="' + m.ink + '" ' + TXT + '>' + (b + 1) + '</text>';
+  h += '<ellipse cx="40" cy="192" rx="21" ry="42" transform="rotate(12 40 192)" fill="' + P.fur + '"' + st(L, 4) + '/><ellipse cx="180" cy="192" rx="21" ry="42" transform="rotate(-12 180 192)" fill="' + P.fur + '"' + st(L, 4) + '/>';
+  [[46, 224, 1], [174, 224, -1]].forEach(function (p) {
+    h += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="24" ry="20" fill="' + P.fur + '"' + st(L, 4) + '/>';
+    var x = p[0], y = p[1] + 14;
+    h += '<path fill="' + P.claw + '"' + st(L, 1.8) + ' d="M' + (x - 15) + ' ' + y + ' q0 10 4 13 l2 -12 Z M' + (x - 6) + ' ' + (y + 3) + ' q0 11 4 13 l2 -12 Z M' + (x + 3) + ' ' + (y + 3) + ' q1 11 5 12 l1 -12 Z M' + (x + 12) + ' ' + y + ' q1 10 5 11 l0 -11 Z"/>';
+  });
+  // 머리
+  h += '<g class="head">';
+  // 얼굴을 감싸는 갈기
+  h += '<path fill="' + P.tip + '"' + st(L, 4) + ' d="' + jag(110, 120, 68, 58, -10, 190, 10, .14) + ' Z"/>';
+  if (s === 'chew') h += '<circle cx="46" cy="132" r="22" fill="' + P.fur + '"' + st(L, 4) + '/><circle cx="174" cy="132" r="22" fill="' + P.fur + '"' + st(L, 4) + '/><path fill="none"' + st(L, 3) + ' d="M16 120 Q10 132 16 144 M204 120 Q210 132 204 144"/>';
+  h += '<circle cx="54" cy="96" r="13" fill="' + P.fur + '"' + st(L, 4) + '/><circle cx="54" cy="96" r="6" fill="' + P.ear + '"/><circle cx="166" cy="96" r="13" fill="' + P.fur + '"' + st(L, 4) + '/><circle cx="166" cy="96" r="6" fill="' + P.ear + '"/>';
+  h += '<ellipse cx="110" cy="120" rx="60" ry="47" fill="' + P.fur + '"' + st(L, 4) + '/>';
+  if (s === 'chew') h += '<path fill="' + P.fur + '" d="M40 120 Q50 108 58 116 L58 148 Q48 150 40 140 Z M180 120 Q170 108 162 116 L162 148 Q172 150 180 140 Z"/>';
+  // 털모자 (세 곰 같은 모양, 색·수만 다름)
+  h += '<path fill="' + m.c + '"' + st(L, 4) + ' d="M52 96 C48 56 78 36 110 36 C142 36 172 56 168 96 Z"/>';
+  h += '<path fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" d="M72 52 Q66 70 68 90 M92 42 Q88 66 90 90 M128 42 Q132 66 130 90 M148 52 Q154 70 152 90"/>';
+  h += '<g transform="translate(110 62) scale(.95)">' + item(m.item, '#fff', L, 2.6) + '</g>';
+  h += '<path fill="' + m.d + '"' + st(L, 4) + ' d="M46 86 Q110 74 174 86 L172 104 Q110 92 48 104 Z"/>';
+  h += '<path fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.5" d="M58 86 V100 M70 84 V98 M82 82 V96 M94 81 V95 M106 80 V94 M118 80 V94 M130 81 V95 M142 82 V96 M154 84 V98 M166 85 V100"/>';
+  h += '<circle cx="110" cy="31" r="13" fill="' + m.l + '"' + st(L, 4) + '/><path fill="none"' + st('rgba(0,0,0,.18)', 2) + ' d="M104 26 L108 34 M112 25 L114 34 M118 30 L115 36"/>';
+  // 눈 (평소 반쯤 감김 → 먹을 때 번쩍)
+  if (s === 'open') h += '<path fill="none"' + st(L, 4) + ' d="M74 104 Q84 98 96 104 M124 104 Q136 98 146 104"/><circle cx="86" cy="116" r="7.5" fill="' + L + '"/><circle cx="83.5" cy="113" r="2.6" fill="#fff"/><circle cx="134" cy="116" r="7.5" fill="' + L + '"/><circle cx="131.5" cy="113" r="2.6" fill="#fff"/>';
+  else if (s === 'chew' || s === 'ok') h += '<path fill="none"' + st(L, 4.5) + ' d="M78 114 Q86 122 94 114 M126 114 Q134 122 142 114"/>';
+  else if (s === 'gulp') h += '<path fill="none"' + st(L, 4.5) + ' d="M78 108 L92 115 L78 122 M142 108 L128 115 L142 122"/>';
+  else if (s === 'miss') h += '<circle cx="86" cy="114" r="10" fill="#fff"' + st(L, 3) + '/><circle cx="86" cy="115" r="3" fill="' + L + '"/><circle cx="134" cy="114" r="10" fill="#fff"' + st(L, 3) + '/><circle cx="134" cy="115" r="3" fill="' + L + '"/>';
+  else h += '<path fill="' + L + '" d="M78 114 Q86 124 94 114 Z M126 114 Q134 124 142 114 Z"/><path fill="none"' + st(L, 3.5) + ' d="M77 114 H95 M125 114 H143"/>';
+  // 긴 주둥이
+  h += '<path fill="' + P.muz + '"' + st(L, 4) + ' d="M94 106 Q110 98 126 106 L136 136 Q138 162 110 164 Q82 162 84 136 Z"/>';
+  h += '<path fill="' + P.muzL + '" d="M102 108 Q110 104 118 108 L117 116 L103 116 Z"/>';
+  if (s === 'open') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4) + ' d="M82 128 Q110 121 138 128 Q144 174 110 178 Q76 174 82 128 Z"/><ellipse cx="110" cy="165" rx="17" ry="8" fill="' + P.tg + '"/>';
+    h += '<path fill="' + P.claw + '"' + st(L, 1.8) + ' d="M88 129 L92 141 L97 127 Z M123 127 L128 141 L132 129 Z M92 170 L96 160 L100 172 Z M120 172 L124 160 L128 170 Z"/>';
+  } else if (s === 'gulp') {
+    h += '<path fill="none"' + st(L, 4) + ' d="M90 138 Q110 150 130 138"/>' + tail(127, 142, 30, L);
+  } else if (s === 'chew') {
+    h += '<path fill="none"' + st(L, 3.8) + ' d="M94 142 Q102 151 110 144 Q118 151 126 142"/>';
+  } else if (s === 'miss') {
+    h += '<path fill="' + P.claw + '"' + st(L, 3) + ' d="M94 134 L126 134 Q126 148 110 149 Q94 148 94 134 Z"/><path fill="none"' + st(L, 1.6) + ' d="M95 141 H125 M102 134 V148 M110 134 V149 M118 134 V148"/>';
+    h += '<path fill="#9fcbee"' + st(L, 2.5) + ' d="M176 108 Q184 120 176 126 Q168 120 176 108 Z"/>';
+  } else if (s === 'ok') {
+    h += '<path fill="' + P.mi + '"' + st(L, 3.5) + ' d="M94 134 Q110 130 126 134 Q124 154 110 155 Q96 154 94 134 Z"/>';
+  } else {
+    h += '<path fill="none"' + st(L, 3.2) + ' d="M110 126 L110 136 M98 140 Q104 144 110 136 Q116 144 122 140"/>';
+  }
+  h += '<path fill="' + L + '" d="M97 114 Q110 107 123 114 Q121 125 110 127 Q99 125 97 114 Z"/><ellipse cx="105" cy="113.5" rx="3.5" ry="1.8" fill="#fff" opacity=".55"/>';
+  if (s === 'miss') h += '<path fill="none"' + st('#5f7f9c', 4) + ' d="M88 112 L76 106 M132 112 L144 106"/>';
+  h += '</g>' + badgeFor(s, -8);
+  return h;
+}
+
+/* ===== C 화르륵 — 불꽃 갈기 먹방왕 + 챔피언 벨트 ===== */
+var PC = { line: INK, fur: '#743622', furD: '#522417', mane: '#9c4a26', maneT: '#d9944a', muz: '#ecc89a', ear: '#c98a64', mi: '#5e2420', tg: '#d9776a', tooth: '#fffaf0', buckle: '#fff4d6' };
+function bearC(b, s) {
+  var P = PC, L = P.line, m = M[b], h = '';
+  h += '<ellipse cx="110" cy="252" rx="90" ry="8" fill="rgba(34,38,58,.16)"/>' + ringFor(s, b);
+  h += '<path fill="' + P.fur + '"' + st(L, 5) + ' d="M14 248 C2 196 14 138 54 114 C76 100 144 100 166 114 C206 138 218 196 206 248 Z"/>';
+  h += '<ellipse cx="110" cy="208" rx="52" ry="36" fill="' + P.muz + '"' + st(L, 4) + '/>';
+  [62, 158].forEach(function (x) { h += '<ellipse cx="' + x + '" cy="243" rx="31" ry="14" fill="' + P.furD + '"' + st(L, 5) + '/>'; });
+  // 챔피언 벨트
+  h += '<path fill="' + m.c + '"' + st(L, 4.5) + ' d="M22 198 Q110 218 198 198 L200 224 Q110 244 20 224 Z"/>';
+  h += '<path fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="4 4" d="M24 204 Q110 224 196 204 M22 219 Q110 239 198 219"/>';
+  h += '<g transform="translate(76 218) scale(.62)">' + item(m.item, '#fff', L, 3) + '</g><g transform="translate(144 218) scale(.62)">' + item(m.item, '#fff', L, 3) + '</g>';
+  h += '<rect x="90" y="200" width="40" height="36" rx="11" fill="' + P.buckle + '"' + st(L, 4) + '/><text x="110" y="219" font-size="26" fill="' + m.ink + '" ' + TXT + '>' + (b + 1) + '</text>';
+  // 팔 + 앞발
+  h += '<ellipse cx="36" cy="186" rx="20" ry="38" transform="rotate(16 36 186)" fill="' + P.fur + '"' + st(L, 5) + '/><ellipse cx="184" cy="186" rx="20" ry="38" transform="rotate(-16 184 186)" fill="' + P.fur + '"' + st(L, 5) + '/>';
+  [[40, 230], [180, 230]].forEach(function (p) {
+    h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="20" fill="' + P.fur + '"' + st(L, 5) + '/>';
+    h += '<path fill="' + P.tooth + '"' + st(L, 2) + ' d="M' + (p[0] - 10) + ' ' + (p[1] + 15) + ' l2 7 l3 -6 Z M' + (p[0] - 2) + ' ' + (p[1] + 17) + ' l2 7 l3 -7 Z M' + (p[0] + 6) + ' ' + (p[1] + 15) + ' l2 6 l2 -7 Z"/>';
+  });
+  // 불꽃 갈기 (두 겹: 호박색 끝 + 붉은 갈색 속)
+  h += '<path fill="' + P.maneT + '"' + st(L, 4.5) + ' d="' + flameRing(110, 112, 82, 66, 150, 390, 11, 30, 10) + '"/>';
+  h += '<path fill="' + P.mane + '" d="' + flameRing(110, 114, 80, 64, 152, 388, 11, 16, 5) + '"/>';
+  h += '<g class="head">';
+  if (s === 'open') h += '<path fill="' + P.fur + '"' + st(L, 5) + ' d="M72 140 Q70 196 110 198 Q150 196 148 140 Z"/>';
+  if (s === 'chew') h += '<circle cx="38" cy="132" r="22" fill="' + P.fur + '"' + st(L, 5) + '/><circle cx="182" cy="132" r="22" fill="' + P.fur + '"' + st(L, 5) + '/><path fill="none"' + st(L, 3) + ' d="M8 120 Q2 132 8 144 M212 120 Q218 132 212 144"/>';
+  h += '<circle cx="52" cy="64" r="15" fill="' + P.fur + '"' + st(L, 5) + '/><circle cx="53" cy="65" r="7" fill="' + P.ear + '"/><circle cx="168" cy="64" r="15" fill="' + P.fur + '"' + st(L, 5) + '/><circle cx="167" cy="65" r="7" fill="' + P.ear + '"/>';
+  h += '<ellipse cx="110" cy="110" rx="76" ry="56" fill="' + P.fur + '"' + st(L, 5) + '/>';
+  if (s === 'chew') h += '<path fill="' + P.fur + '" d="M28 120 Q38 106 50 112 L50 148 Q38 152 28 138 Z M192 120 Q182 106 170 112 L170 148 Q182 152 192 138 Z"/>';
+  // 이마 불꽃 앞머리
+  h += '<path fill="' + P.maneT + '"' + st(L, 3.5) + ' d="M96 58 Q98 46 106 40 Q106 48 110 50 Q114 40 122 36 Q120 48 124 58 Q110 64 96 58 Z"/>';
+  // 눈썹 + 눈
+  var up = (s === 'open' || s === 'miss') ? -8 : 0;
+  h += '<path fill="none"' + st(L, 6.5) + ' d="M66 ' + (86 + up) + ' Q80 ' + (76 + up) + ' 96 ' + (82 + up) + ' M154 ' + (86 + up) + ' Q140 ' + (76 + up) + ' 124 ' + (82 + up) + '"/>';
+  if (s === 'chew' || s === 'ok') h += '<path fill="none"' + st(L, 5) + ' d="M72 102 Q84 92 96 102 M124 102 Q136 92 148 102"/>';
+  else if (s === 'gulp') h += '<path fill="none"' + st(L, 5) + ' d="M72 92 L88 99 L72 106 M148 92 L132 99 L148 106"/>';
+  else if (s === 'miss') h += '<circle cx="84" cy="98" r="11" fill="#fff"' + st(L, 3.5) + '/><circle cx="84" cy="99" r="3.4" fill="' + L + '"/><circle cx="136" cy="98" r="11" fill="#fff"' + st(L, 3.5) + '/><circle cx="136" cy="99" r="3.4" fill="' + L + '"/>';
+  else if (s === 'open') h += '<circle cx="84" cy="98" r="9" fill="' + L + '"/><circle cx="81" cy="94.5" r="3" fill="#fff"/><circle cx="136" cy="98" r="9" fill="' + L + '"/><circle cx="133" cy="94.5" r="3" fill="#fff"/>';
+  else h += '<path fill="' + L + '" d="M72 104 Q84 88 96 104 Z M124 104 Q136 88 148 104 Z"/><circle cx="81" cy="98" r="2.4" fill="#fff"/><circle cx="133" cy="98" r="2.4" fill="#fff"/>';
+  // 넓은 주둥이
+  h += '<path fill="' + P.muz + '"' + st(L, 4) + ' d="M84 106 Q110 98 136 106 Q150 122 148 140 Q144 160 110 162 Q76 160 72 140 Q70 122 84 106 Z"/>';
+  if (s === 'open') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4.5) + ' d="M76 128 Q110 120 144 128 L142 150 Q138 186 110 188 Q82 186 78 150 Z"/><ellipse cx="110" cy="174" rx="20" ry="9" fill="' + P.tg + '"/>';
+    h += '<path fill="' + P.tooth + '"' + st(L, 2) + ' d="M80 129 L86 142 L92 127 Z M128 127 L134 142 L140 129 Z M84 178 L89 166 L94 182 Z M126 182 L131 166 L136 178 Z"/>';
+  } else if (s === 'gulp') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4) + ' d="M82 134 Q110 154 138 134 Q110 144 82 134 Z"/>' + tail(132, 140, 26, L);
+  } else if (s === 'chew') {
+    h += '<circle cx="80" cy="142" r="13" fill="' + P.muz + '"/><circle cx="140" cy="142" r="13" fill="' + P.muz + '"/><path fill="none"' + st(L, 4) + ' d="M90 140 Q100 152 110 143 Q120 152 130 140"/>';
+  } else if (s === 'miss') {
+    h += '<path fill="' + P.tooth + '"' + st(L, 3.5) + ' d="M88 134 L132 134 Q132 150 110 151 Q88 150 88 134 Z"/><path fill="none"' + st(L, 1.8) + ' d="M89 142 H131 M99 134 V150 M110 134 V151 M121 134 V150"/>';
+    h += '<path fill="#9fcbee"' + st(L, 2.5) + ' d="M178 76 Q186 88 178 94 Q170 88 178 76 Z"/>';
+  } else if (s === 'ok') {
+    h += '<path fill="' + P.mi + '"' + st(L, 4) + ' d="M86 134 Q110 128 134 134 Q130 160 110 161 Q90 160 86 134 Z"/><ellipse cx="110" cy="153" rx="10" ry="4.5" fill="' + P.tg + '"/>';
+  } else {
+    h += '<path fill="none"' + st(L, 4) + ' d="M84 136 Q110 154 136 136"/><path fill="' + P.tooth + '"' + st(L, 2) + ' d="M120 143 L124 152 L127 141 Z"/>';
+  }
+  h += '<path fill="' + L + '" d="M93 110 Q110 101 127 110 Q125 123 110 125 Q95 123 93 110 Z"/><ellipse cx="103" cy="109" rx="4.5" ry="2" fill="#fff" opacity=".6"/>';
+  if (s === 'miss') h += '<path fill="none"' + st('#5f7f9c', 4) + ' d="M86 108 L74 102 M134 108 L146 102 M110 98 L110 88"/>';
+  h += '</g>' + badgeFor(s, -4);
+  return h;
+}
+
+  return { A: bearA, B: bearB, C: bearC, lineB: PB.line, ink: INK };
+})();
+
+/* ===== 2차 공통 ===== */
+var INK = '#22263a', LINE = '#1f1a19', LW = 3.5;
+var MI = '#4a1d1b', TONGUE = '#d9776a', TOOTH = '#fffaf3';
+// 구분 색 (번호 글자는 INK, 세 색 모두 7:1 이상)
+var M2 = [{ name: '하늘', c: '#8cc8ec' }, { name: '노랑', c: '#f5c84c' }, { name: '풀잎', c: '#86cf9f' }];
+function st(c, w) { return ' stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; }
+function o(w) { return st(LINE, w == null ? LW : w); }
+function lw(k) { return f1(LW * k); }
+function f1(x) { return Math.round(x * 10) / 10; }
+function salmon(line) {
+  return '<g' + st(line, 2.4) + '><path fill="#b4553f" d="M-4 -10 L4 -15 L9 -9 Z"/><path fill="#b4553f" d="M17 0 L29 -10 L26 0 L29 10 Z"/>' +
+    '<path fill="#ef8a5f" d="M-27 0 Q-21 -12 0 -11 Q16 -9 20 0 Q16 9 0 11 Q-21 12 -27 0 Z"/><path fill="#fbd9c2" stroke="none" d="M-20 3 Q0 10 18 2 Q0 6 -20 3 Z"/>' +
+    '<path fill="none" stroke-width="1.6" d="M-14 -6 Q-11 0 -14 6"/><circle fill="#fffaf0" stroke-width="1.2" cx="-19" cy="-2.5" r="3"/><circle fill="' + line + '" stroke="none" cx="-19.6" cy="-2.5" r="1.5"/></g>';
+}
+function tail(x, y, rot) {
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"' + o(lw(.86)) + '><path fill="#ef8a5f" d="M0 -6 Q10 -6 14 -2 L14 2 Q10 6 0 6 Z"/><path fill="#b4553f" d="M12 0 L26 -11 L22 0 L26 11 Z"/></g>';
+}
+var STAR = 'M0 -46 L8 -36 L20 -42 L20 -29 L33 -27 L26 -16 L36 -8 L26 0 L33 11 L20 13 L20 26 L8 20 L0 30 L-8 20 L-20 26 L-20 13 L-33 11 L-26 0 L-36 -8 L-26 -16 L-33 -27 L-20 -29 L-20 -42 L-8 -36 Z';
+var TXT = 'font-family="Jua, system-ui, sans-serif" text-anchor="middle" dominant-baseline="central"';
+function yum(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><path d="' + STAR + '" fill="#fff1c9"' + st(INK, 3.5) + '/><circle cx="-24" cy="34" r="4" fill="#fff1c9"' + st(INK, 2.5) + '/><text x="0" y="-5" font-size="27" fill="#8a3a12" ' + TXT + '>냠!</text></g>'; }
+function huh(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-36" y="-20" width="72" height="40" rx="20" fill="#e3ebf2" stroke="#5f7f9c" stroke-width="3" stroke-dasharray="7 5"/><text x="0" y="1" font-size="23" fill="#2c4660" ' + TXT + '>헛!</text></g>'; }
+function ringFor(s) {
+  if (s === 'ok') return '<ellipse cx="110" cy="252" rx="98" ry="15" fill="none" stroke="#5f9b6c" stroke-width="5"/>';
+  if (s === 'bad') return '<ellipse cx="110" cy="252" rx="98" ry="15" fill="none" stroke="#d64545" stroke-width="5" stroke-dasharray="10 7"/>';
+  return '';
+}
+function badgeFor(s, y) {
+  if (s === 'ok') return '<g transform="translate(110 ' + y + ')"><circle r="20" fill="#5f9b6c"' + st(INK, 3.5) + '/><path d="M-9 0 L-3 7 L10 -7" fill="none"' + st('#fff', 5) + '/></g>';
+  if (s === 'bad') return '<g transform="translate(110 ' + y + ')"><circle r="20" fill="#d64545"' + st(INK, 3.5) + '/><path d="M-7 -7 L7 7 M7 -7 L-7 7" fill="none"' + st('#fff', 5) + '/></g>';
+  return '';
+}
+function shadow() { return '<ellipse cx="110" cy="252" rx="90" ry="7" fill="rgba(34,38,58,.16)"/>'; }
+function num(x, y, b, size) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + INK + '" ' + TXT + '>' + (b + 1) + '</text>'; }
+// 짧은 다리(발 바닥 y 252) + 발가락 선 두 줄
+function legs(xs, fur, top) {
+  var h = '';
+  xs.forEach(function (x) {
+    h += '<path fill="' + fur + '"' + o() + ' d="M' + (x - 23) + ' ' + top + ' V240 Q' + (x - 23) + ' 252 ' + (x - 11) + ' 252 H' + (x + 11) + ' Q' + (x + 23) + ' 252 ' + (x + 23) + ' 240 V' + top + ' Z"/>';
+    h += '<path fill="none"' + o(lw(.7)) + ' d="M' + (x - 6) + ' 252 v-6 M' + (x + 6) + ' 252 v-6"/>';
+  });
+  return h;
+}
+// 작은 귀: 원 + 안쪽 반원 선 하나
+function ear(x, y, r, fur) {
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fur + '"' + o() + '/><path fill="none"' + o(lw(.7)) + ' d="M' + (x - r * .45) + ' ' + (y + r * .25) + ' Q' + x + ' ' + (y - r * .55) + ' ' + (x + r * .45) + ' ' + (y + r * .25) + '"/>';
+}
+
+/* 얼굴: c = { ex:[왼,오], ey, by, brow:'flat'|'soft'|'cocky', sleepy, er, nose:fn, idle:path, mw, sweat:[x,y], spark } */
+function eyes(c, s) {
+  var h = '', ey = c.ey;
+  c.ex.forEach(function (x, i) {
+    var g = i ? -1 : 1;
+    if (s === 'gulp') h += '<path fill="none"' + o(lw(1.15)) + ' d="M' + (x - 6 * g) + ' ' + (ey - 6) + ' L' + (x + 5 * g) + ' ' + ey + ' L' + (x - 6 * g) + ' ' + (ey + 6) + '"/>';
+    else if (s === 'chew' || s === 'ok') h += '<path fill="none"' + o(lw(1.15)) + ' d="M' + (x - 8) + ' ' + (ey + 3) + ' Q' + x + ' ' + (ey - 9) + ' ' + (x + 8) + ' ' + (ey + 3) + '"/>';
+    else if (s === 'miss') h += '<circle cx="' + x + '" cy="' + ey + '" r="9" fill="#fff"' + o(lw(.86)) + '/><circle cx="' + x + '" cy="' + (ey + 1) + '" r="3.2" fill="' + LINE + '"/>';
+    else if (s === 'open') h += '<circle cx="' + x + '" cy="' + (ey - 1) + '" r="' + (c.er + 1.6) + '" fill="' + LINE + '"/>';
+    else if (c.sleepy && (s === 'idle')) h += '<path fill="' + LINE + '" d="M' + (x - 6.5) + ' ' + ey + ' A6.5 6.5 0 0 0 ' + (x + 6.5) + ' ' + ey + ' Z"/><path fill="none"' + o(lw(1)) + ' d="M' + (x - 9) + ' ' + ey + ' H' + (x + 9) + '"/>';
+    else h += '<circle cx="' + x + '" cy="' + ey + '" r="' + c.er + '" fill="' + LINE + '"/>';
+  });
+  return h;
+}
+function brows(c, s) {
+  var by = c.by, a = c.ex[0], b = c.ex[1], d = '';
+  if (s === 'bad') d = 'M' + (a - 10) + ' ' + (by + 3) + ' L' + (a + 8) + ' ' + (by - 4) + ' M' + (b + 10) + ' ' + (by + 3) + ' L' + (b - 8) + ' ' + (by - 4);
+  else if (s === 'gulp') d = 'M' + (a - 10) + ' ' + (by - 3) + ' L' + (a + 8) + ' ' + (by + 3) + ' M' + (b + 10) + ' ' + (by - 3) + ' L' + (b - 8) + ' ' + (by + 3);
+  else if (s === 'open' || s === 'miss') { var u = by - 9; d = 'M' + (a - 9) + ' ' + (u + 3) + ' Q' + a + ' ' + (u - 4) + ' ' + (a + 9) + ' ' + (u + 3) + ' M' + (b - 9) + ' ' + (u + 3) + ' Q' + b + ' ' + (u - 4) + ' ' + (b + 9) + ' ' + (u + 3); }
+  else if (s === 'chew' || s === 'ok') d = 'M' + (a - 9) + ' ' + (by - 2) + ' Q' + a + ' ' + (by - 6) + ' ' + (a + 9) + ' ' + (by - 2) + ' M' + (b - 9) + ' ' + (by - 2) + ' Q' + b + ' ' + (by - 6) + ' ' + (b + 9) + ' ' + (by - 2);
+  else if (c.brow === 'cocky') d = 'M' + (a - 10) + ' ' + (by - 4) + ' Q' + a + ' ' + (by - 12) + ' ' + (a + 9) + ' ' + (by - 5) + ' M' + (b - 9) + ' ' + (by + 1) + ' L' + (b + 10) + ' ' + (by + 1);
+  else if (c.brow === 'soft') d = 'M' + (a - 9) + ' ' + (by + 1) + ' Q' + a + ' ' + (by - 4) + ' ' + (a + 9) + ' ' + (by + 1) + ' M' + (b - 9) + ' ' + (by + 1) + ' Q' + b + ' ' + (by - 4) + ' ' + (b + 9) + ' ' + (by + 1);
+  else d = 'M' + (a - 9) + ' ' + by + ' H' + (a + 9) + ' M' + (b - 9) + ' ' + by + ' H' + (b + 9);
+  return '<path fill="none"' + o(lw(1.15)) + ' d="' + d + '"/>';
+}
+function mouth(c, s) {
+  var w = c.mw, h = '';
+  if (s === 'open') {
+    h += '<path fill="' + MI + '"' + o() + ' d="M' + (110 - w) + ' 128 Q110 120 ' + (110 + w) + ' 128 Q' + (110 + w + 4) + ' 168 110 172 Q' + (110 - w - 4) + ' 168 ' + (110 - w) + ' 128 Z"/>';
+    h += '<path fill="' + TONGUE + '" d="M' + (110 - w * .55) + ' 164 Q110 150 ' + (110 + w * .55) + ' 164 Q110 171 ' + (110 - w * .55) + ' 164 Z"/>';
+  } else if (s === 'gulp') {
+    h += '<path fill="none"' + o(lw(1.1)) + ' d="M92 137 Q110 149 128 137"/>' + tail(127, 141, 28);
+  } else if (s === 'chew') {
+    h += '<path fill="none"' + o(lw(1.1)) + ' d="M96 141 Q103 148 110 141 Q117 148 124 141"/>';
+  } else if (s === 'miss') {
+    h += '<path fill="' + TOOTH + '"' + o() + ' d="M93 134 L127 134 Q127 148 110 149 Q93 148 93 134 Z"/><path fill="none"' + o(lw(.5)) + ' d="M94 141 H126 M102 134 V148 M110 134 V149 M118 134 V148"/>';
+    h += '<path fill="#9fcbee"' + o(lw(.7)) + ' d="M' + c.sweat[0] + ' ' + c.sweat[1] + ' q8 12 0 18 q-8 -6 0 -18 Z"/>';
+  } else if (s === 'ok') {
+    h += '<path fill="' + MI + '"' + o() + ' d="M92 134 Q110 130 128 134 Q126 156 110 157 Q94 156 92 134 Z"/><path fill="' + TONGUE + '" d="M101 151 Q110 144 119 151 Q110 156 101 151 Z"/>';
+  } else if (s === 'bad') {
+    h += '<path fill="none"' + o(lw(1.1)) + ' d="M99 147 Q110 138 121 147"/>';
+  } else {
+    h += '<path fill="none"' + o(lw(1.05)) + ' d="' + c.idle + '"/>';
+  }
+  return h;
+}
+function face(c, s) {
+  var h = brows(c, s) + eyes(c, s) + mouth(c, s) + c.nose();
+  if (s === 'miss') h += '<path fill="none"' + st('#5f7f9c', lw(1.1)) + ' d="' + c.spark + '"/>';
+  return h;
+}
+
+/* ===== A 언덕곰 — 산처럼 넓은 통짜 + 달 얼굴판 + 목도리 ===== */
+var PA2 = { fur: '#6b3424', face: '#e6bd93' };
+var FA = { ex: [88, 132], ey: 111, by: 97, brow: 'flat', er: 4.6, mw: 30, sweat: [170, 70], spark: 'M44 70 L34 62 M176 70 L186 62 M110 56 L110 44',
+  idle: 'M110 133 V136 M100 140 Q105 145 110 136 Q115 145 120 140',
+  nose: function () { return '<path fill="' + LINE + '" d="M101 125 Q110 120 119 125 Q117 133 110 134 Q103 133 101 125 Z"/>'; } };
+function bearA2(b, s) {
+  var P = PA2, h = shadow() + ringFor(s);
+  h += legs([74, 146], P.fur, 210);
+  h += ear(66, 70, 14, P.fur) + ear(154, 70, 14, P.fur);
+  h += '<path fill="' + P.fur + '"' + o() + ' d="M110 54 C170 54 206 100 210 160 C213 210 190 238 110 240 C30 238 7 210 10 160 C14 100 50 54 110 54 Z"/>';
+  if (s === 'chew') h += '<circle cx="58" cy="136" r="17" fill="' + P.face + '"' + o() + '/><circle cx="162" cy="136" r="17" fill="' + P.face + '"' + o() + '/>';
+  h += '<ellipse cx="110" cy="124" rx="54" ry="40" fill="' + P.face + '"' + o() + '/>';
+  // 목도리 (단색) + 매듭 번호
+  h += '<path fill="' + M2[b].c + '"' + o() + ' d="M28 158 Q110 192 192 158 L194 175 Q110 211 26 175 Z"/>';
+  h += '<rect x="92" y="180" width="36" height="32" rx="12" fill="' + M2[b].c + '"' + o() + '/>' + num(110, 197, b, 24);
+  // 배를 감싼 큰 팔
+  h += '<ellipse cx="40" cy="186" rx="25" ry="42" transform="rotate(-22 40 186)" fill="' + P.fur + '"' + o() + '/>';
+  h += '<ellipse cx="180" cy="186" rx="25" ry="42" transform="rotate(22 180 186)" fill="' + P.fur + '"' + o() + '/>';
+  h += face(FA, s);
+  return h + badgeFor(s, 20);
+}
+
+/* ===== B 배불뚝 — 서양배 체형 + 색 배 무늬 ===== */
+var PB2 = { fur: '#96432a' };
+var FB = { ex: [91, 129], ey: 99, by: 84, brow: 'soft', sleepy: true, er: 4.4, mw: 33, sweat: [156, 56], spark: 'M58 66 L48 58 M162 66 L172 58 M110 40 L110 28',
+  idle: 'M110 123 V129 M98 134 Q104 141 110 129 Q116 141 122 134',
+  nose: function () { return '<ellipse cx="110" cy="119" rx="10" ry="6.5" fill="' + LINE + '"/>'; } };
+function bearB2(b, s) {
+  var P = PB2, h = shadow() + ringFor(s);
+  if (s === 'chew') h += '<circle cx="54" cy="122" r="18" fill="' + P.fur + '"' + o() + '/><circle cx="166" cy="122" r="18" fill="' + P.fur + '"' + o() + '/>';
+  h += ear(76, 54, 12, P.fur) + ear(144, 54, 12, P.fur);
+  h += '<path fill="' + P.fur + '"' + o() + ' d="M110 42 C148 42 166 66 166 98 C166 116 172 126 188 142 C214 168 214 226 184 240 C158 250 62 250 36 240 C6 226 6 168 32 142 C48 126 54 116 54 98 C54 66 72 42 110 42 Z"/>';
+  h += '<path fill="' + P.fur + '"' + o() + ' d="M48 246 Q46 236 60 234 H84 Q96 236 94 246 Q92 252 82 252 H58 Q50 252 48 246 Z M126 246 Q124 236 136 234 H160 Q174 236 172 246 Q170 252 162 252 H138 Q128 252 126 246 Z"/>';
+  h += '<path fill="none"' + o(lw(.7)) + ' d="M65 252 v-6 M77 252 v-6 M143 252 v-6 M155 252 v-6"/>';
+  // 둥근 배 무늬 (구분 색) + 번호
+  h += '<ellipse cx="110" cy="206" rx="56" ry="33" fill="' + M2[b].c + '"' + o() + '/>' + num(110, 208, b, 30);
+  // 배 위에 얹은 짧은 팔
+  h += '<ellipse cx="46" cy="168" rx="16" ry="31" transform="rotate(-38 46 168)" fill="' + P.fur + '"' + o() + '/>';
+  h += '<ellipse cx="174" cy="168" rx="16" ry="31" transform="rotate(38 174 168)" fill="' + P.fur + '"' + o() + '/>';
+  h += face(FB, s);
+  return h + badgeFor(s, 4);
+}
+
+/* ===== C 볼털곰 — 머리 위로 솟은 어깨 혹 + 삐죽 볼털 + 번호 목걸이 ===== */
+var PC2 = { fur: '#7f4a38' };
+var FC = { ex: [88, 132], ey: 110, by: 95, brow: 'cocky', er: 4.6, mw: 30, sweat: [172, 84], spark: 'M50 84 L40 76 M170 84 L180 76 M110 66 L110 56',
+  idle: 'M98 141 Q112 147 124 135',
+  nose: function () { return '<path fill="' + LINE + '" d="M100 123 Q110 119 120 123 Q118 130 110 133 Q102 130 100 123 Z"/>'; } };
+function bearC2(b, s) {
+  var P = PC2, h = shadow() + ringFor(s);
+  h += legs([72, 148], P.fur, 212);
+  // 어깨 혹: 머리보다 높이 솟은 둥근 언덕
+  h += '<path fill="' + P.fur + '"' + o() + ' d="M110 58 C140 58 158 66 168 88 C178 110 192 132 202 166 C216 212 200 240 110 242 C20 240 4 212 18 166 C28 132 42 110 52 88 C62 66 80 58 110 58 Z"/>';
+  // 번호 목걸이 (끈 + 색 원)
+  h += '<path fill="none"' + o(lw(.75)) + ' d="M80 168 L110 190 L140 168"/>';
+  h += '<circle cx="110" cy="205" r="19" fill="' + M2[b].c + '"' + o() + '/>' + num(110, 206, b, 25);
+  if (s === 'chew') h += '<circle cx="50" cy="134" r="17" fill="' + P.fur + '"' + o() + '/><circle cx="170" cy="134" r="17" fill="' + P.fur + '"' + o() + '/>';
+  h += ear(62, 84, 13, P.fur) + ear(158, 84, 13, P.fur);
+  // 머리 (아래쪽 볼털이 삐죽)
+  h += '<path fill="' + P.fur + '"' + o() + ' d="M110 72 C152 72 174 96 174 124 L180 136 L170 139 L175 150 L163 150 L162 160 Q140 178 110 178 Q80 178 58 160 L57 150 L45 150 L50 139 L40 136 L46 124 C46 96 68 72 110 72 Z"/>';
+  // 큰 팔
+  h += '<ellipse cx="36" cy="196" rx="24" ry="40" transform="rotate(-12 36 196)" fill="' + P.fur + '"' + o() + '/>';
+  h += '<ellipse cx="184" cy="196" rx="24" ry="40" transform="rotate(12 184 196)" fill="' + P.fur + '"' + o() + '/>';
+  h += face(FC, s);
+  return h + badgeFor(s, 18);
+}
+
+/* ===== 장면 ===== */
+var CX = [180, 480, 780];
+var D = {
+  A: { fn: bearA2, line: LINE }, B: { fn: bearB2, line: LINE }, C: { fn: bearC2, line: LINE },
+  v1A: { fn: V1.A, line: V1.ink }, v1B: { fn: V1.B, line: V1.lineB }, v1C: { fn: V1.C, line: V1.ink }
+};
+function backdrop(x0, w, yF, VH) {
+  var h = '<rect x="' + x0 + '" y="-200" width="' + w + '" height="' + (yF + 220) + '" fill="var(--sky)"/>';
+  h += '<path fill="var(--ridge)" d="M' + x0 + ' ' + (yF - 60) + ' L' + x0 + ' ' + (yF - 125) + ' Q160 ' + (yF - 175) + ' 320 ' + (yF - 138) + ' T640 ' + (yF - 142) + ' T' + (x0 + w) + ' ' + (yF - 128) + ' L' + (x0 + w) + ' ' + (yF - 60) + ' Z"/>';
+  h += '<rect x="' + x0 + '" y="' + (yF - 70) + '" width="' + w + '" height="94" fill="var(--bank)"/><rect x="' + x0 + '" y="' + (yF + 18) + '" width="' + w + '" height="12" fill="var(--bank-edge)"/>';
+  h += '<rect x="' + x0 + '" y="' + (yF + 24) + '" width="' + w + '" height="' + (VH - yF) + '" fill="var(--river)"/>';
+  h += '<path fill="none" stroke="var(--river-deep)" stroke-width="5" stroke-linecap="round" d="M' + (x0 + 60) + ' ' + (yF + 62) + ' q40 -8 80 0 t80 0 M' + (x0 + w - 260) + ' ' + (yF + 80) + ' q40 -8 80 0 t80 0"/>';
+  return h;
+}
+function flying(cx, yF, line) { return '<path d="M' + (cx + 120) + ' ' + (yF + 60) + ' Q' + (cx + 122) + ' ' + (yF - 10) + ' ' + (cx + 112) + ' ' + (yF - 66) + '" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><g transform="translate(' + (cx + 92) + ' ' + (yF - 80) + ') rotate(24) scale(1.9)">' + salmon(line) + '</g>'; }
+function bounced(cx, yF, line) { return '<g transform="translate(' + (cx + 56) + ' ' + (yF - 250) + ') rotate(200) scale(1.9)">' + salmon(line) + '</g>'; }
+function sceneSVG(key, states, opt) {
+  opt = opt || {};
+  var d = D[key], VH = 560, yF = 336, h = '';
+  h += '<svg viewBox="0 0 960 ' + VH + '" ' + (opt.attr || 'class="scene"') + ' role="img" aria-label="' + (opt.label || '강가의 곰 세 마리') + '">';
+  h += backdrop(-10, 980, yF, VH);
+  for (var b = 0; b < 3; b++) h += '<g transform="translate(' + (CX[b] - 110) + ' ' + (yF - 252) + ')">' + d.fn(b, states[b]) + '</g>';
+  for (var b2 = 0; b2 < 3; b2++) {
+    var s = states[b2], cx = CX[b2];
+    if (s === 'open') h += flying(cx, yF, d.line);
+    if (s === 'chew' || s === 'gulp') h += yum(cx + 100, yF - 270);
+    if (s === 'miss') { h += bounced(cx, yF, d.line) + huh(cx - 100, yF - 262); }
+  }
+  return h + '</svg>';
+}
+function cellSVG(key, b, s, px, label) {
+  var d = D[key], h = '<svg viewBox="-50 -72 320 352"' + (px ? ' width="' + px + '" height="' + Math.round(px * 352 / 320) + '"' : '') + ' role="img" aria-label="' + label + '">';
+  h += '<rect x="-60" y="-80" width="340" height="270" fill="var(--sky)"/><rect x="-60" y="182" width="340" height="94" fill="var(--bank)"/><rect x="-60" y="270" width="340" height="20" fill="var(--bank-edge)"/>';
+  h += d.fn(b, s);
+  if (s === 'open') h += '<g transform="translate(198 178) rotate(24) scale(1.9)">' + salmon(d.line) + '</g>';
+  if (s === 'chew' || s === 'gulp') h += yum(212, -22);
+  if (s === 'miss') h += '<g transform="translate(168 -20) rotate(200) scale(1.9)">' + salmon(d.line) + '</g>' + huh(6, -40);
+  return h + '</svg>';
+}
+// 큰 전신 (배경 없이)
+function poseSVG(key, s, label) {
+  var d = D[key], h = '<svg viewBox="-12 28 250 234" role="img" aria-label="' + label + '">' + d.fn(0, s);
+  if (s === 'open') h += '<g transform="translate(176 176) rotate(24) scale(1.5)">' + salmon(d.line) + '</g>';
+  return h + '</svg>';
+}
+
+/* ===== 홈 카드 아이콘 (64×64) ===== */
+var ICN = 0;
+function iconSVG(key, size) {
+  var d = D[key], h = '<svg viewBox="0 0 64 64"' + (size ? ' width="' + size + '" height="' + size + '"' : '') + ' role="img" aria-label="' + (key.indexOf('v1') === 0 ? '1차 ' + key.slice(2) : key) + '안 홈 카드 아이콘">';
+  var v2 = key.indexOf('v1') !== 0;
+  var tr = { A: 'translate(-3 -10) scale(.3)', B: 'translate(-3 -8) scale(.3)', C: 'translate(-3 -10) scale(.3)', v1A: 'translate(-2.7 1) scale(.27)', v1B: 'translate(-2.7 0) scale(.27)', v1C: 'translate(-2.7 2) scale(.27)' }[key];
+  var id = 'ic' + (++ICN), keep = LW;
+  if (v2) LW = 6.5;
+  h += '<clipPath id="' + id + '"><rect x="0" y="0" width="64" height="54"/></clipPath>';
+  h += '<g clip-path="url(#' + id + ')"><g transform="' + tr + '">' + d.fn(0, 'open') + '</g></g>';
+  LW = keep;
+  h += '<rect x="2" y="48" width="60" height="13" rx="6.5" fill="#a7c0c4" stroke="' + d.line + '" stroke-width="1.6"/><path d="M8 55.5 H20 M36 56.5 H46" stroke="#e9f1f1" stroke-width="1.6" stroke-linecap="round"/>';
+  h += '<g transform="translate(' + (v2 ? '52 37' : '50 35') + ') rotate(-20) scale(' + (v2 ? .44 : .46) + ')">' + salmon(d.line) + '</g>';
+  h += '<path d="M52 49 q3 -4 6 0" fill="none" stroke="#e9f1f1" stroke-width="1.4" stroke-linecap="round"/>';
+  return h + '</svg>';
+}
+
+/* ===== 안 정보 ===== */
+var INFO = {
+  A: { title: '언덕곰', c: '#e6bd93', concept: '키보다 옆으로 넓은 둥근 산 하나. 머리·어깨·배가 한 덩어리이고, 연한 "달 얼굴판"이 한가운데 떠 있는 무뚝뚝한 먹보.',
+    diff: ['실루엣: 젤리빈 대신 아래가 넓은 둥근 산 (폭 200 : 높이 186)', '얼굴: 튀어나온 주둥이 없이 연한 둥근 얼굴판 안에 점 눈·코·입이 모두 들어감', '털색: 짙은 초콜릿 #6B3424 (참고 그림보다 훨씬 어둡고 붉음)', '자세: 큰 팔로 배를 감싸 안음'],
+    mark: '단색 목도리 + 매듭에 번호. 1 하늘 · 2 노랑 · 3 풀잎. 목도리 모양은 셋 다 같아요.' },
+  B: { title: '배불뚝', c: '#f5c84c', concept: '위는 좁고 아래로 갈수록 불룩한 서양배 몸. 늘 반쯤 감긴 졸린 눈인데 연어가 오면 눈이 번쩍.',
+    diff: ['실루엣: 머리는 작고 배가 가장 넓은 서양배 (배 폭이 머리의 1.6배)', '얼굴: 머리 꼭대기 가까이 작은 얼굴, 반쯤 감긴 눈 + 넓적한 코', '털색: 녹슨 적갈색 #96432A', '자세: 짧은 팔을 불룩한 배 위에 얹음 — "폭식" 그 자체'],
+    mark: '둥근 배 무늬 색 + 배에 큰 번호. 소품이 하나도 없어 가장 미니멀해요.' },
+  C: { title: '볼털곰', c: '#86cf9f', concept: '머리 뒤로 어깨 혹이 언덕처럼 솟아, 머리가 산에 파묻힌 듯한 불곰. 양 볼에 삐죽한 털, 한쪽 눈썹만 올린 자신만만 표정.',
+    diff: ['실루엣: 머리보다 높이 솟은 어깨 혹 — 시베리안 불곰의 가장 큰 특징', '얼굴: 넓적한 얼굴 아래 양 볼에 삐죽 볼털 (시베리안 불곰의 볼 갈기를 선 하나로)', '털색: 밤 초콜릿 #7F4A38', '자세: 큰 팔을 몸 옆에 늘어뜨린 듬직한 자세'],
+    mark: '목에 건 번호 목걸이 (끈 + 색 원 + 번호). 1 하늘 · 2 노랑 · 3 풀잎.' }
+};
+var SNAMES = { idle: '대기', open: '입 벌림', gulp: '덥석', chew: '씹기', miss: '헛물기', ok: '정답', bad: '오답' };
+var MARKN = { A: '목도리', B: '배 무늬', C: '목걸이' };
+
+function designSection(k) {
+  var I = INFO[k], h = '<section class="card" id="' + k + '"><h2><span class="tag" style="--c:' + I.c + '">' + k + '안</span>' + I.title + '</h2>';
+  h += '<p class="concept">' + I.concept + '</p>';
+  h += '<div class="meta"><div><b>참고 그림과 다르게 한 점</b><ul>' + I.diff.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></div><div><b>세 마리 구분</b>' + I.mark + '</div></div>';
+  h += '<h3>게임 속 세 마리 — 받아먹는 순간</h3><div class="hero"><figure>' + sceneSVG(k, ['open', 'chew', 'idle'], { label: k + '안 강가 장면: 1번 입 벌림, 2번 씹기, 3번 대기' }).replace('class="scene"', 'class="scene" id="scene-' + k + '"') + '<figcaption>1 ' + M2[0].name + ' ' + MARKN[k] + ' 입 벌려 받아먹기 · 2 ' + M2[1].name + ' 씹기(냠!) · 3 ' + M2[2].name + ' 대기</figcaption></figure>';
+  h += '<figure><div class="art" style="width:100%">' + iconSVG(k) + '</div><figcaption>홈 카드 아이콘 (64×64)</figcaption></figure></div>';
+  h += '<h3>상태 7가지</h3><div class="states">';
+  [['idle', 0], ['open', 0], ['gulp', 0], ['chew', 0], ['miss', 1], ['ok', 2], ['bad', 1]].forEach(function (x) {
+    h += '<figure>' + cellSVG(k, x[1], x[0], 0, k + '안 ' + SNAMES[x[0]]) + '<figcaption><b>' + SNAMES[x[0]] + '</b> · ' + (x[1] + 1) + ' ' + M2[x[1]].name + '</figcaption></figure>';
+  });
+  h += '</div><p class="note">먹기 = 입 벌림 → 덥석(꼬리 삐죽) → 씹기(볼 불룩) 두 번. 헛물기 = 이를 딱 문 빈 입 + 동그란 눈 + 식은땀 + 연어가 머리 위로 튕김. 오답 = 처진 눈썹 + 시무룩한 입. 라운드 끝에는 모두 대기로 돌아가요.</p>';
+  h += '<h3>실제 게임 크기</h3><div class="real">';
+  h += '<figure>' + sceneSVG(k, ['open', 'chew', 'miss'], { attr: 'width="393" height="229"', label: k + '안 폰 실제 크기' }) + '<figcaption>폰 (곰 한 마리 약 90px) — 1 입 벌림 · 2 씹기 · 3 헛물기</figcaption></figure>';
+  h += '<figure>' + sceneSVG(k, ['idle', 'open', 'chew'], { attr: 'width="786" height="458"', label: k + '안 iPad 실제 크기' }) + '<figcaption>iPad (곰 약 180px). 화면이 좁으면 줄여서 보여요.</figcaption></figure></div>';
+  return h + '</section>';
+}
+
+document.getElementById('designs').innerHTML = ['A', 'B', 'C'].map(designSection).join('');
+document.getElementById('posegrid').innerHTML = ['A', 'B', 'C'].map(function (k) {
+  return '<div class="pose"><h3>' + k + '안 ' + INFO[k].title + '</h3><div class="pair"><figure>' + poseSVG(k, 'idle', k + '안 대기 전신') + '<figcaption><b>대기</b></figcaption></figure><figure>' + poseSVG(k, 'open', k + '안 먹기 전신') + '<figcaption><b>먹기</b></figcaption></figure></div></div>';
+}).join('');
+function icFig(k, n) {
+  return '<figure><div class="art">' + iconSVG(k) + '</div><div class="row2"><div class="art">' + iconSVG(k) + '</div><div class="art d">' + iconSVG(k) + '</div><div class="art s">' + iconSVG(k) + '</div></div><figcaption><b>' + n + '</b></figcaption></figure>';
+}
+document.getElementById('icgrid').innerHTML = ['A', 'B', 'C'].map(function (k) { return icFig(k, k + '안 ' + INFO[k].title); }).join('');
+document.getElementById('icgrid1').innerHTML = [['v1A', '1차 A 덥석이'], ['v1B', '1차 B 묵직이'], ['v1C', '1차 C 화르륵']].map(function (x) { return icFig(x[0], x[1]); }).join('');
+document.getElementById('cmpv1').innerHTML = [['A', 'v1A', '덥석이'], ['B', 'v1B', '묵직이'], ['C', 'v1C', '화르륵']].map(function (x) {
+  var k = x[0], v = x[1];
+  return '<div class="cmprow"><h3>1차 ' + k + ' ' + x[2] + ' · 2차 ' + k + ' ' + INFO[k].title + '</h3><div class="cmp">' +
+    '<figure>' + cellSVG(v, 0, 'idle', 0, '1차 ' + k + ' 대기') + '<figcaption><b>1차</b> 대기</figcaption></figure>' +
+    '<figure>' + cellSVG(v, 0, 'open', 0, '1차 ' + k + ' 입 벌림') + '<figcaption><b>1차</b> 입 벌림</figcaption></figure>' +
+    '<figure>' + cellSVG(k, 0, 'idle', 0, '2차 ' + k + ' 대기') + '<figcaption><b>2차</b> 대기</figcaption></figure>' +
+    '<figure>' + cellSVG(k, 0, 'open', 0, '2차 ' + k + ' 입 벌림') + '<figcaption><b>2차</b> 입 벌림</figcaption></figure></div></div>';
+}).join('');
+</script>
+</body>
+</html>
