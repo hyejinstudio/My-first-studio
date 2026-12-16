@@ -75,7 +75,8 @@
   .card canvas { display: block; width: 100%; height: auto; }
   .overlay {
     position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px;
-    align-items: center; justify-content: center; text-align: center;
+    align-items: center; justify-content: safe center; text-align: center;
+    overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
     background: color-mix(in srgb, var(--well) 84%, transparent); border-radius: 8px; line-height: 1.4;
     padding: 12px;
   }
@@ -111,10 +112,10 @@
   #padL { grid-area: padL; grid-template-columns: var(--lr) var(--lr); grid-template-areas: "l r" "d d"; justify-self: start; align-self: end; }
   #padL [data-act="left"] { grid-area: l; height: calc(var(--lr) * .9); }
   #padL [data-act="right"] { grid-area: r; height: calc(var(--lr) * .9); }
-  #padL [data-act="down"] { grid-area: d; justify-self: center; width: var(--lr); height: 52px; }
+  #padL [data-act="down"] { grid-area: d; justify-self: center; width: var(--lr); height: max(44px, calc(var(--lr) * .66)); }
   #padR { grid-area: padR; grid-template-columns: var(--sm) var(--cw); grid-template-areas: "h c" "x w"; justify-self: end; align-self: end; align-items: end; }
-  #padR [data-act="hold"] { grid-area: h; width: var(--sm); height: 48px; }
-  #padR [data-act="rotateCcw"] { grid-area: c; width: var(--sm); height: 48px; justify-self: end; }
+  #padR [data-act="hold"] { grid-area: h; width: var(--sm); height: max(44px, calc(var(--lr) * .6)); }
+  #padR [data-act="rotateCcw"] { grid-area: c; width: var(--sm); height: max(44px, calc(var(--lr) * .6)); justify-self: end; }
   #padR [data-act="drop"] { grid-area: x; width: var(--sm); height: var(--cw); }
   #padR [data-act="rotate"] { grid-area: w; width: var(--cw); height: var(--cw); border-radius: 50%; }
   #padR [data-act="rotate"] svg { width: 52%; height: 52%; }
@@ -131,7 +132,12 @@
   }
   @media (pointer: coarse) and (orientation: landscape) {
     :root { --lr: min(84px, calc((100vh - 120px) * .5), 12vw); }
-    .top { max-width: none; }
+    /* 가로: 위쪽 바를 판 위가 아니라 양쪽 구석에 띄워 판 높이를 최대로 */
+    .top { position: fixed; z-index: 5; left: 0; right: 0; top: 0; max-width: none; pointer-events: none;
+      padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); height: auto; }
+    .top > * { pointer-events: auto; }
+    .top h1 { visibility: hidden; }
+    .stage { margin-top: 0; }
     /* 가로: 왼손 버튼 · 판 · 오른손 버튼 */
     .stage { grid-template-areas: "padL game padR"; grid-template-columns: 1fr auto 1fr; max-width: none; align-items: end; }
   }
@@ -145,8 +151,15 @@
   @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
     .side { width: 136px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); align-content: start; }
     .side .card:nth-child(1) { grid-row: span 3; }
-    .top { height: 36px; }
   }
+  /* 낮은 세로 화면: 위쪽 바·옆 칸 압축 */
+  body.short .top { height: 38px; }
+  body.short .stage { gap: 6px; margin-top: 2px; }
+  body.short .side { gap: 4px; }
+  body.short .card { padding: 2px 5px 3px; }
+  body.short .card h2 { font-size: 9px; }
+  body.short .card .val { font-size: 13px; line-height: 1.1; }
+  body.nobest #bestCard { display: none; }
 </style>
 </head>
 <body>
@@ -185,7 +198,7 @@
         <div class="card"><h2>점수</h2><div class="val" id="score">0</div></div>
         <div class="card"><h2>레벨</h2><div class="val" id="level">1</div></div>
         <div class="card"><h2>줄</h2><div class="val" id="lines">0</div></div>
-        <div class="card"><h2>최고</h2><div class="val" id="best">0</div></div>
+        <div class="card" id="bestCard"><h2>최고</h2><div class="val" id="best">0</div></div>
       </div>
     </div>
 
@@ -400,7 +413,7 @@
       }));
     }
     drawMini(holdCtx, holdType ? [holdType] : [], canHold ? 1 : 0.35);
-    drawMini(nextCtx, queue.slice(0, 3), 1);
+    drawMini(nextCtx, queue.slice(0, nextN), 1);
   }
 
   function drawMini(c, types, alpha) {
@@ -419,33 +432,68 @@
   }
 
   // ----- 화면 크기에 맞춰 판 크기 정하기 -----
+  // 어떤 높이에서도 스크롤 없이 한 화면: 판을 먼저 줄이고(칸 최소 14px), 그래도 모자라면 버튼(최소 56px)과 옆 칸을 줄인다.
+  let nextN = 3;
   const touchUI = () => matchMedia('(pointer: coarse)').matches;
+  const root = document.documentElement;
+  function setNext(n) {
+    if (n === nextN && $('next').height === 58 * n + 2) return;
+    nextN = n; $('next').height = 58 * n + 2;
+  }
+  function applyBoard(bw) {
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    SIZE = Math.max(4, Math.floor(bw * dpr / COLS));
+    board.width = SIZE * COLS; board.height = SIZE * ROWS;
+    board.style.width = (SIZE * COLS / dpr) + 'px';
+  }
   function fit() {
     const vv = window.visualViewport;
-    const W = document.documentElement.clientWidth;
-    const H = vv ? vv.height : window.innerHeight;
+    const W = root.clientWidth;
+    const H = Math.floor(vv ? vv.height : window.innerHeight);
+    const touch = touchUI(), land = touch && matchMedia('(orientation: landscape)').matches;
+    document.body.classList.toggle('short', touch && !land && H < 620);
     const cs = getComputedStyle(document.body);
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
     const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-    const topH = document.querySelector('.top').offsetHeight + 6;
-    const sideW = $('side').offsetWidth + 8 + 4;          // 옆 칸 + 간격 + 판 테두리
-    let bw;
-    if (!touchUI()) {
-      const helpH = document.querySelector('.help').offsetHeight + 12;
-      bw = Math.min(340, (H - padY - topH - helpH - 8) / 2, W - padX - sideW);
-      bw = Math.max(bw, 180);
-    } else if (matchMedia('(orientation: landscape)').matches) {
-      const pw = $('padL').offsetWidth + $('padR').offsetWidth + 20;
-      bw = Math.min((H - padY - topH - 8) / 2, W - padX - sideW - pw);
-    } else {
-      const ph = Math.max($('padL').offsetHeight, $('padR').offsetHeight) + 10 + 4;
-      bw = Math.min((H - padY - topH - ph - 4) / 2, W - padX - sideW, 460);
+    let lr = !touch ? 0 : land ? Math.min(84, W * .12, (H - 40) / 1.9) : Math.min(80, (W - 48) * .25);
+    let n = (touch && !land && H < 620) ? 2 : 3, noBest = false;
+    let bw = 300;
+    for (let i = 0; i < 24; i++) {
+      if (touch) root.style.setProperty('--lr', lr + 'px'); else root.style.removeProperty('--lr');
+      setNext(n); document.body.classList.toggle('nobest', noBest);
+      const topH = land ? 0 : document.querySelector('.top').offsetHeight + parseFloat(getComputedStyle($('stage')).marginTop);
+      const sideW = $('side').offsetWidth + 8 + 4;          // 옆 칸 + 간격 + 판 테두리
+      if (!touch) {
+        const helpH = document.querySelector('.help').offsetHeight + 12;
+        bw = Math.min(340, (H - padY - topH - helpH - 8) / 2, W - padX - sideW);
+      } else if (land) {
+        const pw = $('padL').offsetWidth + $('padR').offsetWidth + 24;
+        bw = Math.min((H - padY - 6) / 2, W - padX - sideW - pw);
+      } else {
+        const gap = parseFloat(getComputedStyle($('stage')).rowGap) || 0;
+        const ph = Math.max($('padL').offsetHeight, $('padR').offsetHeight) + gap;
+        bw = Math.min((H - padY - topH - ph - 6) / 2, W - padX - sideW, 460);
+      }
+      bw = Math.floor(bw);
+      // 옆 칸이 판보다 길면 옆 칸부터 줄인다
+      if ($('side').offsetHeight > bw * 2 + 4) {
+        if (n > 1) { n--; continue; }
+        if (!noBest) { noBest = true; continue; }
+      }
+      if (touch && bw < 146 && lr > 56) { lr = Math.max(56, lr - 4); continue; }
+      break;
     }
-    bw = Math.max(120, Math.floor(bw));
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    SIZE = Math.max(8, Math.round(bw * dpr / COLS));
-    board.width = SIZE * COLS; board.height = SIZE * ROWS;
-    board.style.width = (SIZE * COLS / dpr) + 'px';
+    applyBoard(Math.max(100, bw));
+    // 마지막 안전장치: 실제로 넘치면 넘친 만큼 판을 더 줄인다
+    for (let i = 0; i < 3; i++) {
+      const bottom = Math.max(...['stage', 'side', 'padL', 'padR'].map(id => $(id).getBoundingClientRect().bottom),
+        document.querySelector('.help').getBoundingClientRect().bottom);
+      const over = Math.ceil(bottom + parseFloat(cs.paddingBottom) - H);
+      const overX = root.scrollWidth - W;
+      if (over <= 0 && overX <= 0) break;
+      bw = Math.max(80, bw - Math.max(Math.ceil(over / 2), overX, 1));
+      applyBoard(bw);
+    }
     if (grid) draw();
   }
   window.addEventListener('resize', fit);
