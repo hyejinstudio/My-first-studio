@@ -109,26 +109,27 @@
   .pad button.on { background: var(--btn-on); border-color: var(--accent); transform: translateY(2px) scale(.96); box-shadow: none; }
   .pad svg { width: 46%; height: 46%; fill: currentColor; }
   .pad .lbl { font-size: 13px; font-weight: 700; text-wrap: balance; }
-  #padL { grid-area: padL; grid-template-columns: var(--lr) var(--lr); grid-template-areas: "l r" "d d"; justify-self: start; align-self: end; }
+  /* 왼쪽 무리: ◀ ▶ 한 줄 + 그 사이 아래 ▼ (역T자) */
+  #padL { grid-area: padL; column-gap: 12px; grid-template-columns: var(--lr) var(--lr); grid-template-areas: "l r" "d d"; justify-self: start; align-self: end; }
   #padL [data-act="left"] { grid-area: l; height: calc(var(--lr) * .9); }
   #padL [data-act="right"] { grid-area: r; height: calc(var(--lr) * .9); }
-  #padL [data-act="down"] { grid-area: d; justify-self: center; width: var(--lr); height: max(44px, calc(var(--lr) * .66)); }
-  #padR { grid-area: padR; grid-template-columns: var(--sm) var(--cw); grid-template-areas: "h c" "x w"; justify-self: end; align-self: end; align-items: end; }
-  #padR [data-act="hold"] { grid-area: h; width: var(--sm); height: max(44px, calc(var(--lr) * .6)); }
-  #padR [data-act="rotateCcw"] { grid-area: c; width: var(--sm); height: max(44px, calc(var(--lr) * .6)); justify-self: end; }
-  #padR [data-act="drop"] { grid-area: x; width: var(--sm); height: var(--cw); }
+  #padL [data-act="down"] { grid-area: d; justify-self: center; width: calc(var(--lr) * .85); height: max(44px, calc(var(--lr) * .66)); }
+  /* 오른쪽 무리: 큰 ⟳ 가운데, 위에 작은 ⟲, 왼쪽 아래에 「바로 놓기」 */
+  #padR { grid-area: padR; column-gap: 10px; grid-template-columns: var(--dw) var(--cw); grid-template-areas: ". c" "x w"; justify-self: end; align-self: end; align-items: end; }
+  #padR [data-act="rotateCcw"] { grid-area: c; justify-self: center; width: var(--sm); height: max(44px, calc(var(--lr) * .6)); }
+  #padR [data-act="drop"] { grid-area: x; width: var(--dw); height: max(52px, calc(var(--lr) * .8)); }
   #padR [data-act="rotate"] { grid-area: w; width: var(--cw); height: var(--cw); border-radius: 50%; }
   #padR [data-act="rotate"] svg { width: 52%; height: 52%; }
-  #padR [data-act="rotateCcw"] svg, #padR [data-act="hold"] svg { width: 22px; height: 22px; }
+  #padR [data-act="rotateCcw"] svg { width: 22px; height: 22px; }
 
   @media (pointer: coarse) {
-    :root { --lr: min(80px, calc((100vw - 48px) * .25)); --sm: calc(var(--lr) * .72); --cw: calc(var(--lr) * 1.1); }
+    :root { --lr: min(80px, calc((100vw - 48px) * .25)); --sm: calc(var(--lr) * .72); --cw: calc(var(--lr) * 1.1); --dw: calc(var(--lr) * .8); }
     .pad { display: grid; }
     .help.keys { display: none; }
     .guide.show { display: flex; }
     body { overflow: hidden; }
     /* 세로: 판 위, 버튼은 아래 양쪽 끝 */
-    .stage { grid-template-areas: "game game" "padL padR"; grid-template-columns: 1fr 1fr; max-width: 560px; justify-content: stretch; }
+    .stage { grid-template-areas: "game game" "padL padR"; grid-template-columns: 1fr 1fr; justify-content: stretch; }
   }
   @media (pointer: coarse) and (orientation: landscape) {
     :root { --lr: min(84px, calc((100vh - 120px) * .5), 12vw); }
@@ -140,6 +141,8 @@
     .stage { margin-top: 0; }
     /* 가로: 왼손 버튼 · 판 · 오른손 버튼 */
     .stage { grid-template-areas: "padL game padR"; grid-template-columns: 1fr auto 1fr; max-width: none; align-items: end; }
+    #padL, #padR { justify-self: center; }
+    #padL { margin-left: 12px; } #padR { margin-right: 12px; }   /* 몸 여백 8px + 12px = 가장자리 20px 이상 */
   }
   /* 폰: 옆 칸을 좁고 낮게 (판보다 길어지지 않게) */
   @media (max-width: 520px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
@@ -149,8 +152,8 @@
     .card .val { font-size: 14px; line-height: 1.15; }
   }
   @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
-    .side { width: 136px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); align-content: start; }
-    .side .card:nth-child(1) { grid-row: span 3; }
+    .side { width: 136px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(3, auto); align-content: start; }
+    .side .card:nth-child(1) { grid-row: span 2; }
   }
   /* 낮은 세로 화면: 위쪽 바·옆 칸 압축 */
   body.short .top { height: 38px; }
@@ -182,11 +185,10 @@
         <div class="overlay" id="overlay">
           <h3 id="ovTitle">블록 스택</h3>
           <p id="ovText">줄을 가득 채워 지워보세요!</p>
-          <div class="guide" id="guide" aria-label="판 위 조작: 좌우로 끌어 이동, 탭해서 회전, 아래로 튕겨 바로 놓기, 위로 튕겨 보관">
+          <div class="guide" id="guide" aria-label="판 위 조작: 좌우로 끌어 이동, 탭해서 회전, 아래로 튕겨 바로 놓기">
             <figure><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="6" fill="var(--accent)" opacity=".85"/><path d="M4 22h8M28 22h8M7 18l-4 4 4 4M33 18l4 4-4 4" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>이동</figcaption></figure>
             <figure><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="6" fill="var(--accent)" opacity=".85"/><circle cx="20" cy="22" r="11" stroke="var(--ink)" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M26 6a9 9 0 0 1 6 6M32 6v6h-6" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>회전</figcaption></figure>
             <figure><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="10" r="6" fill="var(--accent)" opacity=".85"/><path d="M20 19v15M14 28l6 6 6-6M14 22l6 6 6-6" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>놓기</figcaption></figure>
-            <figure><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="30" r="6" fill="var(--accent)" opacity=".85"/><path d="M20 21V6M14 12l6-6 6 6" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>보관</figcaption></figure>
           </div>
           <div id="lbSlot" hidden></div>
           <button class="primary" id="startBtn">시작하기</button>
@@ -194,7 +196,6 @@
       </div>
       <div class="side" id="side">
         <div class="card"><h2>다음</h2><canvas id="next" width="88" height="176"></canvas></div>
-        <div class="card"><h2>보관</h2><canvas id="hold" width="88" height="66"></canvas></div>
         <div class="card"><h2>점수</h2><div class="val" id="score">0</div></div>
         <div class="card"><h2>레벨</h2><div class="val" id="level">1</div></div>
         <div class="card"><h2>줄</h2><div class="val" id="lines">0</div></div>
@@ -203,7 +204,6 @@
     </div>
 
     <div class="pad" id="padR">
-      <button data-act="hold" aria-label="보관"><span class="lbl">보관</span></button>
       <button data-act="rotateCcw" aria-label="반시계 회전"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.6 10.5l2.3-.8A5.6 5.6 0 1 0 12 6.4V10L6.5 5.2 12 .5z"/></svg></button>
       <button data-act="drop" aria-label="바로 놓기"><span class="lbl">바로<br>놓기</span></button>
       <button data-act="rotate" aria-label="회전"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.6 10.5l-2.3-.8A5.6 5.6 0 1 1 12 6.4V10l5.5-4.8L12 .5z"/></svg></button>
@@ -212,7 +212,7 @@
 
   <p class="help keys">
     ← → 이동 · ↑ / X 회전 · Z 반대 회전 · ↓ 천천히 내리기<br>
-    Space 바로 놓기 · C / Shift 보관 · P / Esc 일시정지
+    Space 바로 놓기 · P / Esc 일시정지
   </p>
 
 <script>
@@ -224,7 +224,6 @@
   const board = document.getElementById('board');
   const ctx = board.getContext('2d');
   const nextCtx = document.getElementById('next').getContext('2d');
-  const holdCtx = document.getElementById('hold').getContext('2d');
   const $ = id => document.getElementById(id);
 
   // 블록 모양과 색 (오리지널 팔레트)
@@ -242,7 +241,7 @@
     Z: '#e4572e', J: '#3d6fd1', L: '#e88a3a',
   };
 
-  let grid, piece, queue, holdType, canHold, score, lines, level;
+  let grid, piece, queue, score, lines, level;
   let dropTimer, lastTime, running = false, paused = false, over = false;
   let lockElapsed = 0, lockResets = 0, lowestY = 0, pieceId = 0;
   let best = 0;
@@ -343,7 +342,6 @@
     if (piece.m.some((row, y) => row.some(v => v) && piece.y + y < 0)) return gameOver();
     clearLines();
     updateHud();
-    canHold = true;
     spawn(pullNext());
   }
 
@@ -361,13 +359,6 @@
     lines += cleared;
     level = Math.floor(lines / 10) + 1;
     updateHud();
-  }
-
-  function hold() {
-    if (!canHold) return;
-    const cur = piece.type;
-    if (holdType) spawn(holdType); else spawn(pullNext());
-    holdType = cur; canHold = false;
   }
 
   const speed = () => Math.max(60, 800 * Math.pow(0.85, level - 1));
@@ -412,7 +403,6 @@
         if (v && piece.y + y >= 0) cell(ctx, (piece.x + x) * SIZE, (piece.y + y) * SIZE, SIZE, COLORS[piece.type]);
       }));
     }
-    drawMini(holdCtx, holdType ? [holdType] : [], canHold ? 1 : 0.35);
     drawMini(nextCtx, queue.slice(0, nextN), 1);
   }
 
@@ -446,6 +436,20 @@
     board.width = SIZE * COLS; board.height = SIZE * ROWS;
     board.style.width = (SIZE * COLS / dpr) + 'px';
   }
+  // 세로 화면: 두 무리를 반쪽 화면의 가운데쯤(왼쪽 중심 ≈ 27%, 오른쪽 ≈ 73%), 가장자리에서 20px 이상
+  function placePads(portrait, W) {
+    const L = $('padL'), R = $('padR');
+    L.style.marginLeft = ''; R.style.marginRight = '';
+    if (!portrait) return;
+    const sr = $('stage').getBoundingClientRect();
+    const wL = L.offsetWidth, wR = R.offsetWidth;
+    let lx = Math.max(20, W * .27 - wL / 2);
+    lx = Math.max(20, Math.min(lx, W / 2 - 8 - wL));
+    let re = Math.min(W - 20, W * .73 + wR / 2);
+    re = Math.min(W - 20, Math.max(re, W / 2 + 8 + wR));
+    L.style.marginLeft = (lx - sr.left) + 'px';
+    R.style.marginRight = (sr.right - re) + 'px';
+  }
   function fit() {
     const vv = window.visualViewport;
     const W = root.clientWidth;
@@ -455,7 +459,8 @@
     const cs = getComputedStyle(document.body);
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
     const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-    let lr = !touch ? 0 : land ? Math.min(84, W * .12, (H - 40) / 1.9) : Math.min(80, (W - 48) * .25);
+    // 세로: 가장자리 20px씩 + 두 무리(◀▶ 2lr+12, 놓기·⟳ 1.9lr+10) + 가운데 빈 곳 16px이 폭에 들어가게
+    let lr = !touch ? 0 : land ? Math.min(84, W * .12, (H - 40) / 1.9) : Math.min(80, (W - 78) / 3.9);
     let n = (touch && !land && H < 620) ? 2 : 3, noBest = false;
     let bw = 300;
     for (let i = 0; i < 24; i++) {
@@ -467,7 +472,7 @@
         const helpH = document.querySelector('.help').offsetHeight + 12;
         bw = Math.min(340, (H - padY - topH - helpH - 8) / 2, W - padX - sideW);
       } else if (land) {
-        const pw = $('padL').offsetWidth + $('padR').offsetWidth + 24;
+        const pw = $('padL').offsetWidth + $('padR').offsetWidth + 24 + 40;
         bw = Math.min((H - padY - 6) / 2, W - padX - sideW - pw);
       } else {
         const gap = parseFloat(getComputedStyle($('stage')).rowGap) || 0;
@@ -484,6 +489,7 @@
       break;
     }
     applyBoard(Math.max(100, bw));
+    placePads(touch && !land, W);
     // 마지막 안전장치: 실제로 넘치면 넘친 만큼 판을 더 줄인다
     for (let i = 0; i < 3; i++) {
       const bottom = Math.max(...['stage', 'side', 'padL', 'padR'].map(id => $(id).getBoundingClientRect().bottom),
@@ -507,7 +513,7 @@
 
   function start() {
     stopAllRepeats();
-    grid = emptyGrid(); queue = bag(); holdType = null; canHold = true;
+    grid = emptyGrid(); queue = bag();
     score = 0; lines = 0; level = 1; over = false; paused = false; running = true;
     dropTimer = 0; lastTime = performance.now();
     spawn(pullNext());
@@ -567,7 +573,7 @@
     if (!running || paused) return;
     ({
       left: () => move(-1), right: () => move(1), down: softDrop, drop: hardDrop,
-      rotate: () => rotate(1), rotateCcw: () => rotate(-1), hold,
+      rotate: () => rotate(1), rotateCcw: () => rotate(-1),
     })[a]?.();
     draw();
   }
@@ -600,8 +606,8 @@
 
   const KEYS = {
     ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down', ArrowUp: 'rotate',
-    KeyX: 'rotate', KeyZ: 'rotateCcw', Space: 'drop', KeyC: 'hold',
-    ShiftLeft: 'hold', ShiftRight: 'hold', KeyP: 'pause', Escape: 'pause',
+    KeyX: 'rotate', KeyZ: 'rotateCcw', Space: 'drop',
+    KeyP: 'pause', Escape: 'pause',
   };
   document.addEventListener('keydown', e => {
     if (window.Leaderboard && Leaderboard.isOpen()) return;
@@ -642,7 +648,7 @@
 
   // ----- 판 위 제스처 -----
   // 좌우로 끌기 = 한 칸씩 따라 이동 · 탭 = 회전 · 아래로 천천히 = 소프트 드롭
-  // 아래로 빠르게 튕기기 = 바로 놓기 · 위로 튕기기 = 보관. 한 획에서 처음 정해진 축(가로/세로)으로 고정.
+  // 아래로 빠르게 튕기기 = 바로 놓기 (위로 튕기기는 아무 일 없음). 한 획에서 처음 정해진 축(가로/세로)으로 고정.
   const SLOP = 8, FLICK_V = 1.2, TAP_MS = 300;
   let g = null;
   const well = $('well');
@@ -699,7 +705,6 @@
       if (e.timeStamp - s.t0 <= TAP_MS) { act('rotate'); }
     } else if (s.axis === 'v') {
       if (dy > 1.5 * cellPx && vy > FLICK_V) act('drop');
-      else if (dy < -1.5 * cellPx && vy < -0.5) act('hold');
     }
   }
   well.addEventListener('pointerup', e => endGesture(e, false));
@@ -710,14 +715,14 @@
     clear() { grid = emptyGrid(); draw(); },
     grid: () => grid.map(r => r.map(c => c ? '#' : '.').join('')),
     state: () => piece && ({ type: piece.type, x: piece.x, y: piece.y, m: piece.m.map(r => r.join('')).join('/'),
-      id: pieceId, hold: holdType, score, lockResets, lockElapsed, running, paused, ghostY: ghostY() }),
+      id: pieceId, score, lockResets, lockElapsed, running, paused, ghostY: ghostY() }),
     setPiece(type, x, y, rot = 0) {
       spawn(type); for (let i = 0; i < rot; i++) piece.m = rotated(piece.m, 1);
       piece.x = x; piece.y = y; lowestY = y; draw();
     },
   };
 
-  grid = emptyGrid(); queue = bag(); holdType = null; canHold = true;
+  grid = emptyGrid(); queue = bag();
   fit();
   draw();
 })();
