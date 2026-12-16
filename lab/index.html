@@ -25,19 +25,19 @@
   :root {
     --bg: #f4f1ea; --panel: #ffffff; --ink: #1f2430; --muted: #6b7280;
     --line: #e7e2d8; --accent: #e4572e;
-    --tile-block: #fdebe3; --tile-snake: #e4f0d6; --tile-bunny: #dbe6e3; --tile-mole: #e3e9d9; --tile-bungeo: #e4ebf1; --tile-parrot: #e8efe6; --tile-company: #ebe7f0; --tile-cactus: #f6e8c6; --tile-graft: #f3dccb; --tile-bap: #f6deb0;
+    --tile-block: #fdebe3; --tile-snake: #e4f0d6; --tile-bunny: #dbe6e3; --tile-mole: #e3e9d9; --tile-bungeo: #e4ebf1; --tile-parrot: #e8efe6; --tile-company: #ebe7f0; --tile-cactus: #f6e8c6; --tile-graft: #f3dccb; --tile-bap: #f6deb0; --tile-block2: #fdebe3;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #12141a; --panel: #1b1e27; --ink: #eceef3; --muted: #9aa1ae;
       --line: #262a35; --accent: #ff7a50;
-      --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f;
+      --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f; --tile-block2: #2a1f1b;
     }
   }
   :root[data-theme="dark"] {
     --bg: #12141a; --panel: #1b1e27; --ink: #eceef3; --muted: #9aa1ae;
     --line: #262a35; --accent: #ff7a50;
-    --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f;
+    --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f; --tile-block2: #2a1f1b;
   }
   * { box-sizing: border-box; }
   html { overflow-x: hidden; }
@@ -139,6 +139,26 @@
 
   <!-- 개발진: 출시 전 게임 카드를 맨 앞에 추가. 출시되면 카드를 루트 index.html로 옮긴다 -->
   <div class="grid">
+    <a class="game" href="games/block-stack-v2/" aria-label="블록 스택 v2 — 폰 조작 개선판">
+      <div class="art" style="--tile: var(--tile-block2)">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <g>
+            <rect x="8" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="20" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="32" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="44" y="46" width="11" height="11" rx="2.5" fill="#3aa6b9"/>
+            <rect x="8" y="34" width="11" height="11" rx="2.5" fill="#f2b134"/>
+            <rect x="20" y="34" width="11" height="11" rx="2.5" fill="#f2b134"/>
+            <rect x="44" y="34" width="11" height="11" rx="2.5" fill="#e88a3a"/>
+            <rect x="26" y="10" width="11" height="11" rx="2.5" fill="#e4572e"/>
+            <rect x="38" y="10" width="11" height="11" rx="2.5" fill="#e4572e"/>
+          </g>
+          <path d="M8 16 H20 M11 12 L7 16 L11 20 M51 28 H59 M55 24 L59 28 L55 32" stroke="#8a7f74" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>블록 스택 v2</h2>
+      <p>폰 조작 개선판 · 끌어서 이동, 튕겨서 놓기</p>
+    </a>
     <a class="game" href="games/bap-ttanjit/" aria-label="밥알이의 딴짓 밥상 — 엄마 몰래 딴짓, 물 끊기면 제자리">
       <div class="art" style="--tile: var(--tile-bap)">
         <svg viewBox="0 0 64 64" aria-hidden="true">
