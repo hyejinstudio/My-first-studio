@@ -490,7 +490,7 @@ function mouth(c, s) {
   } else if (s === 'gulp') {
     h += '<path fill="none"' + o(lw(1.1)) + ' d="M92 137 Q110 149 128 137"/>' + tail(127, 141, 28);
   } else if (s === 'chew') {
-    h += '<path fill="none"' + o(lw(1.1)) + ' d="M96 141 Q103 148 110 141 Q117 148 124 141"/>';
+    h += '<path fill="none"' + o(lw(1.1)) + ' d="' + (c.chew || 'M96 141 Q103 148 110 141 Q117 148 124 141') + '"/>';
   } else if (s === 'miss') {
     h += '<path fill="' + TOOTH + '"' + o() + ' d="M93 134 L127 134 Q127 148 110 149 Q93 148 93 134 Z"/><path fill="none"' + o(lw(.5)) + ' d="M94 141 H126 M102 134 V148 M110 134 V149 M118 134 V148"/>';
     h += '<path fill="#9fcbee"' + o(lw(.7)) + ' d="M' + c.sweat[0] + ' ' + c.sweat[1] + ' q8 12 0 18 q-8 -6 0 -18 Z"/>';
@@ -512,7 +512,7 @@ function face(c, s) {
 /* ===== A 언덕곰 — 산처럼 넓은 통짜 + 달 얼굴판 + 목도리 ===== */
 var PA2 = { fur: '#6b3424', face: '#e6bd93', earIn: '#9a5a40', blush: '#eea08a' };
 var FA = { ex: [88, 132], ey: 111, by: 97, brow: 'flat', er: 4.6, mw: 30, sweat: [176, 96], spark: 'M30 92 L18 86 M190 92 L202 86 M110 46 L110 34',
-  idle: 'M110 133 V136 M100 140 Q105 145 110 136 Q115 145 120 140',
+  idle: 'M102 140 Q110 146 118 140', chew: 'M103 143 Q110 147 117 143',
   nose: function () { return '<path fill="' + LINE + '" d="M101 125 Q110 120 119 125 Q117 133 110 134 Q103 133 101 125 Z"/>'; } };
 function bearA2(b, s) {
   var P = PA2, h = shadow() + ringFor(s);
@@ -525,7 +525,6 @@ function bearA2(b, s) {
   if (s === 'chew') {
     h += '<path fill="' + P.face + '"' + o() + ' d="M110 84 C140 84 162 98 165 116 C178 122 182 146 168 158 C154 168 132 167 110 167 C88 167 66 168 52 158 C38 146 42 122 55 116 C58 98 80 84 110 84 Z"/>';
     h += '<ellipse cx="66" cy="142" rx="11" ry="7" fill="' + P.blush + '"/><ellipse cx="154" cy="142" rx="11" ry="7" fill="' + P.blush + '"/>';
-    h += '<path fill="none"' + o(lw(.7)) + ' d="M88 148 l-6 4 M132 148 l6 4"/>';
   } else h += '<ellipse cx="110" cy="124" rx="54" ry="40" fill="' + P.face + '"' + o() + '/>';
   // 목도리 (단색) + 매듭 번호
   h += '<path fill="' + M2[b].c + '"' + o() + ' d="M28 158 Q110 192 192 158 L194 175 Q110 211 26 175 Z"/>';
