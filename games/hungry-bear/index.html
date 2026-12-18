@@ -25,6 +25,7 @@
     --river: #a7c0c4; --river-deep: #93b0b6; --ripple: #e9f1f1; --stone: #c4c0b6;
     --line: #1f1a19; --fur: #6b3424; --face: #e6bd93; --inner-ear: #9a5a40; --blush: #eea08a;
     --mouth-in: #4a1d1b; --tongue: #d9776a; --tooth: #fffaf3; --knot-ink: #22263a; --halo: none;
+    --b1-ring: #4f9fd0; --b2-ring: #d9a21c; --b3-ring: #4fae73; /* 라이트: 고르기 힌트 링은 목도리보다 한 톤 진하게 */
     --b1: #8cc8ec; --b2: #f5c84c; --b3: #86cf9f; --b1-ink: #1f6a96; --b2-ink: #7d5a00; --b3-ink: #24794a;
     --salmon: #ef8a5f; --salmon-back: #b4553f; --salmon-belly: #fbd9c2;
     --yum-bg: #fff1c9; --yum-edge: #22263a; --yum-ink: #8a3a12;
@@ -39,7 +40,7 @@
       --river: #22333a; --river-deep: #1c2a30; --ripple: #4a6168; --stone: #3a3d42;
       --line: #1f1a19; --fur: #6b3424; --face: #e6bd93; --inner-ear: #9a5a40; --blush: #eea08a;
       --mouth-in: #4a1d1b; --tongue: #d9776a; --tooth: #fffaf3; --knot-ink: #22263a; --halo: #7a6252;
-      --b1: #8cc8ec; --b2: #f5c84c; --b3: #86cf9f; --b1-ink: #9fd3f2; --b2-ink: #f5cd5e; --b3-ink: #95d9ac;
+      --b1-ring: #8cc8ec; --b2-ring: #f5c84c; --b3-ring: #86cf9f; --b1: #8cc8ec; --b2: #f5c84c; --b3: #86cf9f; --b1-ink: #9fd3f2; --b2-ink: #f5cd5e; --b3-ink: #95d9ac;
       --salmon: #e98b62; --salmon-back: #a85743; --salmon-belly: #efc4aa;
       --yum-bg: #fff1c9; --yum-edge: #f2b35e; --yum-ink: #8a3a12;
       --miss-bg: #1f2a35; --miss-edge: #8fb0cf; --miss-ink: #cfe1f2; --miss-drop: #6fa3cf;
@@ -53,7 +54,7 @@
     --river: #22333a; --river-deep: #1c2a30; --ripple: #4a6168; --stone: #3a3d42;
     --line: #1f1a19; --fur: #6b3424; --face: #e6bd93; --inner-ear: #9a5a40; --blush: #eea08a;
     --mouth-in: #4a1d1b; --tongue: #d9776a; --tooth: #fffaf3; --knot-ink: #22263a; --halo: #7a6252;
-    --b1: #8cc8ec; --b2: #f5c84c; --b3: #86cf9f; --b1-ink: #9fd3f2; --b2-ink: #f5cd5e; --b3-ink: #95d9ac;
+    --b1-ring: #8cc8ec; --b2-ring: #f5c84c; --b3-ring: #86cf9f; --b1: #8cc8ec; --b2: #f5c84c; --b3: #86cf9f; --b1-ink: #9fd3f2; --b2-ink: #f5cd5e; --b3-ink: #95d9ac;
     --salmon: #e98b62; --salmon-back: #a85743; --salmon-belly: #efc4aa;
       --yum-bg: #fff1c9; --yum-edge: #f2b35e; --yum-ink: #8a3a12;
       --miss-bg: #1f2a35; --miss-edge: #8fb0cf; --miss-ink: #cfe1f2; --miss-drop: #6fa3cf;
@@ -177,7 +178,7 @@
   .o { stroke: var(--line); stroke-linejoin: round; stroke-linecap: round; }
   .s-none { fill: none; }
   .s-spark { fill: none; stroke: var(--miss-edge); stroke-width: 4; stroke-linecap: round; }
-  .b0 { --bc: var(--b1); --bci: var(--b1-ink); } .b1 { --bc: var(--b2); --bci: var(--b2-ink); } .b2 { --bc: var(--b3); --bci: var(--b3-ink); }
+  .b0 { --bc: var(--b1); --bci: var(--b1-ink); --bcr: var(--b1-ring); } .b1 { --bc: var(--b2); --bci: var(--b2-ink); --bcr: var(--b2-ring); } .b2 { --bc: var(--b3); --bci: var(--b3-ink); --bcr: var(--b3-ring); }
   .scarf { fill: var(--bc, var(--b1)); }
   .knot-num { font-family: var(--num-font); font-weight: 800; font-size: 24px; fill: var(--knot-ink); text-anchor: middle; dominant-baseline: central; }
   .eye { transform-box: fill-box; transform-origin: center; transition: transform 60ms ease-in-out; }
@@ -193,7 +194,7 @@
   .bear.hov .lift { transform: translateY(-4px); }
   .bear.shake .lift { animation: shake 240ms ease-in-out; }
   @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-  .ring { fill: none; stroke: var(--bc); stroke-width: 3; opacity: 0; transition: opacity 160ms ease-out; }
+  .ring { fill: none; stroke: var(--bcr); stroke-width: 3; opacity: 0; transition: opacity 160ms ease-out; }
   .bear.rs .ring { opacity: .5; }
   .bear.foc .ring, .bear.hov .ring { opacity: 1; stroke-width: 4; }
   .bear.foc .ring { stroke: var(--accent); }
