@@ -163,6 +163,30 @@
   body.short .card h2 { font-size: 9px; }
   body.short .card .val { font-size: 13px; line-height: 1.1; }
   body.nobest #bestCard { display: none; }
+  .pad .dropIco { display: none; }
+
+  /* 폰·태블릿 세로: [판 | 정보 칸] 한 줄, 그 바로 아래 버튼 6개 한 줄 (◀ ▶ ▼ | ⟲ ⟳ 놓기) */
+  @media (pointer: coarse) and (orientation: portrait) {
+    .stage { width: 100%; max-width: 600px; row-gap: 8px; column-gap: 14px; margin-top: 6px; }
+    body.short .stage { row-gap: 6px; column-gap: 14px; margin-top: 4px; }
+    .game { align-items: stretch; }
+    .side { justify-content: flex-start; }
+    .side .card:first-child { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #next { flex: 1 1 0; height: 0; min-height: 0; }
+    #padL, #padR { grid-template-areas: none; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 7px;
+      justify-self: stretch; align-self: start; margin: 0; }
+    #padL > button[data-act], #padR > button[data-act] { grid-area: auto; width: auto; height: var(--bh, 64px); border-radius: 14px; justify-self: stretch; }
+    #padR > button[data-act="drop"] { order: 3; }
+    #padR [data-act="rotate"] svg, #padR [data-act="rotateCcw"] svg { width: 46%; height: 46%; max-width: 30px; max-height: 30px; }
+    .pad svg { max-width: 30px; max-height: 30px; }
+    .pad [data-act="drop"] .lbl { display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; font-size: 13px; }
+    .pad [data-act="drop"] .lbl .ba, .pad [data-act="drop"] .lbl br { display: none; }
+    .pad .dropIco { display: block; width: 22px; height: 22px; }
+  }
+  @media (pointer: coarse) and (orientation: portrait) and (max-width: 520px) {
+    .side { width: 74px; }
+    .card .val { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -205,7 +229,7 @@
 
     <div class="pad" id="padR">
       <button data-act="rotateCcw" aria-label="반시계 회전"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.6 10.5l2.3-.8A5.6 5.6 0 1 0 12 6.4V10L6.5 5.2 12 .5z"/></svg></button>
-      <button data-act="drop" aria-label="바로 놓기"><span class="lbl">바로<br>놓기</span></button>
+      <button data-act="drop" aria-label="바로 놓기"><span class="lbl"><svg class="dropIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l7 7 7-7zM5 11l7 7 7-7zM5 20h14v2H5z"/></svg><span class="ba">바로</span><br>놓기</span></button>
       <button data-act="rotate" aria-label="회전"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.6 10.5l-2.3-.8A5.6 5.6 0 1 1 12 6.4V10l5.5-4.8L12 .5z"/></svg></button>
     </div>
   </div>
@@ -407,7 +431,8 @@
   }
 
   function drawMini(c, types, alpha) {
-    const W = c.canvas.width, s = 18, slot = 58;
+    const W = c.canvas.width, s = 18;
+    const slot = Math.max(58, Math.min(76, Math.floor((c.canvas.height - 2) / Math.max(1, types.length))));
     c.clearRect(0, 0, W, c.canvas.height);
     types.forEach((t, i) => {
       const m = SHAPES[t];
@@ -460,8 +485,12 @@
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
     const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     // 세로: 가장자리 20px씩 + 두 무리(◀▶ 2lr+12, 놓기·⟳ 1.9lr+10) + 가운데 빈 곳 16px이 폭에 들어가게
+    const port = touch && !land;
+    $('stage').style.marginTop = '';
+    const bh = Math.round(Math.max(52, Math.min(68, H * .1)));
+    if (port) root.style.setProperty('--bh', bh + 'px'); else root.style.removeProperty('--bh');
     let lr = !touch ? 0 : land ? Math.min(84, W * .12, (H - 40) / 1.9) : Math.min(80, (W - 78) / 3.9);
-    let n = (touch && !land && H < 620) ? 2 : 3, noBest = false;
+    let n = 3, noBest = false;
     let bw = 300;
     for (let i = 0; i < 24; i++) {
       if (touch) root.style.setProperty('--lr', lr + 'px'); else root.style.removeProperty('--lr');
@@ -477,11 +506,13 @@
       } else {
         const gap = parseFloat(getComputedStyle($('stage')).rowGap) || 0;
         const ph = Math.max($('padL').offsetHeight, $('padR').offsetHeight) + gap;
-        bw = Math.min((H - padY - topH - ph - 6) / 2, W - padX - sideW, 460);
+        bw = Math.min((H - padY - topH - ph - 4) / 2, W - padX - sideW, 460);
       }
       bw = Math.floor(bw);
       // 옆 칸이 판보다 길면 옆 칸부터 줄인다
-      if ($('side').offsetHeight > bw * 2 + 4) {
+      const sideMin = port ? [...$('side').children].reduce((a, e, i) => a + (i === 0 ? e.querySelector('h2').offsetHeight + 40 : e.offsetHeight), 0)
+          + parseFloat(getComputedStyle($('side')).rowGap || 0) * ($('side').children.length - 1) : $('side').offsetHeight;
+      if (sideMin > bw * 2 + 4) {
         if (n > 1) { n--; continue; }
         if (!noBest) { noBest = true; continue; }
       }
@@ -489,7 +520,7 @@
       break;
     }
     applyBoard(Math.max(100, bw));
-    placePads(touch && !land, W);
+    placePads(false, W);
     // 마지막 안전장치: 실제로 넘치면 넘친 만큼 판을 더 줄인다
     for (let i = 0; i < 3; i++) {
       const bottom = Math.max(...['stage', 'side', 'padL', 'padR'].map(id => $(id).getBoundingClientRect().bottom),
@@ -499,6 +530,22 @@
       if (over <= 0 && overX <= 0) break;
       bw = Math.max(80, bw - Math.max(Math.ceil(over / 2), overX, 1));
       applyBoard(bw);
+    }
+    // 세로: 폭 때문에 판이 더 못 커져 세로가 남으면 → 버튼을 키우고(최대 80px), 그래도 남으면 판+버튼을 아래로 내려
+    // 버튼이 엄지에 가깝게 (빈 곳은 위쪽 바와 판 사이에만 생기고, 판과 버튼 사이는 붙어 있음)
+    if (port) {
+      const padsBottom = Math.max($('padL').getBoundingClientRect().bottom, $('padR').getBoundingClientRect().bottom);
+      let spare = Math.floor(H - padsBottom - parseFloat(cs.paddingBottom));
+      if (spare > 8) {
+        const grow = Math.min(spare, 80 - bh);
+        if (grow > 0) { root.style.setProperty('--bh', (bh + grow) + 'px'); spare -= grow; }
+        if (spare > 0) $('stage').style.marginTop = (parseFloat(getComputedStyle($('stage')).marginTop) + spare) + 'px';
+      }
+    }
+    // 세로: 「다음」 칸이 남는 세로를 차지 → 캔버스 비율을 칸에 맞춘다
+    if (port) {
+      const nc = $('next'), cw = nc.clientWidth, ch = nc.clientHeight;
+      if (cw > 0 && ch > 0) nc.height = Math.max(60, Math.round(nc.width * ch / cw));
     }
     if (grid) draw();
   }
