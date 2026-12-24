@@ -8,7 +8,7 @@
  * ─────────────────────────────────────  ───────────────────────────────  ─────────────────────  ──────────────────────
  * treeShape(color, x, y, w, h) → shape    x=가운데, y=트리 위 끝(별 꼭대기)  w=0.72T, h=0.97T        판정 기하(아래)
  * drawTree(ctx, color, x, y, w, h, o)     〃                                color 'green'|'snowy'  o {lit:0~1, wire:true, mound:true}
- * drawTreeLights(ctx, points, t, o)       points = shape.lights(픽셀)       o.r 전구 반지름         r = 0.012T
+ * drawTreeLights(ctx, points, t, o)       points = shape.lights(픽셀)       o.r 전구 반지름         r = 0.012T · o.pop true면 켜지는 동안(on 0→1) 크기 최대 1.35배 팝
  *     t 0~1 = 켜짐 진행(points 순서대로 = 아래 줄부터, 같은 줄은 왼쪽부터). point.on(0~1 또는 true/false)이 있으면 그것을 씀.
  *     o {r, glow:0~1 배율(기본 1), time 초 — 은은한 밝기 변화(약 5.7초 주기, 깜빡임 아님), litCount: 앞에서부터 켜진 개수}
  * drawStar(ctx, x, y, s, o)               별 중심                           지름                    0.13T
@@ -22,7 +22,7 @@
  *     pattern stripe | snowflakeNavy | swioFace.  o {filled, rot(거는 점 축), scale, alpha, sparkle:0~1, ghost:true(점선 윤곽)}
  *     양말 폭 ≈ 0.72s. sockBox(x,y,s) → {x,y,w,h} 판정 상자(그림 그대로, 여유 8px는 부르는 쪽).
  * drawWishTag(ctx, text, x, y, s, o)      꼬리표 구멍 중심                   글자 크기                화면 max(12,0.03T), 카드 36
- *     o {maxW 글 최대 폭(기본 15s), maxLines 3, title(예 '누군가의 소원', 없으면 줄 없음), font, tieTo:{x,y} 실 끝(금색 1.5px), rot}
+ *     o {maxW 글 최대 폭(기본 15s), maxLines 3, title(예 '○○의 소원' — 내 카드에서 이름을 적었을 때만. 모두의 트리는 제목 없음, 없으면 줄 없음), font, tieTo:{x,y} 실 끝(금색 1.5px), rot}
  *     줄바꿈: 띄어쓰기 단위 먼저, 한 낱말이 한 줄보다 길 때만 글자 단위, 3줄 넘으면 마지막 줄 말줄임(…). 반환 {w,h,lines}
  * drawSwio(ctx, pose, x, y, s, o)         발 아래 가운데                     키(모자·더듬이 포함)     레이아웃 표
  *     pose idle | lookUp | clap | wish | hop | wave.  o {t:0~1(clap 손 벌어짐), look:-1~1(바라볼 방향), scarf, hat:true,
@@ -277,7 +277,7 @@
   /* ---------- 전구 ---------- */
   function drawTreeLights(ctx, points, t, o) {
     o = o || {};
-    var r = o.r || 6, n = points.length, gm = o.glow == null ? 1 : o.glow, time = o.time || 0;
+    var R0 = o.r || 6, r = R0, n = points.length, gm = o.glow == null ? 1 : o.glow, time = o.time || 0;
     function onOf(p, i) {
       if (p.on != null) return p.on === true ? 1 : p.on === false ? 0 : clamp(p.on, 0, 1);
       if (o.litCount != null) return i < o.litCount ? 1 : 0;
@@ -290,6 +290,7 @@
     }
     for (i = 0; i < n; i++) {
       p = points[i]; on = onOf(p, i);
+      var r = R0 * (o.pop && on > 0 && on < 1 ? 1 + 0.35 * Math.sin(Math.PI * on) : 1);   // 켜지는 순간 '팝'
       var c = typeof p.c === 'number' ? p.c % 4 : Math.max(0, ['warm', 'gold', 'red', 'teal'].indexOf(p.c));
       var olw = Math.max(1, r * 0.26);
       ctx.fillStyle = PAL.ink; ctx.fillRect(p.x - r * 0.42, p.y - r * 0.3, r * 0.84, r * 0.6);
