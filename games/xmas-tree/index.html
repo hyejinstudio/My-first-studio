@@ -2775,6 +2775,14 @@ const Sound = (function () {
 
   /* ---------- 시작 ---------- */
   load();
+  // 홈 배너 「모두의 트리 보러 가기」(#all) — 바로 모두의 트리. 해시는 지워서 새로고침하면 내 트리로.
+  function openFromHash() {
+    if (location.hash !== '#all') return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (view !== 'all') enterAll();
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
   layout(); updateTop();
   try { if (document.fonts && document.fonts.load) document.fonts.load('32px Jua').then(function () { drawCells(); }, function () {}); } catch (e) {}
   start();
