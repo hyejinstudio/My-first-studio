@@ -123,6 +123,7 @@
   .chk .sq { width: 26px; height: 26px; flex: none; border: 2.5px solid var(--ink); border-radius: 7px; background: #fff; display: grid; place-items: center; }
   .chk .sq svg { width: 18px; height: 18px; }
   .chk[aria-checked="true"] .sq { background: var(--sun); }
+  .pubnote p { margin: 0; } .pubnote .small { margin: 2px 0 0; }
   .pubnote { margin: -4px 0 0; border-left: 4px solid var(--red); background: #fbf3e6; padding: 8px 10px; font-size: 14px; line-height: 1.45; color: var(--ink); }
   .btnrow { display: flex; gap: 10px; }
   .btnrow .pb { height: 48px; flex: 1; }
@@ -196,6 +197,9 @@
     <button class="ib" id="bUndo" type="button" aria-label="되돌리기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
     </button>
+    <button class="ib" id="bReset" type="button" aria-label="처음부터">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 3.5v4h4"/><path d="M12 8.5v4l2.5 1.5"/></svg>
+    </button>
     <button class="ib" id="bSnd" type="button" aria-label="소리" aria-pressed="true">
       <svg id="icSndOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
       <svg id="icSndOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
@@ -221,10 +225,8 @@
       <p class="small">이름은 내 카드에만 들어가요</p>
       <div class="ta"><textarea id="wText" rows="2" placeholder="소원을 적어 주세요" aria-label="소원" enterkeyhint="done"></textarea><span class="cnt" id="wCnt">0/40</span></div>
       <p class="err" id="wErr" role="alert"></p>
-      <p class="note" id="wPriv">소원은 이 기기에서만 만들어지고 어디에도 보내지지 않아요.</p>
-      <button class="chk" id="wPub" type="button" role="checkbox" aria-checked="false"><span class="sq"><svg viewBox="0 0 18 18" aria-hidden="true" hidden id="wPubTick"><path d="M4 9.5l3 3 7-8" fill="none" stroke="#22263a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>모두의 트리에도 걸기</span></button>
-      <p class="pubnote" id="wPubNote" hidden>모두의 트리에는 이름 없이 소원만 보여요. 운영자는 관리를 위해 닉네임을 볼 수 있어요. 연락처는 쓰지 마세요.</p>
-      <p class="note" id="wClosed" hidden>모두의 트리 걸기는 끝났어요. 보기는 계속할 수 있어요.</p>
+      <div class="pubnote" id="wPubNote"><p>소원은 모두의 트리에 이름 없이 걸려요. 연락처는 쓰지 마세요.</p><p class="small">운영자는 관리를 위해 닉네임을 볼 수 있어요.</p></div>
+      <p class="note" id="wClosed" hidden>모두의 트리 걸기는 끝났어요. 소원은 내 트리에만 걸려요.</p>
       <div class="btnrow"><button class="pb" id="wPlain" type="button">그냥 걸기</button><button class="pb sun" id="wIn" type="button">쏙 넣기</button></div>
     </div>
   </div>
@@ -252,6 +254,15 @@
         <button class="treeb" type="button" data-c="snowy" aria-pressed="false"><canvas width="144" height="152" aria-hidden="true"></canvas>눈 덮인</button>
       </div>
       <div class="btnrow"><button class="pb" id="aNo" type="button">취소</button><button class="pb sun" id="aGo" type="button">새로 시작</button></div>
+    </div>
+  </div>
+
+  <!-- 처음부터 -->
+  <div class="ov dim" id="resetOv" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="resetTtl" style="width:min(320px,100%)">
+      <h2 id="resetTtl">트리를 비우고 처음부터 꾸밀까요?</h2>
+      <p class="small" style="margin:0">모두의 트리에 건 소원은 그대로 남아요.</p>
+      <div class="btnrow"><button class="pb" id="rNo" type="button">취소</button><button class="pb sun" id="rGo" type="button">비우기</button></div>
     </div>
   </div>
 
@@ -1540,8 +1551,10 @@ const Sound = (function () {
     [-0.20,0.655],[0.28,0.765],[-0.20,0.54],[-0.04,0.20],[-0.04,0.43],[0.04,0.655],[-0.12,0.765],[0.04,0.54],[-0.12,0.31],[0.12,0.765]];
   var NARROW = [[0,0.715],[0.165,0.58],[-0.11,0.44],[-0.165,0.85],[0.065,0.30],[0.275,0.85],[-0.055,0.58],[-0.22,0.715],[0.11,0.44],[0.055,0.85],
     [0,0.17],[0.11,0.715],[-0.165,0.58],[-0.275,0.85],[-0.065,0.30],[0.22,0.715],[0,0.44],[0.165,0.85],[0.055,0.58],[-0.11,0.715],[-0.055,0.85]];
-  var SOCK_BASES = U.sockRows || [0.38, 0.60, 0.84];
-  var TIER_HW = { 0.38: 0.20, 0.60: 0.29, 0.84: 0.36 };
+  // 양말(2026-12-24 혜진님 「저게 소원양말인지 잘모르겠네」): 높이 0.195T(이전 0.13T의 1.5배), 가지 밑변(위 단 0.38·가운데 단 0.60)에
+  // 고리로 걸고 짧은 끈(0.035T) 아래에 매단다. S.sock.{x,y} = 거는 점(가지), 커프 위 가운데 = 거는 점 + 끈.
+  var SOCK_H = 0.195, SOCK_STR = 0.035, SOCK_BASES = [0.38, 0.60], TIER_HW = { 0.38: 0.20, 0.60: 0.29 };
+  var SOCK_DEF = { x: -0.22, y: 0.60 };
 
   var BASIC = Art.KINDS.basic, SPECIAL = Art.KINDS.special;
   var NAMES = { star: '별' }; Object.keys(Art.NAMES).forEach(function (k) { NAMES[k] = Art.NAMES[k]; });
@@ -1561,7 +1574,7 @@ const Sound = (function () {
   /* ---------- 상태 ---------- */
   var S = {
     phase: 'decorate', treeColor: 'green', items: [], star: false, baubleIdx: 0, gifts: 2, specials: [], giftSeen: [],
-    sock: { pattern: 'stripe', x: -0.20, y: 0.84, filled: false, hung: false },
+    sock: { pattern: 'stripe', x: SOCK_DEF.x, y: SOCK_DEF.y, filled: false, hung: false },
     wish: null, publicId: null, justHung: false, closed: false, undo: [], litAt: 0, litSkip: false, unlitAt: -1e9,
     firstDrag: false, startAt: performance.now(), hintPlayed: false, scarf: false, nextId: 1, sockSoundDone: false
   };
@@ -1583,7 +1596,7 @@ const Sound = (function () {
       S.giftSeen = (Array.isArray(d.giftSeen) ? d.giftSeen : []).filter(function (k) { return SPECIAL.indexOf(k) >= 0; });
       if (d.sock) {
         if (PATTERNS.indexOf(d.sock.pattern) >= 0) S.sock.pattern = d.sock.pattern;
-        if (isFinite(d.sock.x) && isFinite(d.sock.y)) { S.sock.x = +d.sock.x; S.sock.y = +d.sock.y; }
+        if (isFinite(d.sock.x) && SOCK_BASES.indexOf(+d.sock.y) >= 0) { S.sock.x = clamp(+d.sock.x, -TIER_HW[+d.sock.y] * 0.85, TIER_HW[+d.sock.y] * 0.85); S.sock.y = +d.sock.y; }
       }
       S.scarf = !!d.scarf;
       if (S.star) { S.phase = 'lit'; S.litSkip = true; S.sock.hung = true; S.sockSoundDone = true; }
@@ -1656,8 +1669,8 @@ const Sound = (function () {
   var MSG = {
     empty: '소원을 한 글자 이상 적어 주세요.', long: '소원은 40자까지 걸 수 있어요.', contact: '전화번호·이메일·주소(링크)는 걸 수 없어요.',
     word: '쓸 수 없는 말이 들어 있어요. 고쳐서 다시 걸어 주세요.', too_fast: '조금 천천히요. 잠시 뒤에 다시 걸어 주세요.',
-    limit: '오늘은 모두의 트리에 3개까지 걸 수 있어요. 체크를 끄면 내 트리에는 걸려요.', busy: '지금 사람이 많아요. 잠시 뒤에 다시 해 주세요.',
-    closed: '모두의 트리 걸기는 끝났어요. 내 트리에는 걸 수 있어요.', soon: '모두의 트리는 준비 중이에요. 내 트리에 먼저 걸어 둘게요.'
+    limit: '오늘은 모두의 트리에 3개까지 걸 수 있어요.', busy: '지금 사람이 많아요. 잠시 뒤에 다시 해 주세요.',
+    closed: '모두의 트리 걸기는 끝났어요.', soon: '모두의 트리는 준비 중이에요.'
   };
 
   /* ---------- 레이아웃 ---------- */
@@ -1886,8 +1899,9 @@ const Sound = (function () {
     if (FX.note) { PT = null; return; }
     PT.target = hitMine(e.clientX, e.clientY);
   }
+  function sockCuff(G) { return { x: G.cx + S.sock.x * G.T, y: G.y0 + (S.sock.y + SOCK_STR) * G.T }; }
   function sockHitBox(T, sk) {
-    var b = Art.sockBox(sk.x, sk.y, 0.13 * T);
+    var b = Art.sockBox(sk.x, sk.y, SOCK_H * T);
     var w = Math.max(56, b.w + 16), h = Math.max(64, b.h + 16), cx = b.x + b.w / 2;
     return { x: cx - w / 2, y: b.y - 8, w: w, h: h };
   }
@@ -1895,7 +1909,7 @@ const Sound = (function () {
     var T = L.T;
     if (S.star) { var sp = toScreen(STAR.x, STAR.y); if (Math.hypot(x - sp.x, y - sp.y) < Math.max(26, STAR.mag * T)) return { kind: 'star' }; }
     if (S.sock.hung && S.star) {
-      var bx = sockHitBox(T, toScreen(S.sock.x, S.sock.y));
+      var bx = sockHitBox(T, toScreen(S.sock.x, S.sock.y + SOCK_STR));
       if (x > bx.x && x < bx.x + bx.w && y > bx.y && y < bx.y + bx.h) return { kind: 'sock' };
     }
     for (var i = S.items.length - 1; i >= 0; i--) {
@@ -1978,7 +1992,7 @@ const Sound = (function () {
     var d = p.drag, T = L.T, now = performance.now();
     if (d.what === 'sock') {
       if (cancel) return;
-      var t = toTree(p.x - d.dx, p.y - d.dy), best = SOCK_BASES[0];
+      var t = toTree(p.x - d.dx, p.y - d.dy), best = SOCK_BASES[0];   // 거는 점 기준
       SOCK_BASES.forEach(function (b) { if (Math.abs(t.y - b) < Math.abs(t.y - best)) best = b; });
       var hw = TIER_HW[best] || 0.3;
       pushUndo();
@@ -2008,8 +2022,8 @@ const Sound = (function () {
   function flyBack(cell, kind, color, x, y) { var to = cellCenter(cell); FX.flyers.push({ kind: kind, color: color, x: x, y: y, tx: to.x, ty: to.y, at: performance.now() }); }
 
   /* ---------- 소원 쪽지 ---------- */
-  var wishOv = $('wishOv'), wishBox = $('wishBox'), wText = $('wText'), wName = $('wName'), wErr = $('wErr'), wPub = $('wPub'), wIn = $('wIn');
-  var lastFocus = null, pub = false, hanging = false, composing = false;
+  var wishOv = $('wishOv'), wishBox = $('wishBox'), wText = $('wText'), wName = $('wName'), wErr = $('wErr'), wIn = $('wIn');
+  var lastFocus = null, hanging = false, composing = false;
   var sockBtns = PATTERNS.map(function (p, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sockb'; b.setAttribute('aria-label', PATTERN_NAMES[i] + ' 양말');
     var c = document.createElement('canvas'); c.width = 88; c.height = 88; b.appendChild(c);
@@ -2034,12 +2048,7 @@ const Sound = (function () {
       box.appendChild(b);
     });
   }
-  function setPub(on) {
-    pub = !!on && !S.closed;
-    wPub.setAttribute('aria-checked', pub ? 'true' : 'false'); $('wPubTick').toggleAttribute('hidden', !pub);
-    $('wPubNote').hidden = !pub; $('wPriv').hidden = pub;
-  }
-  function setClosedUI() { var c = S.closed; wPub.hidden = c; $('wClosed').hidden = !c; if (c) setPub(false); }
+  function setClosedUI() { var c = S.closed; $('wPubNote').hidden = c; $('wClosed').hidden = !c; }
   function onText() {
     if (composing) return;
     var a = Array.from(wText.value);
@@ -2070,8 +2079,9 @@ const Sound = (function () {
     if (!(S.star && S.phase === 'lit') || OV || view !== 'mine' || FX.note) return false;
     lastFocus = document.activeElement;
     OV = 'wish'; wishOv.hidden = false;
+    if (!sockHintDone) { sockHintDone = true; LS.set('xmas-tree-sockhint', '1'); }
     if (seasonClosed()) S.closed = true;
-    paintSockBtns(); buildChips(); compactWish(); setClosedUI(); setPub(pub);
+    paintSockBtns(); buildChips(); compactWish(); setClosedUI();
     wErr.textContent = ''; onText();
     var g = $('wishSwio').getContext('2d'); g.clearRect(0, 0, 96, 96); Art.drawSwio(g, 'wish', 48, 94, 88, {});
     Sound.play('uiTap');
@@ -2084,7 +2094,6 @@ const Sound = (function () {
   }
   $('wishX').addEventListener('click', function () { Sound.unlock(); if (!hanging) closeWish(); });
   wishOv.addEventListener('pointerdown', function (e) { Sound.unlock(); });
-  wPub.addEventListener('click', function () { Sound.unlock(); Sound.play('uiTap'); setPub(!pub); wErr.textContent = ''; });
   $('wPlain').addEventListener('click', function () {
     Sound.unlock();
     if (hanging) return;
@@ -2092,30 +2101,29 @@ const Sound = (function () {
     FX.sockSwing = { at: performance.now(), amp: 0.14, dur: 900 }; Sound.play('sockHang');
     updateTop();
   });
-  wIn.addEventListener('click', function () { Sound.unlock(); hang(pub); });
-  function hang(isPub) {
+  wIn.addEventListener('click', function () { Sound.unlock(); hang(); });
+  // 소원을 쓰고 「쏙 넣기」 = 항상 모두의 트리에도 건다(혜진님 「작성한사람은 모두 모두의 트리에 걸리게해줘」).
+  // 글이 거절되면(bad_wish) 쪽지를 닫지 않고 고치게, 그 밖의 실패는 내 트리에만 걸고 알려 준다.
+  function hang() {
     if (hanging) return Promise.resolve('busy');
     var text = cleanWish(wText.value), name = Array.from(cleanWish(wName.value)).slice(0, 10).join('');
     if (!text) { try { wText.focus(); } catch (e) {} return Promise.resolve('empty'); }
-    if (isPub && !S.closed) {
-      var prob = checkWish(text);
-      if (prob) { wErr.textContent = MSG[prob] || MSG.busy; try { wText.focus(); } catch (e) {} return Promise.resolve('bad_wish:' + prob); }
-      hanging = true; wIn.textContent = '거는 중…'; wIn.disabled = true; wErr.textContent = '';
-      // p_nick = 기기의 사이트 닉네임(관리자만 봄). 카드용 이름(wName)은 보내지 않는다.
-      return rpc('hang_wish', { p_device: deviceId(), p_wish: text, p_nick: siteNick(), p_sock: PATTERNS.indexOf(S.sock.pattern) }).then(function (r) {
-        hanging = false; wIn.textContent = '쏙 넣기'; wIn.disabled = false;
-        var st = r && r.status;
-        if (st === 'ok') { S.publicId = +r.id || null; S.justHung = true; insertWish(text, name); return 'ok'; }
-        if (st === 'notfound') { setPub(false); insertWish(text, name); toast(MSG.soon, 3500); return 'soon'; }
-        if (st === 'closed') { S.closed = true; setClosedUI(); wErr.textContent = MSG.closed; return 'closed'; }
-        if (st === 'bad_wish') wErr.textContent = MSG[r.reason] || MSG.word;
-        else wErr.textContent = MSG[st] || MSG.busy;
-        try { wText.focus(); } catch (e) {}
-        return st === 'bad_wish' ? 'bad_wish:' + r.reason : (MSG[st] ? st : 'busy');
-      });
-    }
-    insertWish(text, name);
-    return Promise.resolve('local');
+    var prob = checkWish(text);
+    if (prob) { wErr.textContent = MSG[prob] || MSG.word; try { wText.focus(); } catch (e) {} return Promise.resolve('bad_wish:' + prob); }
+    if (S.closed || seasonClosed()) { S.closed = true; insertWish(text, name); return Promise.resolve('closed-local'); }
+    hanging = true; wIn.textContent = '거는 중…'; wIn.disabled = true; wErr.textContent = '';
+    // p_nick = 기기의 사이트 닉네임(관리자만 봄). 카드용 이름(wName)은 보내지 않는다.
+    return rpc('hang_wish', { p_device: deviceId(), p_wish: text, p_nick: siteNick(), p_sock: PATTERNS.indexOf(S.sock.pattern) }).then(function (r) {
+      hanging = false; wIn.textContent = '쏙 넣기'; wIn.disabled = false;
+      var st = r && r.status;
+      if (st === 'ok') { S.publicId = +r.id || null; S.justHung = true; insertWish(text, name); return 'ok'; }
+      if (st === 'bad_wish') { wErr.textContent = MSG[r.reason] || MSG.word; try { wText.focus(); } catch (e) {} return 'bad_wish:' + r.reason; }
+      var key = st === 'notfound' ? 'soon' : (st === 'too_fast' || st === 'limit' || st === 'closed') ? st : 'busy';
+      if (st === 'closed') S.closed = true;
+      insertWish(text, name);
+      toast('모두의 트리에는 못 걸었어요 — ' + MSG[key], 4000);
+      return key;
+    });
   }
   function insertWish(text, name) {
     S.wish = { text: text, name: name };
@@ -2147,27 +2155,33 @@ const Sound = (function () {
     var r = 0.012 * T;
     LIGHTS.forEach(function (lp) { var p = P(lp.x, lp.y); ob.push([p.x - r * 1.6, p.y - r * 0.6, r * 3.2, r * 3.6, 3]); });
     var st = P(STAR.x, STAR.y), sd = STAR.s * T; ob.push([st.x - sd * 0.6, st.y - sd * 0.6, sd * 1.2, sd * 1.2, 2]);
-    var sb = Art.sockBox(sockPx.x, sockPx.y, sh); ob.push([sb.x - 6, sb.y - 10, sb.w + 12, sb.h + 14, 2]);
+    var sb = Art.sockBox(sockPx.x, sockPx.y, sh); ob.push([sb.x - 6, sb.y - SOCK_STR * T - 6, sb.w + 12, sb.h + SOCK_STR * T + 12, 2]);
     if (card) ob.push([60, 1170, 140, 160, 2]);
     else { var sw = L.sw; ob.push([sw.x - sw.s * 0.6, sw.y - sw.s * 1.05, sw.s * 1.2, sw.s * 1.05, 2]); }
     return ob;
   }
+  // 꼬리표는 양말과 한 덩어리: 양말 바로 아래(구멍 = 양말 아래 끝 + 0.02~0.10T, x = 양말 가운데 ± 0.18T) 또는 바로 옆
+  // (구멍 y = 커프 + 0.05~0.15T, 상자가 양말 옆에 0.01T 띄워 붙음) 후보만 훑어 겹침이 가장 적은 곳. 실은 양말 발끝/옆 → 구멍.
   function placeTag(c, G, card, sockPx, sh, s, maxW, title) {
-    var T = G.T, bx = tagBox(c, S.wish.text, s, maxW, title);
+    var T = G.T, bx = tagBox(c, S.wish.text, s, maxW, title), sb = Art.sockBox(sockPx.x, sockPx.y, sh);
     var minX = card ? 40 : L.sL + 4, maxX = card ? 1040 : L.sR - 4, minY = card ? 40 : L.sTop + 4, maxY = card ? 1160 : L.sBot - 4;
-    var ob = obstacles(G, card, sockPx, sh), best = null, step = Math.max(6, 0.015 * T);
-    var hookX = sockPx.x, hookY = sockPx.y;
-    for (var hy = sockPx.y - 0.15 * T; hy <= G.y0 + 1.0 * T; hy += step) {
-      for (var hx = sockPx.x - 0.6 * T; hx <= sockPx.x + 0.6 * T; hx += step) {
-        var l = hx - bx.w / 2, t = hy + bx.top, rr = l + bx.w, b = t + bx.h;
-        if (l < minX || rr > maxX || t < minY || b > maxY) continue;
-        var ov = 0;
-        for (var i = 0; i < ob.length; i++) { var o = ob[i], ix = Math.min(rr, o[0] + o[2]) - Math.max(l, o[0]), iy = Math.min(b, o[1] + o[3]) - Math.max(t, o[1]); if (ix > 0 && iy > 0) ov += ix * iy * o[4]; }
-        var score = ov + Math.hypot(hx - hookX, hy - hookY) * s * 0.3;
-        if (!best || score < best.score) best = { score: score, x: hx, y: hy, ov: ov };
-      }
+    var ob = obstacles(G, card, sockPx, sh), best = null, step = Math.max(4, 0.01 * T), scx = sb.x + sb.w / 2, bot = sb.y + sb.h;
+    function tryAt(hx, hy, tie, pen) {
+      var l = hx - bx.w / 2, t = hy + bx.top, rr = l + bx.w, b = t + bx.h;
+      if (l < minX || rr > maxX || t < minY || b > maxY) return;
+      var ov = 0;
+      for (var i = 0; i < ob.length; i++) { var o = ob[i], ix = Math.min(rr, o[0] + o[2]) - Math.max(l, o[0]), iy = Math.min(b, o[1] + o[3]) - Math.max(t, o[1]); if (ix > 0 && iy > 0) ov += ix * iy * o[4]; }
+      var score = ov + (Math.hypot(hx - tie.x, hy - tie.y) + pen) * s * 0.3;
+      if (!best || score < best.score) best = { score: score, x: hx, y: hy, ov: ov, tie: tie };
     }
-    if (!best) best = { x: clamp(sockPx.x + 0.08 * T, minX + bx.w / 2, maxX - bx.w / 2), y: sockPx.y + 0.02 * T, ov: -1 };
+    var hy, hx;
+    for (hy = bot + 0.02 * T; hy <= bot + 0.10 * T; hy += step)
+      for (hx = scx - 0.18 * T; hx <= scx + 0.18 * T; hx += step) tryAt(hx, hy, { x: scx + sb.w * 0.1, y: bot - sh * 0.04 }, 0);
+    for (hy = sockPx.y + 0.05 * T; hy <= sockPx.y + 0.15 * T; hy += step) {
+      tryAt(sb.x - 0.01 * T - bx.w / 2, hy, { x: sb.x + sb.w * 0.12, y: sockPx.y + sh * 0.3 }, 0.04 * T);
+      tryAt(sb.x + sb.w + 0.01 * T + bx.w / 2, hy, { x: sb.x + sb.w * 0.8, y: sockPx.y + sh * 0.3 }, 0.04 * T);
+    }
+    if (!best) best = { x: clamp(scx, minX + bx.w / 2, maxX - bx.w / 2), y: bot + 0.03 * T, ov: -1, tie: { x: scx, y: bot - 4 } };
     return best;
   }
 
@@ -2188,7 +2202,7 @@ const Sound = (function () {
     if (sy <= 0) return pos;
     c.save();
     if (sy < 1) { c.translate(0, pos.y); c.scale(1, easeOut(sy)); c.translate(0, -pos.y); }
-    Art.drawWishTag(c, S.wish.text, pos.x, pos.y, s, { maxW: maxW, maxLines: 3, title: title || undefined, font: tagFont(), tieTo: { x: sockPx.x, y: sockPx.y - 0.005 * T } });
+    Art.drawWishTag(c, S.wish.text, pos.x, pos.y, s, { maxW: maxW, maxLines: 3, title: title || undefined, font: tagFont(), tieTo: pos.tie || { x: sockPx.x, y: sockPx.y } });
     c.restore();
     return pos;
   }
@@ -2201,9 +2215,11 @@ const Sound = (function () {
     Art.drawCard(g, {
       treeColor: S.treeColor, star: true, headline: headline(), titleFont: JUA, seed: 1,
       items: S.items.map(function (it) { return { kind: it.kind, color: it.color, x: it.x, y: it.y }; }),
-      sock: { pattern: S.sock.pattern, x: S.sock.x, y: S.sock.y, filled: !!(S.wish && S.sock.filled) }, wish: null
+      sock: null, wish: null   // 양말·끈·꼬리표는 화면과 같은 drawHungSock으로 아래에서
     });
-    CARD.tag = drawMyTag(g, { cx: C.cx, y0: C.y0, T: C.T }, true, { x: C.cx + S.sock.x * C.T, y: C.y0 + S.sock.y * C.T }, 140, 0);
+    var CG = { cx: C.cx, y0: C.y0, T: C.T };
+    drawHungSock(g, CG, { card: true });
+    CARD.tag = drawMyTag(g, CG, true, sockCuff(CG), SOCK_H * C.T, 0);
     return c;
   }
   function openCard() {
@@ -2275,7 +2291,7 @@ const Sound = (function () {
   $('aGo').addEventListener('click', function () { Sound.unlock(); Sound.play('uiTap'); $('againOv').hidden = true; OV = null; bDone.hidden = false; resetTree(againPick); });
   function resetTree(color) {
     S.phase = 'decorate'; S.treeColor = color === 'snowy' ? 'snowy' : 'green'; S.items = []; S.star = false; S.baubleIdx = 0; S.gifts = 2; S.specials = [];
-    S.sock = { pattern: S.sock.pattern, x: -0.20, y: 0.84, filled: false, hung: false }; S.wish = null; S.undo = []; S.litSkip = false; S.unlitAt = -1e9;
+    S.sock = { pattern: S.sock.pattern, x: SOCK_DEF.x, y: SOCK_DEF.y, filled: false, hung: false }; S.wish = null; S.undo = []; S.litSkip = false; S.unlitAt = -1e9;
     S.hintPlayed = false; S.startAt = performance.now(); S.sockSoundDone = false;
     FX.gift = null; FX.note = null; autoN = 0; TAGC.key = '';
     save(); drawCells(); updateTop();
@@ -2451,19 +2467,16 @@ const Sound = (function () {
     if (FX.note) drawNote(c, G, now);
     var sockOn = S.sock.hung || (S.star && e >= 2900);
     if (sockOn) {
-      var sp2 = P(S.sock.x, S.sock.y), sh = 0.13 * T, alpha = 1, rotS = 0, sx = 1, sy = 1, dy = 0;
-      if (!S.star) alpha = 0.35;
-      if (S.star && e >= 2900 && e < 3400 && !S.sock.hung) dy = -0.06 * T * (1 - bounce((e - 2900) / 500));
-      if (S.star && e >= 3400 && e < 4600 && !FX.sockSwing && !RM) rotS = 0.18 * Math.exp(-3 * (e - 3400) / 1000) * Math.sin(TAU * (e - 3400) / 900);
-      if (FX.sockSwing && !RM) { var st2 = now - FX.sockSwing.at; if (st2 < FX.sockSwing.dur) rotS = FX.sockSwing.amp * Math.exp(-3 * st2 / 1000) * Math.sin(TAU * st2 / 900); }
-      var spark = 0;
-      if (FX.sockBulge) { var bt = (now - FX.sockBulge) / 300; if (bt < 1 && !RM) { sx = 1 + 0.18 * Math.sin(Math.PI * bt); sy = 1 - 0.06 * Math.sin(Math.PI * bt); } var sk2 = (now - FX.sockBulge) / 600; if (sk2 < 1) spark = 1 - sk2; }
+      var o = { alpha: S.star ? 1 : 0.35, rot: 0, sx: 1, sy: 1, dy: 0, spark: 0, now: now };
+      if (S.star && e >= 2900 && e < 3400 && !S.sock.hung) o.dy = -0.15 * T * (1 - bounce((e - 2900) / 500));   // 툭 떨어져 걸림
+      if (S.star && e >= 3400 && e < 4900 && !FX.sockSwing && !RM) o.rot = 0.22 * Math.exp(-2.5 * (e - 3400) / 1000) * Math.sin(TAU * (e - 3400) / 900);
+      if (FX.sockSwing && !RM) { var st2 = now - FX.sockSwing.at; if (st2 < FX.sockSwing.dur) o.rot = FX.sockSwing.amp * Math.exp(-3 * st2 / 1000) * Math.sin(TAU * st2 / 900); }
+      if (FX.sockBulge) { var bt = (now - FX.sockBulge) / 300; if (bt < 1 && !RM) { o.sx = 1 + 0.18 * Math.sin(Math.PI * bt); o.sy = 1 - 0.06 * Math.sin(Math.PI * bt); } var sk2 = (now - FX.sockBulge) / 600; if (sk2 < 1) o.spark = 1 - sk2; }
       var dragging = PT && PT.drag && PT.drag.what === 'sock';
-      if (dragging) sp2 = { x: PT.x - PT.drag.dx, y: PT.y - PT.drag.dy };
-      c.save(); c.translate(sp2.x, sp2.y + dy); c.scale(sx, sy);
-      Art.drawSock(c, S.sock.pattern, 0, 0, sh, { filled: S.sock.filled, rot: rotS, alpha: alpha, sparkle: spark });
-      c.restore();
-      if (!dragging && S.star) drawMyTag(c, G, false, sp2, sh, now);
+      if (dragging) o.hang = { x: PT.x - PT.drag.dx, y: PT.y - PT.drag.dy };
+      drawHungSock(c, G, o);
+      if (!dragging && S.star) drawMyTag(c, G, false, sockCuff(G), SOCK_H * T, now);
+      if (S.star && S.phase === 'lit' && !S.sock.filled && !OV && !dragging && !FX.note && !sockHintDone && litE(now) > 3600) drawFinger(c, G, now);
     }
     var seat = P(STAR.x, STAR.y), ss = STAR.s * T, dragStar = PT && PT.drag && PT.drag.what === 'star';
     if (S.star && !dragStar) {
@@ -2481,9 +2494,49 @@ const Sound = (function () {
       } else Art.drawStar(c, seat.x, seat.y, ss, { ghost: true, pulse: hint });
     }
   }
+  // 가지에 걸린 양말: 가지 위 금색 고리 → 짧은 끈 → 커프. 흔들림 축 = 가지 고리. 소원이 들면 금빛 테가 은은히(1.5초 펄스)
+  function drawHungSock(c, G, o) {
+    var T = G.T, sh = SOCK_H * T, hang = o.hang || { x: G.cx + S.sock.x * T, y: G.y0 + S.sock.y * T }, str = SOCK_STR * T;
+    var filled = !!(S.sock.filled && (o.card || S.wish));
+    c.save(); c.globalAlpha *= o.alpha == null ? 1 : o.alpha;
+    c.translate(hang.x, hang.y + (o.dy || 0)); if (o.rot) c.rotate(o.rot);
+    c.strokeStyle = '#22263a'; c.lineWidth = Math.max(2.6, T * 0.007); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, str); c.stroke();
+    c.strokeStyle = '#d9b45a'; c.lineWidth = Math.max(1.4, T * 0.0035);
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, str); c.stroke();
+    c.translate(0, str); c.scale(o.sx || 1, o.sy || 1);
+    if (filled) {
+      var pulse = o.card || RM ? 0.8 : 0.55 + 0.45 * (0.5 + 0.5 * Math.sin((o.now || 0) / 1500 * TAU));
+      c.save(); c.shadowColor = 'rgba(255,214,110,' + pulse.toFixed(3) + ')'; c.shadowBlur = Math.max(10, 0.035 * T) * (o.card ? 1 : (L.dpr || 1));
+      Art.drawSock(c, S.sock.pattern, 0, 0, sh, { filled: true }); c.restore();
+    }
+    Art.drawSock(c, S.sock.pattern, 0, 0, sh, { filled: filled, sparkle: o.spark || 0 });
+    c.restore();
+    // 가지 고리(끈 매듭)
+    c.save(); c.globalAlpha *= o.alpha == null ? 1 : o.alpha;
+    c.beginPath(); c.arc(hang.x, hang.y + (o.dy || 0), Math.max(3, T * 0.008), 0, TAU); c.fillStyle = '#d9b45a'; c.fill(); c.strokeStyle = '#22263a'; c.lineWidth = Math.max(1.5, T * 0.003); c.stroke();
+    c.restore();
+  }
+  // 첫 1회: 양말을 눌러 보라는 손가락(소원 쪽지를 한 번 열면 다시 안 나옴)
+  var sockHintDone = LS.get('xmas-tree-sockhint') === '1';
+  function drawFinger(c, G, now) {
+    var b = Art.sockBox(G.cx + S.sock.x * G.T, G.y0 + (S.sock.y + SOCK_STR) * G.T, SOCK_H * G.T);
+    var k = Math.max(26, 0.075 * G.T) / 40, press = RM ? 0 : Math.max(0, Math.sin(now / 700 * TAU)) * 6;
+    var x = b.x + b.w * 0.62 + press * 0.6, y = b.y + b.h * 0.62 + press;
+    if (!RM && Math.sin(now / 700 * TAU) > 0.85) { c.save(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 9 + press * 2, 0, TAU); c.stroke(); c.restore(); }
+    c.save(); c.translate(x, y); c.rotate(-0.45); c.scale(k, k);
+    c.fillStyle = '#fffaf0'; c.strokeStyle = '#22263a'; c.lineWidth = 3; c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(-5, 0); c.quadraticCurveTo(-5, -5, 0, -5); c.quadraticCurveTo(5, -5, 5, 0); c.lineTo(5, 16);
+    c.quadraticCurveTo(12, 12, 15, 17); c.quadraticCurveTo(21, 15, 22, 21); c.quadraticCurveTo(28, 20, 28, 27);
+    c.lineTo(28, 36); c.quadraticCurveTo(28, 48, 14, 48); c.lineTo(4, 48); c.quadraticCurveTo(-6, 48, -10, 38); c.lineTo(-16, 26);
+    c.quadraticCurveTo(-18, 20, -12, 19); c.quadraticCurveTo(-8, 19, -5, 24); c.closePath();
+    c.fill(); c.stroke();
+    c.restore();
+  }
   function drawNote(c, G, now) {
     var n = FX.note, t = now - n.at, T = G.T;
-    var mid = { x: G.cx, y: G.y0 + 0.45 * T }, sk = { x: G.cx + S.sock.x * T, y: G.y0 + S.sock.y * T };
+    var mid = { x: G.cx, y: G.y0 + 0.45 * T }, sk = sockCuff(G);
     var w = 0.30 * T, h = 0.18 * T, x = mid.x, y = mid.y, ang = 0;
     if (RM) { if (t < 300) { c.save(); c.globalAlpha = 1 - t / 300; c.fillStyle = '#f3ebd8'; c.fillRect(x - w / 2, y - h / 2, w, h); c.restore(); } return; }
     if (t < 300) h = lerp(0.18, 0.03, easeOut(t / 300)) * T;
@@ -2504,7 +2557,7 @@ const Sound = (function () {
     if (t >= 700 && n.stage < 1) { n.stage = 1; Sound.play('wishIn'); }
     if (t >= 800 && n.stage < 2) {
       n.stage = 2; S.sock.filled = true; FX.sockBulge = now; FX.sockSwing = { at: now, amp: 0.2, dur: 1000 }; FX.tagAt = now + 200;
-      var sk = toScreen(S.sock.x, S.sock.y); for (var i = 0; i < 10; i++) FX.sparks.push({ x: sk.x + (Math.random() - 0.5) * 0.05 * L.T, y: sk.y, vx: (Math.random() - 0.5) * 0.04 * L.T, vy: -0.10 * L.T * (0.6 + Math.random() * 0.4), at: now, dur: 600, color: '#ffe7a3' });
+      var sk = toScreen(S.sock.x, S.sock.y + SOCK_STR); for (var i = 0; i < 10; i++) FX.sparks.push({ x: sk.x + (Math.random() - 0.5) * 0.05 * L.T, y: sk.y, vx: (Math.random() - 0.5) * 0.04 * L.T, vy: -0.10 * L.T * (0.6 + Math.random() * 0.4), at: now, dur: 600, color: '#ffe7a3' });
       swioPose('hop', 600); Sound.play('hop'); live('양말에 소원을 넣었어요'); updateTop();
     }
     if (t >= 1250) FX.note = null;
@@ -2637,6 +2690,25 @@ const Sound = (function () {
   /* ---------- 버튼·키보드 ---------- */
   bGift.addEventListener('click', function () { Sound.unlock(); openGift(); });
   bUndo.addEventListener('click', function () { Sound.unlock(); if (!OV && view === 'mine' && !FX.note && !FX.gift) undo(); });
+  var resetFrom = null;
+  function openReset() {
+    if (view !== 'mine' || FX.note || (OV && OV !== 'card')) return false;
+    resetFrom = OV; if (OV === 'card') cardOv.hidden = true;
+    OV = 'reset'; $('resetOv').hidden = false; Sound.play('uiTap');
+    setTimeout(function () { try { $('rNo').focus({ preventScroll: true }); } catch (e) {} }, 30);
+    return true;
+  }
+  function closeReset(back) { $('resetOv').hidden = true; OV = null; if (back && resetFrom === 'card') { OV = 'card'; cardOv.hidden = false; sizeCard(); } resetFrom = null; }
+  function doReset() {
+    closeReset(false); closeCard();
+    FX.flyers = []; FX.sparks = []; FX.sockSwing = null; FX.sockBulge = null; FX.swio = null;
+    resetTree(S.treeColor);
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    Sound.play('remove'); live('트리를 비웠어요');
+  }
+  $('bReset').addEventListener('click', function () { Sound.unlock(); openReset(); });
+  $('rNo').addEventListener('click', function () { Sound.unlock(); closeReset(true); });
+  $('rGo').addEventListener('click', function () { Sound.unlock(); doReset(); });
   bSnd.addEventListener('click', function () { Sound.unlock(); Sound.toggleMuted(); if (!Sound.isMuted()) Sound.play('uiTap'); updateTop(); });
   bDone.addEventListener('click', function () { Sound.unlock(); openCard(); });
   document.addEventListener('keydown', function (e) {
@@ -2645,7 +2717,7 @@ const Sound = (function () {
     if (tag === 'INPUT' || tag === 'TEXTAREA') { if (e.key === 'Escape') { e.preventDefault(); if (!hanging) closeWish(); } return; }
     var k = e.key;
     if (k === 'Escape') {
-      if (OV === 'tag') closeTag(); else if (OV === 'wish') { if (!hanging) closeWish(); } else if (OV === 'again') $('aNo').click(); else if (OV === 'card') closeCard(); else if (view === 'all') exitAll();
+      if (OV === 'reset') closeReset(true); else if (OV === 'tag') closeTag(); else if (OV === 'wish') { if (!hanging) closeWish(); } else if (OV === 'again') $('aNo').click(); else if (OV === 'card') closeCard(); else if (view === 'all') exitAll();
       return;
     }
     if (e.ctrlKey || e.metaKey) { if (k === 'z' || k === 'Z') { e.preventDefault(); if (!OV && view === 'mine' && !FX.note && !FX.gift) undo(); } return; }
@@ -2659,6 +2731,7 @@ const Sound = (function () {
     if (FX.gift) { if (giftT() < 1900) FX.gift.at = performance.now() - 1900; return; }
     if (S.phase === 'lighting') { skipLightUp(); return; }
     if (k === 'z' || k === 'Z') { undo(); return; }
+    if (k === 'r' || k === 'R') { openReset(); return; }
     if (k >= '1' && k <= '6') { S.firstDrag = true; autoPlace(BASIC[+k - 1]); drawCells(); return; }
     if (k === '7') { cellTap('special'); return; }
     if (k === 's' || k === 'S' || (k === 'Enter' && tag !== 'BUTTON' && tag !== 'A')) { if (S.star) removeStar(); else putStar(); return; }
@@ -2681,15 +2754,15 @@ const Sound = (function () {
         card: { ready: CARD.ready, w: CARD.canvas ? CARD.canvas.width : 0, h: CARD.canvas ? CARD.canvas.height : 0, size: CARD.blob ? CARD.blob.size : 0 } };
     },
     toScreen: toScreen, allSlot: function (i) { var s = slotOf(i), b = Art.sockBox(s.x, s.y, allSockH()); return { x: b.x + b.w / 2, y: s.y + b.h * 0.45 }; },
-    sockScreen: function () { var b = sockHitBox(L.T, toScreen(S.sock.x, S.sock.y)); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; },
+    sockScreen: function () { var b = sockHitBox(L.T, toScreen(S.sock.x, S.sock.y + SOCK_STR)); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; },
     inTree: inTree, ornS: function (sp) { return ornS(!!sp, L.T); },
     place: function (kind, x, y) { if (SPECIAL.indexOf(kind) >= 0 && S.specials.indexOf(kind) < 0) S.specials.push(kind); return placeItem(kind, x, y); },
     putStar: putStar, removeStar: removeStar, skipLightUp: skipLightUp, openWish: openWish, undo: undo, openGift: openGift,
     setWish: function (t) { wText.value = t; onText(); }, setName: function (t) { wName.value = t; onName(); },
-    hang: function (isPub) { setPub(!!isPub); return hang(!!isPub); },
+    hang: function () { return hang(); },
     card: function () { return openCard().then(function () { return { w: CARD.canvas ? CARD.canvas.width : 0, h: CARD.canvas ? CARD.canvas.height : 0, size: CARD.blob ? CARD.blob.size : 0 }; }); },
     cardDataURL: function () { return CARD.canvas ? CARD.canvas.toDataURL('image/png') : null; },
-    enterAll: enterAll, exitAll: exitAll, report: report, check: checkWish, reset: resetTree,
+    enterAll: enterAll, exitAll: exitAll, openReset: openReset, doReset: doReset, report: report, check: checkWish, reset: resetTree,
     setDate: function (d) { dateOverride = d; },
     mockServer: function (arg) {
       var base = { hang_wish: { status: 'ok', id: 1001 }, list_wishes: mockList(45), report_wish: { status: 'ok', hidden: false } };
