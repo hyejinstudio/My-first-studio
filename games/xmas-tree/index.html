@@ -222,7 +222,7 @@
       <div class="chips" id="chips"></div>
       <label class="namerow"><input id="wName" type="text" autocomplete="off" enterkeyhint="next" placeholder="이름(안 써도 돼요)" aria-label="이름"><span>의 소원</span></label>
       <p class="small">이름은 내 카드에만 들어가요</p>
-      <div class="ta"><textarea id="wText" rows="2" placeholder="소원을 적어 주세요" aria-label="소원" enterkeyhint="done"></textarea><span class="cnt" id="wCnt">0/40</span></div>
+      <div class="ta"><textarea id="wText" rows="2" placeholder="소원을 적어 주세요" aria-label="소원" enterkeyhint="done"></textarea><span class="cnt" id="wCnt">0/80</span></div>
       <p class="err" id="wErr" role="alert"></p>
       <div class="pubnote" id="wPubNote"><p>소원은 모두의 트리에 이름 없이 걸려요. 연락처는 쓰지 마세요.</p><p class="small">운영자는 관리를 위해 닉네임을 볼 수 있어요.</p></div>
       <p class="note" id="wClosed" hidden>모두의 트리 걸기는 끝났어요. 소원은 내 트리에만 걸려요.</p>
@@ -1664,9 +1664,10 @@ const Sound = (function () {
     if (BAD_WORDS.test(w)) return 'word';
     return null;
   }
-  function checkWish(text) { var c = cleanWish(text); if (!c) return 'empty'; if (Array.from(c).length > 40) return 'long'; return wishProblem(c); }
+  var WISH_MAX = 80;   // 2026-12-24 혜진님 「소원글자수제한 좀 늘려줘」 40 → 80 (서버 SQL v15)
+  function checkWish(text) { var c = cleanWish(text); if (!c) return 'empty'; if (Array.from(c).length > WISH_MAX) return 'long'; return wishProblem(c); }
   var MSG = {
-    empty: '소원을 한 글자 이상 적어 주세요.', long: '소원은 40자까지 걸 수 있어요.', contact: '전화번호·이메일·주소(링크)는 걸 수 없어요.',
+    empty: '소원을 한 글자 이상 적어 주세요.', long: '소원은 80자까지 걸 수 있어요.', long40: '모두의 트리에는 아직 40자까지만 걸 수 있어요.', contact: '전화번호·이메일·주소(링크)는 걸 수 없어요.',
     word: '쓸 수 없는 말이 들어 있어요. 고쳐서 다시 걸어 주세요.', too_fast: '조금 천천히요. 잠시 뒤에 다시 걸어 주세요.',
     limit: '오늘은 모두의 트리에 3개까지 걸 수 있어요.', busy: '지금 사람이 많아요. 잠시 뒤에 다시 해 주세요.',
     closed: '모두의 트리 걸기는 끝났어요.', soon: '모두의 트리는 준비 중이에요.'
@@ -2051,9 +2052,9 @@ const Sound = (function () {
   function onText() {
     if (composing) return;
     var a = Array.from(wText.value);
-    if (a.length > 40) { wText.value = a.slice(0, 40).join(''); }
+    if (a.length > WISH_MAX) { wText.value = a.slice(0, WISH_MAX).join(''); }
     var n = Array.from(wText.value).length;
-    $('wCnt').textContent = n + '/40'; $('wCnt').classList.toggle('full', n >= 40);
+    $('wCnt').textContent = n + '/' + WISH_MAX; $('wCnt').classList.toggle('full', n >= WISH_MAX);
     wIn.classList.toggle('dim', !cleanWish(wText.value));
   }
   function onName() { if (composing) return; var a = Array.from(wName.value); if (a.length > 10) wName.value = a.slice(0, 10).join(''); }
@@ -2116,6 +2117,9 @@ const Sound = (function () {
       hanging = false; wIn.textContent = '쏙 넣기'; wIn.disabled = false;
       var st = r && r.status;
       if (st === 'ok') { S.publicId = +r.id || null; S.justHung = true; insertWish(text, name); return 'ok'; }
+      if (st === 'bad_wish' && r.reason === 'long' && Array.from(text).length > 40) {   // 서버가 아직 40자(SQL v15 전) → 내 트리에만
+        insertWish(text, name); toast('모두의 트리에는 못 걸었어요 — ' + MSG.long40, 4000); return 'long40';
+      }
       if (st === 'bad_wish') { wErr.textContent = MSG[r.reason] || MSG.word; try { wText.focus(); } catch (e) {} return 'bad_wish:' + r.reason; }
       var key = st === 'notfound' ? 'soon' : (st === 'too_fast' || st === 'limit' || st === 'closed') ? st : 'busy';
       if (st === 'closed') S.closed = true;
@@ -2140,7 +2144,7 @@ const Sound = (function () {
   function tagFont() { return FONT; }
   function tagBox(c, text, s, maxW, title) {
     c.save(); c.font = '700 ' + s + 'px ' + tagFont();
-    var lines = Art.wrapText(c, text, maxW, 3).lines, wid = 0;
+    var lines = Art.wrapText(c, text, maxW, TAG_LINES).lines, wid = 0;
     lines.forEach(function (l) { wid = Math.max(wid, c.measureText(l).width); });
     var tsz = Math.round(s * 0.72), tw = 0;
     if (title) { c.font = '700 ' + tsz + 'px ' + tagFont(); tw = c.measureText(title).width; }
@@ -2180,28 +2184,49 @@ const Sound = (function () {
       tryAt(sb.x - 0.01 * T - bx.w / 2, hy, { x: sb.x + sb.w * 0.12, y: sockPx.y + sh * 0.3 }, 0.04 * T);
       tryAt(sb.x + sb.w + 0.01 * T + bx.w / 2, hy, { x: sb.x + sb.w * 0.8, y: sockPx.y + sh * 0.3 }, 0.04 * T);
     }
-    if (!best) best = { x: clamp(scx, minX + bx.w / 2, maxX - bx.w / 2), y: bot + 0.03 * T, ov: -1, tie: { x: scx, y: bot - 4 } };
+    if (!best) best = { x: clamp(scx, minX + bx.w / 2, maxX - bx.w / 2), y: clamp(bot + 0.03 * T, minY - bx.top, maxY - bx.top - bx.h), ov: -1, tie: { x: scx, y: bot - 4 } };
     return best;
   }
 
   /* ---------- 완성 카드 ---------- */
   var cardOv = $('cardOv'), CARD = { url: null, file: null, blob: null, ready: false, canvas: null, tag: null };
+  // 80자 꼬리표: 최대 4줄. 넘치면 폭을 먼저 넓히고(화면 0.42T → 0.55T → 장면 폭−40) 그다음 글자를 단계적으로 줄인다
+  // (카드 36 → 30 → 26px, 화면 기본 → ×0.9 → ×0.8, 최소 10px). 그래도 넘치면 마지막 줄 말줄임.
+  var TAG_LINES = 4;
+  function fitTag(c, G, card, text) {
+    var T = G.T, sizes = card ? [36, 30, 26] : [0, 0.9, 0.8].map(function (k, i) { var b = Math.max(12, 0.03 * T); return i ? Math.max(10, b * k) : b; });
+    var widths = card ? [560, 640] : [0.42 * T, 0.55 * T, Math.max(0.55 * T, Math.min(0.8 * T, (L.sR - L.sL) - 40))];
+    var out = [];
+    for (var i = 0; i < sizes.length; i++) for (var j = 0; j < widths.length; j++) {
+      c.save(); c.font = '700 ' + sizes[i] + 'px ' + tagFont(); var n = Art.wrapText(c, text, widths[j], 0).lines.length; c.restore();
+      if (n <= TAG_LINES) out.push({ s: sizes[i], maxW: widths[j] });
+    }
+    if (!out.length) out.push({ s: sizes[sizes.length - 1], maxW: widths[widths.length - 1] });
+    return out;   // 선호 순서(큰 글자·좁은 폭 먼저)
+  }
+  // 4줄에 들어가는 크기 중 양말 아래·옆 자리에 실제로 들어가는 첫 것 → 없으면 가장 작은 것
+  function fitAndPlace(c, G, card, sockPx, sh, title) {
+    var list = fitTag(c, G, card, S.wish.text), pos = null, f = null;
+    for (var i = 0; i < list.length; i++) { f = list[i]; pos = placeTag(c, G, card, sockPx, sh, f.s, f.maxW, title); if (pos.ov >= 0) break; }
+    pos.s = f.s; pos.maxW = f.maxW; return pos;
+  }
   function drawMyTag(c, G, card, sockPx, sh, now) {
     if (!(S.wish && S.sock.filled)) return null;
-    var T = G.T, s = card ? 36 : Math.max(12, 0.03 * T), maxW = card ? 560 : 0.42 * T;
+    var T = G.T;
     var title = S.wish.name ? S.wish.name + '의 소원' : '';   // 이름을 적었을 때만(내 카드 전용)
     var pos;
-    if (card) pos = placeTag(c, G, true, sockPx, sh, s, maxW, title);
+    if (card) pos = fitAndPlace(c, G, true, sockPx, sh, title);
     else {
       var key = [L.W, L.H, T, S.sock.x, S.sock.y, S.wish.text, title, S.items.map(function (i) { return i.x + ',' + i.y; }).join(';')].join('|');
-      if (TAGC.key !== key) { TAGC.key = key; TAGC.pos = placeTag(c, G, false, sockPx, sh, s, maxW, title); }
+      if (TAGC.key !== key) { TAGC.key = key; TAGC.pos = fitAndPlace(c, G, false, sockPx, sh, title); }
       pos = TAGC.pos;
     }
+    var s = pos.s, maxW = pos.maxW;
     var sy = card ? 1 : clamp((now - FX.tagAt) / 250, 0, 1);
     if (sy <= 0) return pos;
     c.save();
     if (sy < 1) { c.translate(0, pos.y); c.scale(1, easeOut(sy)); c.translate(0, -pos.y); }
-    Art.drawWishTag(c, S.wish.text, pos.x, pos.y, s, { maxW: maxW, maxLines: 3, title: title || undefined, font: tagFont(), tieTo: pos.tie || { x: sockPx.x, y: sockPx.y } });
+    Art.drawWishTag(c, S.wish.text, pos.x, pos.y, s, { maxW: maxW, maxLines: TAG_LINES, title: title || undefined, font: tagFont(), tieTo: pos.tie || { x: sockPx.x, y: sockPx.y } });
     c.restore();
     return pos;
   }
@@ -2328,7 +2353,7 @@ const Sound = (function () {
       var st = r && r.status;
       if (st === 'ok') {
         var items = (Array.isArray(r.items) ? r.items : []).filter(function (x) { return x && typeof x.wish === 'string'; })
-          .map(function (x) { return { id: +x.id, at: x.at, wish: Array.from(String(x.wish)).slice(0, 40).join(''), sock: clamp(x.sock | 0, 0, 2) }; });   // nick은 버린다
+          .map(function (x) { return { id: +x.id, at: x.at, wish: Array.from(String(x.wish)).slice(0, WISH_MAX).join(''), sock: clamp(x.sock | 0, 0, 2) }; });   // nick은 버린다
         ALL.items = append ? ALL.items.concat(items) : items;
         ALL.total = Math.max(+r.total || 0, ALL.items.length); ALL.more = items.length >= 60;
         if (r.open === false) S.closed = true;
@@ -2464,6 +2489,7 @@ const Sound = (function () {
     });
     Art.drawTreeLights(c, pts, 1, { r: 0.012 * T, time: now / 1000, pop: !RM });
     if (FX.note) drawNote(c, G, now);
+    FX.tagDraw = false;
     var sockOn = S.sock.hung || (S.star && e >= 2900);
     if (sockOn) {
       var o = { alpha: S.star ? 1 : 0.35, rot: 0, sx: 1, sy: 1, dy: 0, spark: 0, now: now };
@@ -2474,7 +2500,7 @@ const Sound = (function () {
       var dragging = PT && PT.drag && PT.drag.what === 'sock';
       if (dragging) o.hang = { x: PT.x - PT.drag.dx, y: PT.y - PT.drag.dy };
       drawHungSock(c, G, o);
-      if (!dragging && S.star) drawMyTag(c, G, false, sockCuff(G), SOCK_H * T, now);
+      FX.tagDraw = !dragging && S.star;   // 꼬리표는 눈 위에(글이 가리지 않게) drawScene에서
       if (S.star && S.phase === 'lit' && !S.sock.filled && !OV && !dragging && !FX.note && !sockHintDone && litE(now) > 3600) drawFinger(c, G, now);
     }
     var seat = P(STAR.x, STAR.y), ss = STAR.s * T, dragStar = PT && PT.drag && PT.drag.what === 'star';
@@ -2630,6 +2656,7 @@ const Sound = (function () {
     });
     if (S.star) { var n = RM ? 120 : clamp((e - 2500) / 1500, 0, 1) * 120; if (n > 0) Art.drawSnow(c, L.W, L.H, RM ? 0 : now / 1000, 11, { count: Math.round(n) }); }
     else { var u = now - S.unlitAt; if (u < 200) { c.save(); c.globalAlpha = 1 - u / 200; Art.drawSnow(c, L.W, L.H, now / 1000, 11, { count: 120 }); c.restore(); } }
+    if (FX.tagDraw) drawMyTag(c, { cx: L.cx, y0: L.y0, T: L.T }, false, sockCuff({ cx: L.cx, y0: L.y0, T: L.T }), SOCK_H * L.T, now);
     if (FX.gift) drawGiftFx(c, now);
   }
   function drawAll(now) {
@@ -2761,6 +2788,7 @@ const Sound = (function () {
     hang: function () { return hang(); },
     card: function () { return openCard().then(function () { return { w: CARD.canvas ? CARD.canvas.width : 0, h: CARD.canvas ? CARD.canvas.height : 0, size: CARD.blob ? CARD.blob.size : 0 }; }); },
     cardDataURL: function () { return CARD.canvas ? CARD.canvas.toDataURL('image/png') : null; },
+    tagFit: function (card) { if (!S.wish) return null; var f = card ? CARD.tag : TAGC.pos; if (!f) return null; ctx.save(); ctx.font = '700 ' + f.s + 'px ' + tagFont(); var w = Art.wrapText(ctx, S.wish.text, f.maxW, TAG_LINES); ctx.restore(); return { s: f.s, maxW: f.maxW, lines: w.lines.length, cut: w.cut }; },
     enterAll: enterAll, exitAll: exitAll, openReset: openReset, doReset: doReset, report: report, check: checkWish, reset: resetTree,
     setDate: function (d) { dateOverride = d; },
     mockServer: function (arg) {
