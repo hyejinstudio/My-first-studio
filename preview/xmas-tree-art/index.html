@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>쉬오의 연말 트리 그림 · 쉬엄쉬엄 오락실 디자인실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fbf1e1; --on-bg:#2a2730; --on-bg-2:#5b4636; --ink:#22263a; --paper:#fff; --muted:#4d5468; --shadow:#22263a; --night:#122038; --sun:#f7c548; --sky:#3f9bd6; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1a2e; --on-bg:#eef2f8; --on-bg-2:#b7c6dc; --paper:#f3efe6; --muted:#4a5064; --shadow:rgba(0,0,0,.6); color-scheme:dark; } }
+  * { box-sizing:border-box; }
+  html { overflow-x:hidden; }
+  body { margin:0; background:var(--bg); color:var(--on-bg); font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif; word-break:keep-all; overflow-wrap:break-word; padding:24px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left)); }
+  main { max-width:1120px; margin:0 auto; }
+  .kicker { margin:0 0 4px; font:400 15px "Jua",sans-serif; color:var(--on-bg-2); }
+  h1 { margin:0 0 8px; font:400 min(34px,7.4vw)/1.2 "Jua",sans-serif; text-wrap:balance; }
+  .lead { margin:0 0 20px; line-height:1.6; max-width:62em; }
+  .card { background:var(--paper); color:var(--ink); border:3px solid var(--ink); border-radius:20px; padding:18px; box-shadow:5px 6px 0 var(--shadow); margin-bottom:26px; min-width:0; }
+  .card h2 { margin:0 0 6px; font:400 min(24px,6vw)/1.25 "Jua",sans-serif; text-wrap:balance; }
+  .card h3 { margin:14px 0 6px; font:400 18px "Jua",sans-serif; text-wrap:balance; }
+  .note { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.6; }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; }
+  figure { margin:0; min-width:0; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.45; text-wrap:balance; }
+  canvas { display:block; max-width:100%; height:auto; border-radius:14px; background:var(--night); }
+  .night { background:var(--night); border-radius:14px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(128px, 1fr)); }
+  .tile { border:2px solid #d9d3c6; border-radius:14px; padding:8px; background:#fbf8f1; min-width:0; }
+  .tile b { display:block; font:400 16px "Jua",sans-serif; margin-bottom:6px; }
+  .tile canvas { width:100%; }
+  .btn { min-height:44px; min-width:44px; padding:0 18px; border:3px solid var(--ink); border-radius:999px; background:var(--sun); color:var(--ink); font:400 17px "Jua",sans-serif; box-shadow:2px 3px 0 var(--shadow); cursor:pointer; text-wrap:balance; }
+  .btn:active { transform:translate(2px,3px); box-shadow:0 0 0 var(--shadow); }
+  .btn:focus-visible { outline:4px solid var(--sky); outline-offset:3px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid #e3ddd0; vertical-align:middle; }
+  .sw { display:inline-block; width:30px; height:22px; border:2px solid var(--ink); border-radius:6px; vertical-align:middle; }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:#22263a; background:#f1ece2; padding:1px 4px; border-radius:4px; overflow-wrap:anywhere; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#1b2338; color:#eef2f8; padding:14px; border-radius:12px; font-size:13px; line-height:1.55; }
+  pre code { background:none; color:inherit; padding:0; }
+  ul.memo { margin:0; padding-left:20px; line-height:1.7; font-size:15px; }
+  .wide { width:100%; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">디자인실 시안 · 개발진 전달용 그림 코드</p>
+  <h1>쉬오의 연말 트리 — 그림 모음</h1>
+  <p class="lead">게임 화면과 저장 카드를 같은 함수로 그리는 <code>art.js</code>(전역 <code>SwioTreeArt</code>)의 견본입니다. 아래 그림은 모두 이 페이지에서 그 함수를 불러 실제로 그린 것입니다. 게임은 항상 밤 배경이라 그림 칸도 밤색입니다.</p>
+
+  <section class="card" id="s1">
+    <h2>① 꾸미기 전 빈 트리 — 2색</h2>
+    <p class="note">초록 / 눈 덮인 흰 초록(다시 꾸미기에서 고름). 꼭대기 점선 별 = 별 자리. 흐린 금색 선은 개발진 명세의 판정 삼각형(이 견본에서만 겹쳐 보임) — 그림 윤곽과 맞습니다.</p>
+    <div class="row">
+      <figure><canvas id="c-empty-green" data-w="300" data-h="380"></canvas><figcaption>green · 판정선 표시</figcaption></figure>
+      <figure><canvas id="c-empty-snowy" data-w="300" data-h="380"></canvas><figcaption>snowy</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2>② 장식이 걸린 트리 — 점등 전 / 후</h2>
+    <p class="note">장식 14종 + 별 + 양말. 점등 뒤 전구는 번쩍이지 않고 약 5.7초 주기로 밝기만 은은하게 바뀝니다(움직임 줄이기 설정이면 멈춤).</p>
+    <div class="row">
+      <figure><canvas id="c-off" data-w="420" data-h="520"></canvas><figcaption>점등 전 (별 자리 점선)</figcaption></figure>
+      <figure><canvas id="c-on" data-w="420" data-h="520"></canvas><figcaption>점등 후 (빈 양말이 걸림)</figcaption></figure>
+    </div>
+    <p style="margin:12px 0 0"><button class="btn" id="replay" type="button">점등 다시 보기</button></p>
+  </section>
+
+  <section class="card" id="s3">
+    <h2>③ 낱개 견본 — 장식 14종 · 별 · 양말 3종 · 소원 꼬리표 · 선물 상자</h2>
+    <p class="note">각 칸 왼쪽부터 폰 크기(24px = 폰 T≈390의 0.06T) · 1배(48px) · 2배(96px). 점은 기준점(장식 = 고리 위 끝, 양말 = 커프 위 가운데).</p>
+    <h3>기본 장식 6종</h3><div class="grid" id="g-basic"></div>
+    <h3>특별 장식 8종 (선물 상자에서)</h3><div class="grid" id="g-special"></div>
+    <h3>별 · 선물 상자</h3><div class="grid" id="g-star"></div>
+    <h3>양말 3종 (빈 양말 / 소원 넣은 양말)</h3><div class="grid" id="g-sock"></div>
+    <h3>소원 꼬리표</h3>
+    <p class="note">줄바꿈은 띄어쓰기 단위, 최대 3줄, 넘치면 말줄임. 모두의 트리는 익명이라 이름 없이 「누군가의 소원」 제목만.</p>
+    <div class="row"><canvas id="c-tags" class="wide" data-w="760" data-h="330"></canvas></div>
+  </section>
+
+  <section class="card" id="s4">
+    <h2>④ 쉬오 6자세 (산타 모자)</h2>
+    <p class="note">idle 기본 · lookUp 쳐다보기 · clap 박수 · wish 두 손 모으고 눈 감기 · hop 폴짝 · wave 손 흔들기(저장 때 민트 목도리). 입은 열지 않습니다. 아래 줄은 폰 크기(47px).</p>
+    <canvas id="c-poses" class="wide" data-w="900" data-h="250"></canvas>
+  </section>
+
+  <section class="card" id="s5">
+    <h2>⑤ 완성 카드 1080×1350 (축소 미리보기)</h2>
+    <p class="note"><code>drawCard(ctx, state)</code>로 실제 크기 캔버스에 그린 것을 줄여 보여 줍니다. 머리글은 Jua(게임과 같이 불러온 뒤 그림), 나머지 글은 시스템 글꼴.</p>
+    <div class="row">
+      <figure style="width:min(432px,100%)"><canvas id="c-card" width="1080" height="1350" style="width:100%"></canvas><figcaption>소원 있음 · 줄무늬 양말 · Merry Christmas</figcaption></figure>
+      <figure style="width:min(432px,100%)"><canvas id="c-card2" width="1080" height="1350" style="width:100%"></canvas><figcaption>소원 생략 · 눈 덮인 트리 · Happy New Year 2027</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <h2>⑥ 팔레트</h2>
+    <table id="pal"><thead><tr><th>색</th><th>값</th><th>쓰임</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section class="card" id="s7">
+    <h2>⑦ 개발진 전달 메모</h2>
+    <ul class="memo">
+      <li><code>art.js</code> 내용을 게임 <code>&lt;script&gt;</code> 안에 그대로 복사(경로·외부 파일 의존 없음). 맨 위 주석에 함수·기준점·크기 표.</li>
+      <li><b>s는 배율이 아니라 픽셀 크기</b>: 장식 = 상자 한 변(0.06T / 특별 0.065T), 별 = 지름(0.13T), 양말 = 높이(0.13T), 꼬리표 = 글자 크기, 쉬오 = 키, 선물 = 상자 한 변(0.28T).</li>
+      <li>판정은 <code>treeShape()</code>가 돌려주는 값 그대로(명세 표와 같은 삼각형·별 자리·전구 24개). <code>drawTree</code>가 같은 값을 써서 그리므로 그림과 판정이 같습니다.</li>
+      <li>흔들림·눌림·볼록 애니메이션은 opts <code>rot</code>(기준점 축)·<code>scale</code>·<code>alpha</code>로. 점등은 <code>drawTreeLights(ctx, shape.lights, t)</code>의 t를 0→1(또는 <code>litCount</code>, 점마다 <code>on</code>).</li>
+      <li>같은 입력 → 같은 그림(Math.random 없음). 눈은 <code>drawSnow</code>의 seed와 t로만 바뀜. 카드는 t=0 고정.</li>
+      <li>그리기 전 <code>document.fonts.load('72px Jua')</code> 대기 — 카드 머리글이 Jua. 꼬리표·바닥 글은 시스템 글꼴.</li>
+    </ul>
+<pre><code>var A = SwioTreeArt;
+var S = A.drawTree(ctx, 'green', cx, y0, 0.72*T, 0.97*T, { lit: litT });   // 그림 + 판정 기하 반환
+items.forEach(function (it) { var p = S.fromT(it.x, it.y);
+  A.drawOrnament(ctx, it.kind, p.x, p.y, 0.06*T, { color: it.color, rot: it.swing, lit: litT }); });
+A.drawTreeLights(ctx, S.lights, litT, { r: 0.012*T, time: now/1000 });
+A.drawSock(ctx, 'stripe', sx, sy, 0.13*T, { filled: true, rot: sockSwing });
+A.drawWishTag(ctx, wish, hx, hy, Math.max(12, 0.03*T), { maxW: 0.42*T, tieTo: { x: sx, y: sy } });
+A.drawStar(ctx, S.star.x, S.star.y, 0.13*T, { lit: true, glow: 0.45 });
+A.drawSwio(ctx, 'clap', swX, S.groundY, swioH, { t: clapPhase });
+// 놓기 판정: S.contains(hookX, hookY), 별 자석: Math.hypot(px-S.star.x, py-S.star.y) &lt; S.star.r
+// 카드: A.drawCard(off.getContext('2d'), { treeColor, items, star:true, sock:{pattern,x,y}, wish:{text}, headline: A.headerFor(new Date()) })</code></pre>
+  </section>
+</main>
+<script src="art.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.SwioTreeArt, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setup(c, w, h) {
+    w = w || +c.dataset.w; h = h || +c.dataset.h;
+    c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); c.style.width = w + 'px';
+    var ctx = c.getContext('2d'); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.__w = w; ctx.__h = h; return ctx;
+  }
+  var ITEMS = [
+    { kind: 'bauble', color: 'gold', x: -0.05, y: 0.19 }, { kind: 'snowflake', x: 0.08, y: 0.25 }, { kind: 'ribbon', x: -0.11, y: 0.30 },
+    { kind: 'moon', x: 0.03, y: 0.37 }, { kind: 'bauble', color: 'cream', x: 0.15, y: 0.43 }, { kind: 'bell', x: -0.16, y: 0.46 },
+    { kind: 'swioBauble', x: -0.03, y: 0.52 }, { kind: 'bauble', color: 'navy', x: 0.19, y: 0.55 }, { kind: 'cane', x: -0.23, y: 0.58 },
+    { kind: 'house', x: 0.10, y: 0.62 }, { kind: 'lights', x: -0.12, y: 0.64 }, { kind: 'owl', x: 0.24, y: 0.69 },
+    { kind: 'bauble', color: 'gold', x: -0.27, y: 0.72 }, { kind: 'plaque2027', x: -0.03, y: 0.71 }, { kind: 'candle', x: 0.15, y: 0.76 },
+    { kind: 'mitten', x: -0.10, y: 0.785 }, { kind: 'goldPinecone', x: 0.27, y: 0.785 }
+  ];
+  var SOCK = { pattern: 'stripe', x: -0.20, y: 0.84 };
+
+  // 한 장면: 하늘 + 트리 + 장식 + 전구 + 양말 + 별 + 쉬오
+  function scene(ctx, o) {
+    var W = ctx.__w, H = ctx.__h, T = Math.min(H * 0.9 / 0.97, W * 0.95 / 0.72 * 0.8), cx = W * 0.45, y0 = (H - 0.97 * T) * 0.5;
+    A.drawSky(ctx, W, H, 4, { halo: { x: cx, y: y0 + 0.5 * T, r: 0.55 * T } });
+    if (o.lit) A.drawSnow(ctx, W, H, o.time || 0, 9, { count: 60 });
+    var S = A.drawTree(ctx, o.color || 'green', cx, y0, 0.72 * T, 0.97 * T, { lit: o.lit || 0 });
+    (o.items || []).forEach(function (it) {
+      var p = S.fromT(it.x, it.y);
+      A.drawOrnament(ctx, it.kind, p.x, p.y, (A.KINDS.special.indexOf(it.kind) >= 0 ? 0.065 : 0.06) * T, { color: it.color, lit: o.lit || 0, rot: it.rot || 0 });
+    });
+    A.drawTreeLights(ctx, S.lights, o.lit || 0, { r: 0.012 * T, time: o.time || 0 });
+    if (o.sock) { var sp = S.fromT(SOCK.x, SOCK.y); A.drawSock(ctx, SOCK.pattern, sp.x, sp.y, 0.13 * T, { filled: false }); }
+    if (o.lit) A.drawStar(ctx, S.star.x, S.star.y, 0.13 * T, { lit: o.lit, glow: 0.45 });
+    else A.drawStar(ctx, S.star.x, S.star.y, 0.13 * T, { ghost: true, pulse: o.items ? 0.8 : 0.2 });
+    if (o.guide) {
+      ctx.save(); ctx.strokeStyle = 'rgba(247,197,72,.75)'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+      S.tiers.forEach(function (t) { ctx.beginPath(); ctx.moveTo(t.apex.x, t.apex.y); ctx.lineTo(t.right.x, t.right.y); ctx.lineTo(t.left.x, t.left.y); ctx.closePath(); ctx.stroke(); });
+      ctx.beginPath(); ctx.arc(S.star.x, S.star.y, S.star.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    var sw = Math.max(40, Math.min(W * 0.13, H * 0.12) * 1.2);
+    A.drawSwio(ctx, o.pose || 'idle', Math.min(cx + 0.36 * T + sw * 0.6, W - sw * 0.7), S.groundY, sw, { t: 0 });
+    return S;
+  }
+
+  function drawAll(time) {
+    scene(setup(document.getElementById('c-empty-green')), { guide: true });
+    scene(setup(document.getElementById('c-empty-snowy')), { color: 'snowy' });
+    scene(setup(document.getElementById('c-off')), { items: ITEMS, pose: 'lookUp' });
+    scene(setup(document.getElementById('c-on')), { items: ITEMS, lit: 1, sock: true, pose: 'clap', time: time || 0 });
+  }
+
+  // ③ 낱개 견본
+  function tile(host, label, draw, hgt) {
+    var d = document.createElement('div'); d.className = 'tile';
+    var b = document.createElement('b'); b.textContent = label; d.appendChild(b);
+    var c = document.createElement('canvas'); d.appendChild(c); host.appendChild(d);
+    var ctx = setup(c, 180, hgt || 120); A.drawSky(ctx, 180, hgt || 120, 2, { stars: 0 }); draw(ctx); return d;
+  }
+  function dot(ctx, x, y) { ctx.save(); ctx.fillStyle = '#f7c548'; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  function ornTile(host, kind, color) {
+    tile(host, A.NAMES[kind] + (color ? ' · ' + color : ''), function (ctx) {
+      [[20, 24], [58, 48], [128, 96]].forEach(function (p) { A.drawOrnament(ctx, kind, p[0], 12, p[1], { color: color, lit: 1 }); dot(ctx, p[0], 12); });
+    });
+  }
+  var gb = document.getElementById('g-basic');
+  ornTile(gb, 'bauble', 'gold'); ornTile(gb, 'bauble', 'cream'); ornTile(gb, 'bauble', 'navy');
+  ['ribbon', 'cane', 'snowflake', 'bell', 'lights'].forEach(function (k) { ornTile(gb, k); });
+  var gs = document.getElementById('g-special');
+  A.KINDS.special.forEach(function (k) { ornTile(gs, k); });
+  var gst = document.getElementById('g-star');
+  tile(gst, '별 (24 · 48 · 96)', function (ctx) { A.drawStar(ctx, 20, 60, 24); A.drawStar(ctx, 58, 60, 48); A.drawStar(ctx, 132, 62, 96); });
+  tile(gst, '켜진 별 (빛·빛줄기)', function (ctx) { A.drawStar(ctx, 90, 62, 56, { lit: 1, glow: 0.45, rays: 0.6 }); });
+  tile(gst, '별 자리 (점선)', function (ctx) { A.drawStar(ctx, 40, 60, 48, { ghost: true, pulse: 0.2 }); A.drawStar(ctx, 120, 60, 48, { ghost: true, pulse: 1 }); });
+  tile(gst, '선물 (닫힘 · 열림)', function (ctx) { A.drawGift(ctx, 30, 70, 40); A.drawGift(ctx, 112, 72, 74, { opened: true }); });
+  tile(gst, '선물 열기 t=0.2 · 0.35 · 0.5', function (ctx) { A.drawGift(ctx, 30, 74, 44, { t: 0.2 }); A.drawGift(ctx, 88, 74, 44, { t: 0.35 }); A.drawGift(ctx, 148, 74, 44, { t: 0.5 }); });
+  var gk = document.getElementById('g-sock');
+  A.PATTERNS.forEach(function (p) {
+    tile(gk, A.NAMES[p] + ' (' + p + ')', function (ctx) {
+      A.drawSock(ctx, p, 18, 30, 30); dot(ctx, 18, 30);
+      A.drawSock(ctx, p, 62, 22, 62); dot(ctx, 62, 22);
+      A.drawSock(ctx, p, 130, 22, 62, { filled: true, sparkle: 0.8 });
+    }, 120);
+  });
+  tile(gk, '빈 슬롯 (점선)', function (ctx) { A.drawSock(ctx, 'stripe', 60, 24, 62, { ghost: true }); A.drawSock(ctx, 'swioFace', 130, 24, 62, { rot: 0.18 }); }, 120);
+
+  (function tags() {
+    var ctx = setup(document.getElementById('c-tags')); A.drawSky(ctx, 760, 330, 5, { stars: 20 });
+    A.drawSock(ctx, 'stripe', 60, 30, 80, { filled: true });
+    A.drawWishTag(ctx, '산타 할아버지, 선물 기대할게요', 250, 60, 18, { maxW: 0.42 * 390, tieTo: { x: 60, y: 30 } });
+    A.drawSock(ctx, 'snowflakeNavy', 470, 30, 80, { filled: true });
+    A.drawWishTag(ctx, '2027년엔 우리 가족 모두 건강하고 더 자주 웃으면서 하고 싶은 거 다 하기 바라요', 620, 60, 16, { maxW: 200, tieTo: { x: 470, y: 30 } });
+    A.drawWishTag(ctx, '아프지 않게 해 주세요', 200, 220, 22, { title: '누군가의 소원' });
+    A.drawWishTag(ctx, '올해도 무사히 고마워요 내년에도 쉬엄쉬엄 놀러 올게요', 520, 220, 20, { title: '누군가의 소원', maxW: 300 });
+  })();
+
+  (function poses() {
+    var ctx = setup(document.getElementById('c-poses')); A.drawSky(ctx, 900, 250, 8, { stars: 30 });
+    ctx.fillStyle = '#DDE6F0'; ctx.fillRect(0, 168, 900, 82);
+    A.POSES.forEach(function (p, i) {
+      var x = 75 + i * 150;
+      A.drawSwio(ctx, p, x, 165, 120, { t: p === 'clap' ? 0.15 : 0, scarf: p === 'wave', lift: p === 'hop' ? 18 : 0, look: p === 'lookUp' ? 0.5 : 0 });
+      A.drawSwio(ctx, p, x - 30, 238, 47, { scarf: p === 'wave', lift: p === 'hop' ? 7 : 0 });
+      ctx.save(); ctx.font = '400 17px Jua, sans-serif'; ctx.fillStyle = '#22263a'; ctx.textAlign = 'left'; ctx.fillText(p, x + 2, 222); ctx.restore();
+    });
+  })();
+
+  function cards() {
+    A.drawCard(document.getElementById('c-card').getContext('2d'), {
+      treeColor: 'green', items: ITEMS, star: true, sock: { pattern: 'stripe', x: -0.20, y: 0.84 },
+      wish: { text: '산타 할아버지, 선물 기대할게요 우리 가족 모두 건강하게' }, headline: 'Merry Christmas', seed: 1 });
+    A.drawCard(document.getElementById('c-card2').getContext('2d'), {
+      treeColor: 'snowy', items: ITEMS.slice(0, 9), star: true, sock: { pattern: 'swioFace', x: 0.22, y: 0.84 }, wish: null, headline: 'Happy New Year 2027', seed: 2 });
+  }
+
+  // ⑥ 팔레트 표
+  var P = A.PAL, rows = [
+    ['밤하늘 위 · 가운데 · 아래', [P.sky0, P.sky1, P.sky2], '게임 배경 그라데이션 (명세 sky0/1/2)'], ['트리 뒤 빛', [P.halo], '트리와 하늘 분리 (halo)'],
+    ['먹선', [P.ink], '모든 외곽선'], ['트리 초록 · 밝은 띠 · 안쪽 테', [P.tree, P.treeHi, P.treeRim], 'green 트리'],
+    ['눈 덮인 트리 · 눈', [P.snowyTree, P.snowCap], 'snowy 트리'], ['줄기 · 둔덕', [P.trunk, P.mound], ''],
+    ['크림', [P.cream, P.creamSh], '꼬리표·양말·방울'], ['금', [P.gold, P.goldHi, P.goldSh], '별·방울·종·실'],
+    ['팥', [P.red, P.redSh], '리본·지팡이 줄·양말 커프·장갑 (포인트만)'], ['남색 방울', [P.navy], 'bauble navy · 눈꽃 양말'],
+    ['전구 4색', P.bulbs, '따뜻한 흰·금·분홍·옅은 청록 (형광 없음)'], ['쉬오', [P.body, P.coral, P.blush, P.mint, P.hat], '몸·더듬이·볼·민트 띠·산타 모자 (홈과 같음)'],
+    ['카드 머리글 · 사이트 글', [P.headline, P.sub], '#122038 위 대비 14:1 / 9.6:1']
+  ], tb = document.querySelector('#pal tbody');
+  rows.forEach(function (r) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + r[1].map(function (c) { return '<span class="sw" style="background:' + c + '"></span>'; }).join(' ') + '</td><td><code>' + r[1].join(' ') + '</code></td><td>' + r[0] + (r[2] ? ' — ' + r[2] : '') + '</td>';
+    tb.appendChild(tr);
+  });
+
+  drawAll(0);
+  var fontReady = document.fonts && document.fonts.load ? document.fonts.load('72px Jua').catch(function () {}) : Promise.resolve();
+  fontReady.then(function () { cards(); poses2(); });
+  function poses2() {}
+
+  // 점등 다시 보기 + 은은한 밝기 변화
+  var start = null, playing = false;
+  document.getElementById('replay').addEventListener('click', function () {
+    var c = document.getElementById('c-on'), ctx;
+    if (reduce) { scene(setup(c), { items: ITEMS, lit: 1, sock: true, pose: 'clap' }); return; }
+    start = performance.now(); playing = true;
+  });
+  function loop(now) {
+    if (!reduce) {
+      var c = document.getElementById('c-on'), t = now / 1000;
+      if (playing) {
+        var p = Math.min(1, (now - start) / 2600);
+        var ctx = setup(c); var W = ctx.__w, H = ctx.__h;
+        scene(ctx, { items: ITEMS, lit: Math.max(0.001, p), sock: p >= 1, pose: 'clap', time: t });
+        if (p >= 1) playing = false;
+      } else scene(setup(c), { items: ITEMS, lit: 1, sock: true, pose: 'clap', time: t });
+    }
+    requestAnimationFrame(loop);
+  }
+  if (!reduce && !/[?&]still/.test(location.search)) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
