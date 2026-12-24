@@ -221,6 +221,20 @@
       <ul class="fblist" id="fbList"></ul>
       <p class="foot" id="fbFoot"></p>
     </section>
+    <section class="panel" id="wsPanel" aria-labelledby="wsTitle">
+      <div class="fbhead">
+        <h2 id="wsTitle" tabindex="-1">모두의 트리 소원 <span class="badge" id="wsBadge" hidden></span></h2>
+        <select id="wsFilter" aria-label="소원 보기 범위">
+          <option value="all">전체</option>
+          <option value="reported">신고된 것</option>
+          <option value="hidden">숨긴 것</option>
+        </select>
+        <span class="stamp" id="wsStamp"></span>
+      </div>
+      <p class="msg" id="wsMsg" role="status" aria-live="polite" hidden></p>
+      <ul class="fblist" id="wsList"></ul>
+      <p class="foot" id="wsFoot"></p>
+    </section>
     <section class="panel chart">
       <h2 id="dailyTitle">일별 방문</h2>
       <div id="daily"></div>
@@ -310,7 +324,7 @@
       busy = false;
       $('go').disabled = false; $('refresh').disabled = false;
       var s = r.status;
-      if (s === 'ok') { pass = pw; $('pw').value = ''; setMsg(''); render(r); loadFeedback(); return; }
+      if (s === 'ok') { pass = pw; $('pw').value = ''; setMsg(''); render(r); loadFeedback(); loadWishes(); return; }
       // 대시보드에서 새로고침하다 실패: 네트워크 문제면 화면 유지
       if (!fromLogin && (s === 'net' || s === 'error')) { $('stamp').textContent = '연결되지 않았어요. 잠시 후 다시 새로고침해 주세요'; return; }
       pass = ''; showLogin();
@@ -512,6 +526,89 @@
     });
   }
 
+  /* ---------- 모두의 트리 소원 (leaderboard-v12-wishes.sql) ---------- */
+  var wsItems = [], wsReq = 0, wsBusy = {}, wsInfo = {};
+  var SOCKS = ['줄무늬 양말', '눈꽃 양말', '밥알이 양말'];
+  function wsMsg(t, k) { var m = $('wsMsg'); m.textContent = t || ''; m.className = 'msg' + (k ? ' ' + k : ''); m.hidden = !t; }
+  function loadWishes() {
+    if (!pass) return;
+    var req = ++wsReq;
+    $('wsStamp').textContent = '불러오는 중…';
+    rpc('admin_wishes', { p_pass: pass, p_filter: $('wsFilter').value, p_limit: 200 }).then(function (r) {
+      if (req !== wsReq || !pass) return;
+      $('wsStamp').textContent = '';
+      var s = r.status;
+      if (s === 'ok') { wsMsg(''); wsItems = Array.isArray(r.items) ? r.items : []; wsInfo = r; renderWishes(); return; }
+      if (s === 'wrong' || s === 'locked' || s === 'no_password') { authLost(r); return; }
+      wsItems = []; wsInfo = {}; renderWishes();
+      if (s === 'no_sql') { wsMsg('서버에 소원 기능(leaderboard-v12-wishes.sql)이 아직 적용되지 않았어요', 'warn'); $('wsFoot').textContent = ''; return; }
+      wsMsg(s === 'net' ? '소원을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요' : '소원을 불러오지 못했어요 (' + (r.code || '알 수 없음') + ')', 'err');
+    });
+  }
+  function renderWishes() {
+    var rep = +wsInfo.reported || 0, b = $('wsBadge');
+    b.textContent = fmt(rep); b.hidden = !rep; b.setAttribute('aria-label', '신고된 소원 ' + rep + '개');
+    var ul = $('wsList'); ul.textContent = '';
+    if (!wsItems.length && wsInfo.status === 'ok') {
+      var f = $('wsFilter').value;
+      ul.appendChild(el('li', 'empty', f === 'reported' ? '신고된 소원이 없어요' : f === 'hidden' ? '숨긴 소원이 없어요' : '아직 걸린 소원이 없어요'));
+    }
+    wsItems.forEach(function (it) { ul.appendChild(wsItem(it)); });
+    $('wsFoot').textContent = wsInfo.status === 'ok' ?
+      '전체 ' + fmt(+wsInfo.total || 0) + '개 · 숨김 ' + fmt(+wsInfo.hidden || 0) + '개 · 신고 3번이면 자동으로 숨겨져요' +
+      (wsInfo.open === false ? ' · 새 소원 걸기는 닫혔어요' : '') : '';
+  }
+  function wsItem(it) {
+    var li = el('li', 'fbitem' + (it.hidden ? ' read' : ''));
+    li.dataset.id = String(it.id);
+    var meta = el('div', 'fbmeta');
+    if (it.hidden) meta.appendChild(el('span', 'new', '숨김'));
+    if (+it.reports > 0) meta.appendChild(el('span', 'new', '신고 ' + it.reports));
+    meta.appendChild(el('span', 'who' + (it.nick ? '' : ' none'), it.nick ? String(it.nick) : '닉네임 없음'));
+    meta.appendChild(el('span', 'num', when(it.at)));
+    meta.appendChild(el('span', null, SOCKS[+it.sock] || ''));
+    li.appendChild(meta);
+    li.appendChild(el('p', 'fbmsg', String(it.wish == null ? '' : it.wish)));
+    var acts = el('div', 'fbacts');
+    var hd = el('button', 'btn', it.hidden ? '다시 보이기' : '숨기기'); hd.type = 'button';
+    var del = el('button', 'btn danger', '삭제'); del.type = 'button';
+    var cancel = el('button', 'btn', '취소'); cancel.type = 'button'; cancel.hidden = true;
+    var err = el('span', 'fberr'); err.setAttribute('role', 'status');
+    acts.appendChild(hd); acts.appendChild(del); acts.appendChild(cancel); acts.appendChild(err);
+    li.appendChild(acts);
+    var sureTimer = 0;
+    function unsure() { clearTimeout(sureTimer); del.classList.remove('sure'); del.textContent = '삭제'; cancel.hidden = true; }
+    hd.addEventListener('click', function () {
+      wsAct(it, 'admin_wish_hide', { p_pass: pass, p_id: it.id, p_hidden: !it.hidden }, err, [hd, del]);
+    });
+    del.addEventListener('click', function () {
+      if (!del.classList.contains('sure')) {
+        del.classList.add('sure'); del.textContent = '정말 삭제'; cancel.hidden = false; err.textContent = '';
+        clearTimeout(sureTimer); sureTimer = setTimeout(unsure, 6000);
+        return;
+      }
+      unsure();
+      wsAct(it, 'admin_wish_delete', { p_pass: pass, p_id: it.id }, err, [hd, del]);
+    });
+    cancel.addEventListener('click', function () { unsure(); try { del.focus(); } catch (e) {} });
+    return li;
+  }
+  function wsAct(it, fn, body, err, btns) {
+    if (!pass || wsBusy[it.id]) return;
+    wsBusy[it.id] = true;
+    btns.forEach(function (b) { b.disabled = true; });
+    err.textContent = '';
+    rpc(fn, body).then(function (r) {
+      delete wsBusy[it.id];
+      btns.forEach(function (b) { b.disabled = false; });
+      if (!pass) return;
+      if (r.status === 'ok') { loadWishes(); return; }   // 숫자(숨김·신고)가 서버와 맞도록 다시 불러옴
+      if (r.status === 'wrong' || r.status === 'locked' || r.status === 'no_password') { authLost(r); return; }
+      err.textContent = r.status === 'net' ? '연결되지 않았어요. 다시 해 주세요' : '처리하지 못했어요 (' + (r.code || r.status || '알 수 없음') + ')';
+    });
+  }
+  $('wsFilter').addEventListener('change', function () { if (pass) loadWishes(); });
+
   window.addEventListener('resize', function () {
     if (!lastDaily || $('dash').hidden) return;
     var w = Math.round($('daily').clientWidth || 0);
@@ -564,6 +661,7 @@
   $('days').addEventListener('change', function () { if (pass) load(pass, false); });
   $('logout').addEventListener('click', function () {
     pass = ''; $('cards').innerHTML = ''; $('games').innerHTML = ''; $('players').innerHTML = ''; $('daily').innerHTML = '';
+    wsItems = []; wsInfo = {}; wsReq++; $('wsList').textContent = ''; $('wsBadge').hidden = true; $('wsStamp').textContent = ''; $('wsFoot').textContent = ''; wsMsg('');
     fbItems = []; fbReq++; $('fbList').textContent = ''; $('fbBadge').hidden = true; $('fbStamp').textContent = ''; $('fbFoot').textContent = ''; fbMsg('');
     showLogin(); setMsg('잠갔어요', ''); selectPw();
   });
