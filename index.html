@@ -261,8 +261,138 @@
     .game:active { transform: none; }
   }
 </style>
+<!-- 크리스마스 단발 테마 (2026-12-24~25 KST만 켜짐, 이후 자동으로 꺼짐 — 지나면 이 세 덩어리 삭제 가능) -->
+<style id="xmas-theme">
+/* 크리스마스 단발 테마 — html에 .xmas 가 붙을 때만 적용 (.xmas-b = 2안 「선물 포장」)
+     색 변수만 바꾸고 카드 크기·배치는 그대로. 눈은 적게·천천히, 깜빡임 없음, 움직임 줄이기 설정이면 멈춤. */
+
+  /* ---- A 「눈 오는 밤」: 차분한 남색 밤 하늘 ---- */
+  :root.xmas {
+    --bg: #24365a; --dot: rgba(255,255,255,.075); --ray: rgba(255,255,255,.028);
+    --on-bg: #f4f6fb; --on-bg-2: #c9d6ea;
+    --shadow: rgba(6,12,28,.62);
+    --x-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E %3Cg stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round'%3E %3Cpath d='M0 -8.5 V8.5 M-7.4 -4.25 L7.4 4.25 M-7.4 4.25 L7.4 -4.25'/%3E %3Cpath d='M-2 -6.5 L0 -4.6 L2 -6.5 M-2 6.5 L0 4.6 L2 6.5' fill='none' stroke-width='1.3'/%3E %3C/g%3E%3C/svg%3E"); --x-gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 106 106'%3E %3Cg stroke='%2322263a' stroke-width='4' stroke-linejoin='round'%3E %3Cpath d='M48 24 C36 6 18 8 22 20 C25 28 40 27 48 24 Z' fill='%23f6dfa0'/%3E %3Cpath d='M52 24 C64 6 82 8 78 20 C75 28 60 27 52 24 Z' fill='%23f6dfa0'/%3E %3Crect x='12' y='34' width='76' height='62' rx='8' fill='%23c94c40'/%3E %3Crect x='5' y='22' width='90' height='20' rx='7' fill='%23c94c40'/%3E %3Crect x='43' y='22' width='14' height='74' fill='%23f6dfa0'/%3E %3Ccircle cx='50' cy='23' r='6' fill='%23f6dfa0'/%3E %3C/g%3E %3Cpath d='M45 46 V92' stroke='%23d9b763' stroke-width='2' opacity='.6'/%3E %3C/svg%3E"); --x-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E %3Cg stroke='%2322263a' stroke-width='3' stroke-linejoin='round'%3E %3Cpath d='M28 22 L18 44 L24 42 L27 47 L32 26 Z' fill='%23c94c40'/%3E %3Cpath d='M36 22 L46 44 L40 42 L37 47 L32 26 Z' fill='%23c94c40'/%3E %3Cpath d='M30 20 C18 4 4 8 6 18 C8 28 22 26 30 22 Z' fill='%23c94c40'/%3E %3Cpath d='M34 20 C46 4 60 8 58 18 C56 28 42 26 34 22 Z' fill='%23c94c40'/%3E %3Crect x='26' y='14' width='12' height='12' rx='4' fill='%23c94c40'/%3E %3C/g%3E %3Cpath d='M12 14 C16 12 22 14 26 18 M52 14 C48 12 42 14 38 18' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E %3C/svg%3E");
+    --x-accent: #b23c31;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root.xmas:not([data-theme="light"]) { --bg: #0e1a2e; --dot: rgba(200,220,255,.06); --ray: rgba(200,220,255,.02); --on-bg: #eef2f8; --on-bg-2: #b7c6dc; --shadow: rgba(0,0,0,.6); }
+  }
+  :root.xmas[data-theme="dark"] { --bg: #0e1a2e; --dot: rgba(200,220,255,.06); --ray: rgba(200,220,255,.02); --on-bg: #eef2f8; --on-bg-2: #b7c6dc; --shadow: rgba(0,0,0,.6); }
+
+  /* ---- B 「선물 포장」: 크림 바탕 + 빨강·초록 체크 (주소 ?v=b) ---- */
+  :root.xmas.xmas-b {
+    --bg: #fbf1e1; --ray: rgba(255,255,255,.28);
+    --on-bg: #2a2730; --on-bg-2: #5b4636;
+    --shadow: #22263a;
+    --x-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E %3Cg stroke='%238fa9c4' stroke-width='1.9' stroke-linecap='round'%3E %3Cpath d='M0 -8.5 V8.5 M-7.4 -4.25 L7.4 4.25 M-7.4 4.25 L7.4 -4.25'/%3E %3Cpath d='M-2 -6.5 L0 -4.6 L2 -6.5 M-2 6.5 L0 4.6 L2 6.5' fill='none' stroke-width='1.3'/%3E %3C/g%3E%3C/svg%3E"); --x-gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 106 106'%3E %3Cg stroke='%2322263a' stroke-width='4' stroke-linejoin='round'%3E %3Cpath d='M48 24 C36 6 18 8 22 20 C25 28 40 27 48 24 Z' fill='%23c94c40'/%3E %3Cpath d='M52 24 C64 6 82 8 78 20 C75 28 60 27 52 24 Z' fill='%23c94c40'/%3E %3Crect x='12' y='34' width='76' height='62' rx='8' fill='%233f8a62'/%3E %3Crect x='5' y='22' width='90' height='20' rx='7' fill='%233f8a62'/%3E %3Crect x='43' y='22' width='14' height='74' fill='%23c94c40'/%3E %3Ccircle cx='50' cy='23' r='6' fill='%23c94c40'/%3E %3C/g%3E %3Cpath d='M45 46 V92' stroke='%239e372e' stroke-width='2' opacity='.6'/%3E %3C/svg%3E"); --x-bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E %3Cg stroke='%2322263a' stroke-width='3' stroke-linejoin='round'%3E %3Cpath d='M28 22 L18 44 L24 42 L27 47 L32 26 Z' fill='%233f8a62'/%3E %3Cpath d='M36 22 L46 44 L40 42 L37 47 L32 26 Z' fill='%233f8a62'/%3E %3Cpath d='M30 20 C18 4 4 8 6 18 C8 28 22 26 30 22 Z' fill='%233f8a62'/%3E %3Cpath d='M34 20 C46 4 60 8 58 18 C56 28 42 26 34 22 Z' fill='%233f8a62'/%3E %3Crect x='26' y='14' width='12' height='12' rx='4' fill='%233f8a62'/%3E %3C/g%3E %3Cpath d='M12 14 C16 12 22 14 26 18 M52 14 C48 12 42 14 38 18' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E %3C/svg%3E");
+    --x-accent: #2f6b46;
+    --x-check-a: rgba(201,76,64,.06); --x-check-b: rgba(63,138,98,.06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root.xmas.xmas-b:not([data-theme="light"]) { --bg: #17302a; --ray: rgba(255,255,255,.02); --on-bg: #f2efe6; --on-bg-2: #c4d4c6; --shadow: rgba(0,0,0,.6); --x-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E %3Cg stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round'%3E %3Cpath d='M0 -8.5 V8.5 M-7.4 -4.25 L7.4 4.25 M-7.4 4.25 L7.4 -4.25'/%3E %3Cpath d='M-2 -6.5 L0 -4.6 L2 -6.5 M-2 6.5 L0 4.6 L2 6.5' fill='none' stroke-width='1.3'/%3E %3C/g%3E%3C/svg%3E"); --x-check-a: rgba(255,255,255,.035); --x-check-b: rgba(201,76,64,.08); color-scheme: dark; }
+  }
+  :root.xmas.xmas-b[data-theme="dark"] { --bg: #17302a; --ray: rgba(255,255,255,.02); --on-bg: #f2efe6; --on-bg-2: #c4d4c6; --shadow: rgba(0,0,0,.6); --x-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E %3Cg stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round'%3E %3Cpath d='M0 -8.5 V8.5 M-7.4 -4.25 L7.4 4.25 M-7.4 4.25 L7.4 -4.25'/%3E %3Cpath d='M-2 -6.5 L0 -4.6 L2 -6.5 M-2 6.5 L0 4.6 L2 6.5' fill='none' stroke-width='1.3'/%3E %3C/g%3E%3C/svg%3E"); --x-check-a: rgba(255,255,255,.035); --x-check-b: rgba(201,76,64,.08); color-scheme: dark; }
+  html.xmas.xmas-b body {
+    background-image: linear-gradient(90deg, var(--x-check-a) 50%, transparent 50%), linear-gradient(var(--x-check-b) 50%, transparent 50%);
+    background-size: 44px 44px;
+  }
+
+  /* ---- 눈 내리는 층 (뒤쪽, 터치 통과) ---- */
+  html.xmas #xmas-deco { display: block !important; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  html.xmas #xmas-deco i {
+    position: absolute; left: var(--x); top: -28px; width: var(--s); height: var(--s); opacity: .82;
+    background: var(--x-flake) center / 100% 100% no-repeat;
+    animation: xmas-fall var(--d) linear var(--dl) infinite; will-change: transform;
+  }
+  @keyframes xmas-fall {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(14px, 28vh) rotate(40deg); }
+    50% { transform: translate(0, 56vh) rotate(80deg); }
+    75% { transform: translate(-14px, 84vh) rotate(120deg); }
+    100% { transform: translate(0, calc(100vh + 56px)) rotate(160deg); }
+  }
+
+  /* ---- 쉬오에게 산타 모자 (마스코트 그림과 같은 좌표로 그린 모자를 그 위에 겹침) ---- */
+  html.xmas .logo { position: relative; }
+  html.xmas .logo::after {
+    content: ""; position: absolute; left: 0; top: 0; width: clamp(250px, 46vw, 470px); aspect-ratio: 640 / 210; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 210'%3E%3Cg transform='translate(6 22) scale(1.32)'%3E %3Cg stroke='%2322263a' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'%3E %3Cpath d='M28 46 C26 16 46 -6 72 -7 C94 -8 108 6 114 26 C106 22 97 25 94 44 Z' fill='%23c94c40'/%3E %3Cpath d='M76 1 C88 2 98 10 104 20' fill='none' stroke='%239e372e' stroke-width='3.2'/%3E %3Cpath d='M18 46 C40 35 80 33 102 42 C104 47 103 52 100 56 C78 48 42 50 22 60 C17 56 16 50 18 46 Z' fill='%23fffaf0'/%3E %3Cpath d='M30 52 C46 46 70 44 92 48' fill='none' stroke='%23e6dccb' stroke-width='3'/%3E %3Ccircle cx='114' cy='28' r='9.5' fill='%23fffaf0'/%3E %3C/g%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  html.xmas .hello, html.xmas .sec { position: relative; }
+  html.xmas .hello { --mw: 84px; --mh: 82px; --hf: 22px; }
+  html.xmas .end { --mw: 84px; --mh: 82px; --pl: 14px; }
+  html.xmas .sec { --mw: 46px; --mh: 45px; }
+  html.xmas .hello::before, html.xmas .end::before, html.xmas .sec::before {
+    content: ""; position: absolute; z-index: 1; left: var(--pl, 0px); top: calc(50% - var(--mh) / 2); width: var(--mw); height: var(--mh);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -10 132 128'%3E %3Cg stroke='%2322263a' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'%3E %3Cpath d='M28 46 C26 16 46 -6 72 -7 C94 -8 108 6 114 26 C106 22 97 25 94 44 Z' fill='%23c94c40'/%3E %3Cpath d='M76 1 C88 2 98 10 104 20' fill='none' stroke='%239e372e' stroke-width='3.2'/%3E %3Cpath d='M18 46 C40 35 80 33 102 42 C104 47 103 52 100 56 C78 48 42 50 22 60 C17 56 16 50 18 46 Z' fill='%23fffaf0'/%3E %3Cpath d='M30 52 C46 46 70 44 92 48' fill='none' stroke='%23e6dccb' stroke-width='3'/%3E %3Ccircle cx='114' cy='28' r='9.5' fill='%23fffaf0'/%3E %3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none;
+    transform-origin: 50% 92%; animation: breathe 3.6s ease-in-out infinite;
+  }
+
+  /* ---- 인사 말풍선: 크리스마스 인사로 바꿈 (원래 문구는 글자 크기 0) ---- */
+  html.xmas .hello .bubble p { font-size: 0; line-height: 0; flex: 0 1 auto; min-width: 0; }
+  html.xmas .hello .bubble p::before, html.xmas .hello .bubble p::after {
+    display: block; font: 400 var(--hf)/1.3 "Jua", "Noto Sans KR", sans-serif;
+    word-break: keep-all; overflow-wrap: break-word; text-wrap: balance;
+  }
+  html.xmas .hello .bubble p::before { content: "메리 크리스마스!"; color: var(--x-accent); }
+  html.xmas .hello .bubble p::after { content: "오늘도 쉬엄쉬엄 놀다 가!"; color: var(--ink); }
+
+  /* ---- 게임 카드: 호랑가시·리본 스티커 (홀수 호랑가시, 짝수 리본), NEW 도장은 선물 상자 ---- */
+  html.xmas .game::before {
+    content: ""; position: absolute; z-index: 3; right: -12px; top: -17px; width: 56px; height: 42px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E %3Cg stroke='%2322263a' stroke-width='3' stroke-linejoin='round'%3E %3Cpath d='M30 30 C24 22 18 26 14 20 C12 24 8 24 4 22 C8 28 6 32 2 34 C10 38 20 40 30 30 Z' fill='%234f9a6a'/%3E %3Cpath d='M34 30 C40 22 46 26 50 20 C52 24 56 24 60 22 C56 28 58 32 62 34 C54 38 44 40 34 30 Z' fill='%235fa877'/%3E %3Ccircle cx='27' cy='30' r='6' fill='%23c94c40'/%3E%3Ccircle cx='38' cy='31' r='6' fill='%23c94c40'/%3E%3Ccircle cx='32' cy='21' r='6' fill='%23c94c40'/%3E %3C/g%3E %3Cg fill='%23fff' opacity='.75'%3E%3Ccircle cx='25' cy='28' r='1.6'/%3E%3Ccircle cx='36' cy='29' r='1.6'/%3E%3Ccircle cx='30' cy='19' r='1.6'/%3E%3C/g%3E %3Cpath d='M8 28 C14 30 20 30 26 30 M56 28 C50 30 44 30 38 30' fill='none' stroke='%232f6b46' stroke-width='1.6' stroke-linecap='round'/%3E %3C/svg%3E") center / 100% 100% no-repeat; transform: rotate(9deg);
+    filter: drop-shadow(2px 3px 0 var(--shadow));
+  }
+  html.xmas .game:nth-child(even)::before { background-image: var(--x-bow); transform: rotate(-7deg); }
+  html.xmas .game:first-child::after {
+    background: var(--x-gift) center / 100% 100% no-repeat; padding-top: 26%; transform: rotate(-9deg);
+  }
+
+  /* ---- 화면 크기별 ---- */
+  @media (max-width: 639px) {
+    html.xmas .hello { --mw: 66px; --mh: 64px; --hf: 19px; }
+    html.xmas .game::before { width: 44px; height: 33px; right: -9px; top: -14px; }
+  }
+  @media (min-width: 640px) and (max-width: 899px) {
+    html.xmas .end { --mw: 92px; --mh: 90px; }
+  }
+  @media (min-width: 900px) {
+    html.xmas .hello { --mw: 120px; --mh: 117px; --hf: 28px; }
+    html.xmas .end { --mw: 110px; --mh: 107px; --pl: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.xmas #xmas-deco i { transform: translateY(var(--y)); }
+  }
+</style>
+<script id="xmas-gate">
+(function () {
+    // 크리스마스 단발 테마: 한국시간 12/24 00:00 ~ 12/26 00:00 에만 켜짐. 일반(라이트) = 선물 포장, 다크 = 눈 오는 밤. 둘 다 눈 내림.
+    // PREVIEW: 시안 페이지 전용(날짜 무시). 루트 index.html 에서는 false.
+    var PREVIEW = false;
+    var START = Date.parse('2026-12-24T00:00:00+09:00'), END = Date.parse('2026-12-26T00:00:00+09:00');
+    var q = location.search, now = Date.now();
+    var on = PREVIEW || (now >= START && now < END);
+    if (/[?&]xmas=0/.test(q)) on = false;
+    if (!on) return;
+    var d = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    d.classList.add('xmas');
+    function apply() {
+      var t = d.getAttribute('data-theme');
+      var dark = t === 'dark' || (t !== 'light' && !!(mq && mq.matches));
+      d.classList.toggle('xmas-b', !dark);
+      var ms = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < ms.length; i++) ms[i].setAttribute('content', /dark/.test(ms[i].getAttribute('media') || '') ? '#0e1a2e' : '#fbf1e1');
+    }
+    apply();
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+    if (window.MutationObserver) new MutationObserver(apply).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
 </head>
 <body>
+<div class="xmas-snow" id="xmas-deco" aria-hidden="true" hidden><i style="--x:12.5%;--y:27vh;--s:12px;--d:34s;--dl:0s"></i><i style="--x:49.5%;--y:80vh;--s:16px;--d:41s;--dl:-7.3s"></i><i style="--x:86.5%;--y:43vh;--s:10px;--d:29s;--dl:-14.6s"></i><i style="--x:26.5%;--y:6vh;--s:14px;--d:38s;--dl:-21.9s"></i><i style="--x:63.5%;--y:59vh;--s:18px;--d:45s;--dl:-29.2s"></i><i style="--x:3.5%;--y:22vh;--s:11px;--d:32s;--dl:-4.5s"></i><i style="--x:40.5%;--y:75vh;--s:15px;--d:36s;--dl:-7.8s"></i><i style="--x:77.5%;--y:38vh;--s:13px;--d:43s;--dl:-8.1s"></i><i style="--x:17.5%;--y:91vh;--s:12px;--d:34s;--dl:-24.4s"></i><i style="--x:54.5%;--y:54vh;--s:16px;--d:41s;--dl:-24.7s"></i><i style="--x:91.5%;--y:17vh;--s:10px;--d:29s;--dl:-15s"></i><i style="--x:31.5%;--y:70vh;--s:14px;--d:38s;--dl:-4.3s"></i><i style="--x:68.5%;--y:33vh;--s:18px;--d:45s;--dl:-42.6s"></i><i style="--x:8.5%;--y:86vh;--s:11px;--d:32s;--dl:-30.9s"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m-sleepy" viewBox="-6 -10 132 128"><path d="M60 30 L64 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="61.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 61.5 5.5)"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><path d="M36 66 Q44 74 52 66" fill="none" stroke="#22263a" stroke-width="4.5" stroke-linecap="round"/><path d="M36 66 l-3 -2.5" stroke="#22263a" stroke-width="3" stroke-linecap="round"/><path d="M68 66 Q76 74 84 66" fill="none" stroke="#22263a" stroke-width="4.5" stroke-linecap="round"/><path d="M84 66 l3 -2.5" stroke="#22263a" stroke-width="3" stroke-linecap="round"/><ellipse cx="31" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M55 80 Q60 84 65 80" fill="none" stroke="#22263a" stroke-width="3.5" stroke-linecap="round"/><rect x="16" y="88" width="88" height="26" rx="12" fill="#67cba8" stroke="#22263a" stroke-width="4.5"/><path d="M24 101 H96" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity=".9"/><ellipse cx="30" cy="90" rx="9" ry="7.5" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="90" cy="90" rx="9" ry="7.5" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/></symbol><symbol id="m-hype" viewBox="-6 -10 132 128"><ellipse cx="14" cy="54" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(-38 14 54)"/><ellipse cx="106" cy="54" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(38 106 54)"/><path d="M60 30 L72 13" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="71.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 71.5 5.5)"/><ellipse cx="42" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="78" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><ellipse cx="31" cy="80" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="80" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M37 61 L49 67.5 L37 74" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 61 L71 67.5 L83 74" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 78 Q60 100 71 78 Z" fill="#22263a" stroke="#22263a" stroke-width="3" stroke-linejoin="round"/><path d="M53.5 87 Q60 83.5 66.5 87 Q64 93.5 60 93.8 Q56 93.5 53.5 87 Z" fill="#f2795e"/></symbol><symbol id="m-wave" viewBox="-6 -10 132 128"><ellipse cx="108" cy="58" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(32 108 58)"/><path d="M60 30 L62 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="58.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 58.5 5.5)"/><ellipse cx="42" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="78" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><ellipse cx="31" cy="81" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="81" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><circle cx="45" cy="68" r="6.5" fill="#22263a"/><circle cx="47" cy="65.6" r="2.2" fill="#fff"/><circle cx="75" cy="68" r="6.5" fill="#22263a"/><circle cx="77" cy="65.6" r="2.2" fill="#fff"/><path d="M52 79 Q60 88 68 79" fill="none" stroke="#22263a" stroke-width="4" stroke-linecap="round"/><ellipse cx="17" cy="92" rx="7" ry="10" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(20 17 92)"/><path d="M112 34 q5 -4 8 -1 M104 30 q3 -6 8 -6" fill="none" stroke="#22263a" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="m-face" viewBox="-6 -10 132 128"><path d="M60 30 L64 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="61.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 61.5 5.5)"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><path d="M36 70 Q44 60 52 70" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><path d="M68 70 Q76 60 84 70" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><ellipse cx="31" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M53 80 Q60 87 67 80" fill="none" stroke="#22263a" stroke-width="4" stroke-linecap="round"/></symbol></svg>
 <main>
   <header class="top">

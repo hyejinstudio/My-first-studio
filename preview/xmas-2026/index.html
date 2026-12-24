@@ -370,23 +370,26 @@
 <!-- ===== 크리스마스 테마 덩어리 2/3: 날짜 게이트 — 한국시간 12/24 00:00 ~ 12/26 00:00 에만 html에 xmas 클래스 ===== -->
 <script id="xmas-gate">
 (function () {
-    // PREVIEW: 시안 페이지 전용 — 날짜와 상관없이 켠다. 루트 index.html에 붙일 때는 false 로 바꾼다(그러면 날짜로만 켜짐).
+    // 크리스마스 단발 테마: 한국시간 12/24 00:00 ~ 12/26 00:00 에만 켜짐. 일반(라이트) = 선물 포장, 다크 = 눈 오는 밤. 둘 다 눈 내림.
+    // PREVIEW: 시안 페이지 전용(날짜 무시). 루트 index.html 에서는 false.
     var PREVIEW = true;
-    var V = 'a'; // 'a' = 눈 오는 밤(남색), 'b' = 선물 포장(크림·체크). 시안에서는 주소 끝 ?v=b 로 b를 볼 수 있음
     var START = Date.parse('2026-12-24T00:00:00+09:00'), END = Date.parse('2026-12-26T00:00:00+09:00');
     var q = location.search, now = Date.now();
-    var on = now >= START && now < END;
-    if (PREVIEW && !/[?&]xmas=0/.test(q)) on = true;
+    var on = PREVIEW || (now >= START && now < END);
     if (/[?&]xmas=0/.test(q)) on = false;
     if (!on) return;
-    if (PREVIEW && /[?&]v=b/.test(q)) V = 'b';
-    var d = document.documentElement, b = V === 'b';
+    var d = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
     d.classList.add('xmas');
-    if (b) d.classList.add('xmas-b');
-    // 주소창 색도 테마 바탕에 맞춤
-    var tc = b ? { light: '#fbf1e1', dark: '#17302a' } : { light: '#24365a', dark: '#0e1a2e' };
-    var ms = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < ms.length; i++) ms[i].setAttribute('content', /dark/.test(ms[i].getAttribute('media') || '') ? tc.dark : tc.light);
+    function apply() {
+      var t = d.getAttribute('data-theme');
+      var dark = t === 'dark' || (t !== 'light' && !!(mq && mq.matches));
+      d.classList.toggle('xmas-b', !dark);
+      var ms = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < ms.length; i++) ms[i].setAttribute('content', /dark/.test(ms[i].getAttribute('media') || '') ? '#0e1a2e' : '#fbf1e1');
+    }
+    apply();
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+    if (window.MutationObserver) new MutationObserver(apply).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
   })();
 </script>
 </head>
