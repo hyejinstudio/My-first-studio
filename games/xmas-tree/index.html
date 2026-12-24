@@ -1562,7 +1562,7 @@ const Sound = (function () {
   function sndKind(k) { return SPECIAL.indexOf(k) >= 0 ? 'special' : (k === 'snowflake' ? 'snow' : k); }
   // 장식 크기(CEO 결정): 기본 max(28, 0.06T), 특별 max(30, 0.065T)
   function ornS(sp, T) { return sp ? Math.max(30, 0.065 * T) : Math.max(28, 0.06 * T); }
-  var CHIPS_X = ['아프지 않게 해 주세요', '산타 할아버지, 선물 기대할게요', '올해도 무사히 고마워요'];
+  var CHIPS_X = ['아프지 않게 해 주세요', '산타 할아버지, 선물 기대할게요', '올 한 해 수고 많았어요'];
   var CHIPS_N = ['2027년엔 더 자주 웃기', '새해엔 하고 싶은 거 다 하기', '우리 가족 모두 건강하게'];
   var dateOverride = null;
   function today() { return dateOverride ? new Date(dateOverride) : new Date(); }
