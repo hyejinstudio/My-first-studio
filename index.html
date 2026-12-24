@@ -155,6 +155,9 @@
   .bubble p { margin: 0; flex: 1 1 280px; font-size: 16px; line-height: 1.6; word-break: keep-all; }
   .bubble b { font-weight: 700; color: var(--tomato-ink); }
   .bubble .who { display: block; font: 400 17px/1.2 "Jua", sans-serif; color: #20639a; margin-bottom: 2px; }
+  .fbbtn.evbtn { background: var(--sun); text-decoration: none; }
+  .fbbtn.evbtn span { max-width: none; }
+  .nobr { white-space: nowrap; }
   .fbbtn { height: 46px; font-size: 17px; padding: 0 16px; background: var(--t-mint); box-shadow: 2px 3px 0 var(--shadow); }
   .nclose {
     position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; border-radius: 12px;
@@ -411,15 +414,16 @@
   <div class="notice" id="notice" role="status" hidden>
     <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-hype"/></svg>
     <div class="bubble">
-      <p><span class="who">쉬오의 공지</span><b>새로워진 혜진 스튜디오</b>에 오신 걸 환영해요!🎉 이제는 <b>쉬엄쉬엄 오락실</b>이라고 불러 주세요! 주소도 <b>swioarcade.com</b>으로 바뀌었어요. 예전 주소로 와도 자동으로 넘어오니 걱정 마세요:) 처음 한 번은 닉네임을 다시 물어봐요. <b>원래 쓰던 닉네임과 PIN</b>을 넣으면 순위 기록이 그대로 이어져요!</p>
+      <p><span class="who">쉬오의 공지</span>🎄 <b>연말 이벤트!</b> <span class="nobr">「쉬오의 연말 트리」를</span> 꾸미고 양말에 소원을 걸어 보세요. <b>모두의 트리</b>에서 다른 사람들의 소원도 볼 수 있어요!</p>
+      <a class="chip fbbtn evbtn" href="games/xmas-tree/"><span>트리 꾸미러 가기</span></a>
       <button class="chip fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
       <button class="nclose" type="button" id="noticeClose" aria-label="공지 닫기">×</button>
     </div>
   </div>
   <script>
     (function () {
-      // 환영 공지는 2026-12-11 닉네임 창(lib/leaderboard.js)으로 옮김 → 지금은 띄우지 않음. 새 공지를 쓸 때 문구·KEY·END를 바꾼다
-      var KEY = 'studio-notice-welcome-2026-12', END = new Date('2026-12-11T00:00:00+09:00');
+      // 공지: 연말 트리 이벤트 (2026-12-24 사용자 요청, 서울 2027-01-08 0시 = 새 소원 걸기가 닫힐 때 내려감). 새 공지를 쓸 때 문구·KEY·END를 바꾼다
+      var KEY = 'studio-notice-xmas-tree-2026', END = new Date('2027-01-08T00:00:00+09:00');
       var n = document.getElementById('notice'), b = document.getElementById('noticeClose');
       var closed = false; try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
       if (!closed && new Date() < END) n.hidden = false;
