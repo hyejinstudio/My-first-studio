@@ -12,4 +12,5 @@
 | 서버 | hang_wish / list_wishes / report_wish (docs/site/leaderboard-v12-wishes.sql, v13-wishes-anon.sql). 서울 1/8 0시 닫힘 | 사이트(CEO) 채팅 |
 | 그림 | 디자인실이 `preview/xmas-tree-art/art.js`(SwioTreeArt)로 제공, 게임에는 복사해서 넣음(preview 경로에 의존하지 않음) | 혜진님 「트리 디자인해야지」 |
 | 양말 슬롯 | 폰 21개 / 넓은 화면 30개, 전구 24개, 꼬리표 최대 3줄 | art-ui.md |
+| 모두의 트리 꼬리표 제목 | 「누군가의 소원」 제목 없이 **소원 글 + 날짜만**(작은 꼬리표·크게 보기 둘 다). 내 카드의 「○○의 소원」(이름 적었을 때만)은 유지 | 혜진님 「누군가의 소원이라는 말도 빼도될든」 |
 | 순위표 | 없음. leaderboard.js 불러오지 않음 | 기획안 |
