@@ -159,6 +159,19 @@
   .fbbtn.evbtn span { max-width: none; }
   .fbbtn.evbtn.ev2 { background: var(--paper); }
   .nobr { white-space: nowrap; }
+  /* 공지 버튼은 작게, 한 줄에 여러 개 (2026-12-25 공지가 세로로 길어 보인다는 요청) */
+  .notice .bubble { gap: 8px; }
+  .notice .bubble p { flex-basis: 100%; }
+  .notice .fbbtn { height: 40px; font-size: 16px; padding: 0 14px; gap: 6px; }
+  .notice .fbbtn svg { width: 17px; height: 17px; }
+  @media (max-width: 639px) {
+    .notice { gap: 10px; }
+    .notice .nm { width: 60px; height: 58px; }
+    .notice .bubble { padding: 12px 40px 12px 14px; }
+    .notice .bubble p { font-size: 15px; line-height: 1.55; }
+    .notice .fbbtn { height: 38px; font-size: 15px; padding: 0 11px; }
+    .notice .bubble { gap: 8px 6px; }
+  }
   .fbbtn { height: 46px; font-size: 17px; padding: 0 16px; background: var(--t-mint); box-shadow: 2px 3px 0 var(--shadow); }
   .nclose {
     position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; border-radius: 12px;
@@ -415,10 +428,10 @@
   <div class="notice" id="notice" role="status" hidden>
     <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-hype"/></svg>
     <div class="bubble">
-      <p><span class="who">쉬오의 공지</span>🎄 <b>연말 이벤트!</b> <span class="nobr">「쉬오의 연말 트리」를</span> 꾸미고 양말에 소원을 걸어 보세요. <b>모두의 트리</b>에서 다른 사람들의 소원도 볼 수 있어요!</p>
-      <a class="chip fbbtn evbtn" href="games/xmas-tree/"><span>트리 꾸미러 가기</span></a>
-      <a class="chip fbbtn evbtn ev2" href="games/xmas-tree/#all"><span>모두의 트리 보러 가기</span></a>
-      <button class="chip fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백 보내기</span></button>
+      <p><span class="who">쉬오의 공지</span>🎄 <b>연말 이벤트!</b> 트리를 꾸미고 양말에 소원을 걸어 보세요!</p>
+      <a class="chip fbbtn evbtn" href="games/xmas-tree/"><span>트리 꾸미기</span></a>
+      <a class="chip fbbtn evbtn ev2" href="games/xmas-tree/#all"><span>모두의 트리</span></a>
+      <button class="chip fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백</span></button>
       <button class="nclose" type="button" id="noticeClose" aria-label="공지 닫기">×</button>
     </div>
   </div>
