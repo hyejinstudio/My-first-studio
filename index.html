@@ -159,18 +159,25 @@
   .fbbtn.evbtn span { max-width: none; }
   .fbbtn.evbtn.ev2 { background: var(--paper); }
   .nobr { white-space: nowrap; }
-  /* 공지 버튼은 작게, 한 줄에 여러 개 (2026-12-25 공지가 세로로 길어 보인다는 요청) */
+  /* 공지 버튼: 작게, 셋 다 한 줄 (2026-12-25 사용자 요청) */
   .notice .bubble { gap: 8px; }
   .notice .bubble p { flex-basis: 100%; }
-  .notice .fbbtn { height: 40px; font-size: 16px; padding: 0 14px; gap: 6px; }
+  .nbtns { flex-basis: 100%; display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; min-width: 0; }
+  .notice .fbbtn { height: 40px; font-size: 16px; padding: 0 14px; gap: 6px; box-shadow: 2px 3px 0 var(--shadow); }
   .notice .fbbtn svg { width: 17px; height: 17px; }
   @media (max-width: 639px) {
     .notice { gap: 10px; }
     .notice .nm { width: 60px; height: 58px; }
     .notice .bubble { padding: 12px 40px 12px 14px; }
     .notice .bubble p { font-size: 15px; line-height: 1.55; }
-    .notice .fbbtn { height: 38px; font-size: 15px; padding: 0 11px; }
-    .notice .bubble { gap: 8px 6px; }
+    .nbtns { gap: 5px; margin-right: -28px; }   /* 닫기 버튼 아래 빈 자리까지 씀 */
+    .notice .fbbtn { height: 34px; font-size: clamp(12px, 3.5vw, 15px); padding: 0 clamp(7px, 2.2vw, 11px); border-width: 2.5px; gap: 4px; }
+    .notice .fbbtn svg { width: 14px; height: 14px; }
+  }
+  @media (max-width: 339px) { .notice .nm, .notice .bubble::before { display: none; } }   /* 아주 좁은 폰은 쉬오 얼굴을 빼서 버튼 자리 확보 */
+  @media (max-width: 379px) {   /* 좁은 폰: 피드백 아이콘을 빼고 버튼 글씨를 줄여 셋이 한 줄에 */
+    .notice .fbbtn { font-size: clamp(11px, 3.6vw, 14px); padding: 0 clamp(6px, 2vw, 9px); }
+    .notice .fbbtn svg { display: none; }
   }
   .fbbtn { height: 46px; font-size: 17px; padding: 0 16px; background: var(--t-mint); box-shadow: 2px 3px 0 var(--shadow); }
   .nclose {
@@ -428,10 +435,12 @@
   <div class="notice" id="notice" role="status" hidden>
     <svg class="nm breathe" viewBox="-6 -10 132 128" aria-hidden="true"><use href="#m-hype"/></svg>
     <div class="bubble">
-      <p><span class="who">쉬오의 공지</span>🎄 <b>연말 이벤트!</b> 트리를 꾸미고 양말에 소원을 걸어 보세요!</p>
+      <p><span class="who">쉬오의 공지</span>🎄 <b>연말 이벤트!</b> 쉬오의 트리를 꾸미고 양말에 소원을 걸어 보세요. 다른 사람들 소원도 구경할 수 있어요!</p>
+      <div class="nbtns">
       <a class="chip fbbtn evbtn" href="games/xmas-tree/"><span>트리 꾸미기</span></a>
       <a class="chip fbbtn evbtn ev2" href="games/xmas-tree/#all"><span>모두의 트리</span></a>
       <button class="chip fbbtn" id="fbBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7 7 0 0 1-10.3 6.2L5 19.5l1.3-4.2A7 7 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg><span>피드백</span></button>
+      </div>
       <button class="nclose" type="button" id="noticeClose" aria-label="공지 닫기">×</button>
     </div>
   </div>
