@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /lab/
+Disallow: /preview/
+Allow: /preview/swio-b/
+
+Sitemap: https://swioarcade.com/sitemap.xml

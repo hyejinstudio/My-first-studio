@@ -26,7 +26,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html robots.txt sitemap.xml _site/
           cp -r games _site/
           cp -r lib _site/
           cp -r lab _site/
