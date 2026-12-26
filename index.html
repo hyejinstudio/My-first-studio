@@ -416,8 +416,183 @@
     if (window.MutationObserver) new MutationObserver(apply).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
   })();
 </script>
+<!-- 새해 단발 테마 (2026-12-31 ~ 2027-01-03 KST만 켜짐, 켜져 있는 동안 크리스마스 테마보다 우선) -->
+<style id="ny-theme">
+/* 새해 단발 테마 — html에 .ny 가 붙을 때만 적용. 일반(라이트) = .ny-light 「새해 아침 해돋이」, 다크 = .ny-dark 「제야의 밤」.
+     색 변수와 장식만 바꾸고 카드 크기·배치는 그대로. 번쩍임 없음(불꽃은 3초에 걸쳐 피고 4초에 걸쳐 사라짐), 움직임 줄이기 설정이면 모두 멈춤. */
+
+  /* ---- 공통 그림 (쉬오 양털 모자, 카드 스티커, NEW 복주머니) ---- */
+  :root.ny {
+    --ny-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -10 132 128'%3E %3Cdefs%3E%3CclipPath id='nb'%3E%3Cpath d='M17 50 C40 39 80 37 103 47 C105 52 104 57 101 60 C78 51 42 52 20 62 C16 58 15 54 17 50 Z'/%3E%3C/clipPath%3E%3C/defs%3E %3Cg fill='%2322263a' stroke='%2322263a' stroke-width='9'%3E%3Ccircle cx='28' cy='42' r='10'/%3E%3Ccircle cx='38' cy='32' r='11'/%3E%3Ccircle cx='51' cy='25' r='12'/%3E%3Ccircle cx='66' cy='25' r='12'/%3E%3Ccircle cx='80' cy='31' r='11'/%3E%3Ccircle cx='91' cy='41' r='10'/%3E%3Ccircle cx='60' cy='38' r='18'/%3E%3Ccircle cx='44' cy='40' r='12'/%3E%3Ccircle cx='76' cy='40' r='12'/%3E%3C/g%3E %3Cg fill='%23fbf4e6'%3E%3Ccircle cx='28' cy='42' r='10'/%3E%3Ccircle cx='38' cy='32' r='11'/%3E%3Ccircle cx='51' cy='25' r='12'/%3E%3Ccircle cx='66' cy='25' r='12'/%3E%3Ccircle cx='80' cy='31' r='11'/%3E%3Ccircle cx='91' cy='41' r='10'/%3E%3Ccircle cx='60' cy='38' r='18'/%3E%3Ccircle cx='44' cy='40' r='12'/%3E%3Ccircle cx='76' cy='40' r='12'/%3E%3C/g%3E %3Cpath d='M40 30 q4 -4 8 0 M58 22 q4 -4 8 0 M72 32 q4 -4 8 0 M50 40 q4 -4 8 0 M64 42 q4 -4 8 0' fill='none' stroke='%23e3d6bf' stroke-width='2.6' stroke-linecap='round'/%3E %3Cg clip-path='url(%23nb)'%3E%3Crect x='12' y='30' width='12' height='40' fill='%23d0644f'/%3E%3Crect x='24' y='30' width='12' height='40' fill='%23f0c25a'/%3E%3Crect x='36' y='30' width='12' height='40' fill='%2374b08c'/%3E%3Crect x='48' y='30' width='12' height='40' fill='%236f97c8'/%3E%3Crect x='60' y='30' width='12' height='40' fill='%23e4a3b4'/%3E%3Crect x='72' y='30' width='12' height='40' fill='%23fbf4e6'/%3E%3Crect x='84' y='30' width='12' height='40' fill='%23d0644f'/%3E%3Crect x='96' y='30' width='12' height='40' fill='%23f0c25a'/%3E%3C/g%3E %3Cpath d='M17 50 C40 39 80 37 103 47 C105 52 104 57 101 60 C78 51 42 52 20 62 C16 58 15 54 17 50 Z' fill='none' stroke='%2322263a' stroke-width='4.5' stroke-linejoin='round'/%3E %3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath d='M36 31 C27 21 13 24 13 35 C13 43 23 44 25 38 C26 34 21 32 19 35' stroke='%2322263a' stroke-width='10'/%3E%3Cpath d='M84 31 C93 21 107 24 107 35 C107 43 97 44 95 38 C94 34 99 32 101 35' stroke='%2322263a' stroke-width='10'/%3E %3Cpath d='M36 31 C27 21 13 24 13 35 C13 43 23 44 25 38 C26 34 21 32 19 35' stroke='%23dcbc8e' stroke-width='4.6'/%3E%3Cpath d='M84 31 C93 21 107 24 107 35 C107 43 97 44 95 38 C94 34 99 32 101 35' stroke='%23dcbc8e' stroke-width='4.6'/%3E %3C/g%3E%3C/svg%3E");
+    --ny-pouch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 106 106'%3E %3Cg stroke='%2322263a' stroke-width='4' stroke-linejoin='round'%3E %3Cpath d='M31 22 C25 12 31 3 38 9 C42 1 47 6 50 3 C53 6 58 1 62 9 C69 3 75 12 69 22 Z' fill='%23d96a52'/%3E %3Cpath d='M30 30 C8 42 2 66 9 82 C15 96 33 100 50 100 C67 100 85 96 91 82 C98 66 92 42 70 30 Z' fill='%23c9533f'/%3E %3C/g%3E %3Cpath d='M14 84 Q50 97 86 84' fill='none' stroke='%23e9c46a' stroke-width='3.4' stroke-linecap='round' opacity='.95'/%3E %3Cg fill='%23e9c46a'%3E%3Ccircle cx='24' cy='74' r='2.4'/%3E%3Ccircle cx='76' cy='74' r='2.4'/%3E%3Ccircle cx='50' cy='90' r='2.4'/%3E%3C/g%3E %3Cpath d='M27 28 Q50 36 73 28' fill='none' stroke='%2322263a' stroke-width='10' stroke-linecap='round'/%3E %3Cpath d='M27 28 Q50 36 73 28' fill='none' stroke='%23e9c46a' stroke-width='5' stroke-linecap='round'/%3E %3Cpath d='M73 30 C80 34 84 42 80 50 M73 30 C84 30 90 36 90 44' fill='none' stroke='%2322263a' stroke-width='6.5' stroke-linecap='round'/%3E %3Cpath d='M73 30 C80 34 84 42 80 50 M73 30 C84 30 90 36 90 44' fill='none' stroke='%23e9c46a' stroke-width='3' stroke-linecap='round'/%3E %3Ccircle cx='73' cy='30' r='5' fill='%23e9c46a' stroke='%2322263a' stroke-width='3'/%3E %3C/svg%3E");
+    --ny-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E %3Cpath d='M3 7 H61 L54 20 L61 33 H3 L10 20 Z' fill='%23ecc56a' stroke='%2322263a' stroke-width='3' stroke-linejoin='round'/%3E %3Cpath d='M10 11 H54' stroke='%23fff' stroke-opacity='.55' stroke-width='1.8' stroke-linecap='round'/%3E %3Cg transform='translate(-2.5 0)' fill='none' stroke='%2322263a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath d='M14 16.5 C14 12 22 12 22 16.2 C22 20 14 22.5 14 27 H22'/%3E %3Cellipse cx='29.5' cy='20' rx='3.8' ry='7'/%3E %3Cpath d='M36 16.5 C36 12 44 12 44 16.2 C44 20 36 22.5 36 27 H44'/%3E %3Cpath d='M47.5 13 H55 L50 27'/%3E %3C/g%3E%3C/svg%3E");
+    --ny-sheep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E %3Cg fill='%2322263a' stroke='%2322263a' stroke-width='5.5'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Ccircle cx='30' cy='13' r='9'/%3E%3Ccircle cx='42' cy='15' r='9'/%3E%3Ccircle cx='50' cy='24' r='8'/%3E%3Ccircle cx='44' cy='33' r='9'/%3E%3Ccircle cx='30' cy='35' r='9'/%3E%3Ccircle cx='18' cy='30' r='8'/%3E%3Ccircle cx='32' cy='24' r='13'/%3E%3C/g%3E %3Cg fill='%23fbf4e6'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Ccircle cx='30' cy='13' r='9'/%3E%3Ccircle cx='42' cy='15' r='9'/%3E%3Ccircle cx='50' cy='24' r='8'/%3E%3Ccircle cx='44' cy='33' r='9'/%3E%3Ccircle cx='30' cy='35' r='9'/%3E%3Ccircle cx='18' cy='30' r='8'/%3E%3Ccircle cx='32' cy='24' r='13'/%3E%3C/g%3E %3Cellipse cx='32' cy='28' rx='9.5' ry='8.5' fill='%23f1dcc0' stroke='%2322263a' stroke-width='2.6'/%3E %3Cg fill='%2322263a'%3E%3Ccircle cx='28.6' cy='27' r='1.5'/%3E%3Ccircle cx='35.4' cy='27' r='1.5'/%3E%3C/g%3E %3Cpath d='M30.4 31 Q32 32.6 33.6 31' fill='none' stroke='%2322263a' stroke-width='1.4' stroke-linecap='round'/%3E %3Cg fill='%23f6a08c' opacity='.85'%3E%3Cellipse cx='26' cy='30.5' rx='2' ry='1.2'/%3E%3Cellipse cx='38' cy='30.5' rx='2' ry='1.2'/%3E%3C/g%3E %3Cg fill='none' stroke-linecap='round'%3E %3Cpath d='M22 21 C16 15 8 19 10 25 C11 29 16 28 15 25' stroke='%2322263a' stroke-width='6'/%3E %3Cpath d='M42 21 C48 15 56 19 54 25 C53 29 48 28 49 25' stroke='%2322263a' stroke-width='6'/%3E %3Cpath d='M22 21 C16 15 8 19 10 25 C11 29 16 28 15 25' stroke='%23dcbc8e' stroke-width='2.6'/%3E %3Cpath d='M42 21 C48 15 56 19 54 25 C53 29 48 28 49 25' stroke='%23dcbc8e' stroke-width='2.6'/%3E %3C/g%3E%3C/svg%3E");
+    --ny-knot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E %3Cpath d='M20 3 C14 3 14 11 20 11 C26 11 26 3 20 3 Z' fill='none' stroke='%2322263a' stroke-width='5'/%3E %3Cpath d='M20 3 C14 3 14 11 20 11 C26 11 26 3 20 3 Z' fill='none' stroke='%23c8553d' stroke-width='2.2'/%3E %3Cg fill='%23c8553d' stroke='%2322263a' stroke-width='2.6'%3E%3Ccircle cx='20' cy='14' r='5.5'/%3E%3Ccircle cx='12.5' cy='21' r='5.5'/%3E%3Ccircle cx='27.5' cy='21' r='5.5'/%3E%3Ccircle cx='20' cy='28' r='5.5'/%3E%3C/g%3E %3Crect x='16' y='17' width='8' height='8' rx='1.5' transform='rotate(45 20 21)' fill='%23e9c46a' stroke='%2322263a' stroke-width='2.2'/%3E %3Cpath d='M14 37 H26 L28.5 53 H11.5 Z' fill='%23c8553d' stroke='%2322263a' stroke-width='2.6' stroke-linejoin='round'/%3E %3Cpath d='M17 40 L16 51 M20 40 V51 M23 40 L24 51' stroke='%239e3a2a' stroke-width='1.4' stroke-linecap='round'/%3E %3Ccircle cx='20' cy='35' r='3.6' fill='%23e9c46a' stroke='%2322263a' stroke-width='2.2'/%3E %3C/svg%3E");
+    --ny-fw-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23e9c46a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M15.0 0.0 L34.0 0.0'/%3E%3Ccircle cx='42.0' cy='0.0' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M13.5 6.5 L30.6 14.8'/%3E%3Ccircle cx='37.8' cy='18.2' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M9.4 11.7 L21.2 26.6'/%3E%3Ccircle cx='26.2' cy='32.8' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M3.3 14.6 L7.6 33.1'/%3E%3Ccircle cx='9.3' cy='40.9' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-3.3 14.6 L-7.6 33.1'/%3E%3Ccircle cx='-9.3' cy='40.9' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-9.4 11.7 L-21.2 26.6'/%3E%3Ccircle cx='-26.2' cy='32.8' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-13.5 6.5 L-30.6 14.8'/%3E%3Ccircle cx='-37.8' cy='18.2' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-15.0 0.0 L-34.0 0.0'/%3E%3Ccircle cx='-42.0' cy='0.0' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-13.5 -6.5 L-30.6 -14.8'/%3E%3Ccircle cx='-37.8' cy='-18.2' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-9.4 -11.7 L-21.2 -26.6'/%3E%3Ccircle cx='-26.2' cy='-32.8' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M-3.3 -14.6 L-7.6 -33.1'/%3E%3Ccircle cx='-9.3' cy='-40.9' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M3.3 -14.6 L7.6 -33.1'/%3E%3Ccircle cx='9.3' cy='-40.9' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M9.4 -11.7 L21.2 -26.6'/%3E%3Ccircle cx='26.2' cy='-32.8' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3Cpath d='M13.5 -6.5 L30.6 -14.8'/%3E%3Ccircle cx='37.8' cy='-18.2' r='2.6' fill='%23e9c46a' stroke='none'/%3E%3C/g%3E%3Cg fill='%23f3e6c4'%3E%3Ccircle cx='7.8' cy='1.6' r='1.7'/%3E%3Ccircle cx='4.4' cy='6.7' r='1.7'/%3E%3Ccircle cx='-1.6' cy='7.8' r='1.7'/%3E%3Ccircle cx='-6.7' cy='4.4' r='1.7'/%3E%3Ccircle cx='-7.8' cy='-1.6' r='1.7'/%3E%3Ccircle cx='-4.4' cy='-6.7' r='1.7'/%3E%3Ccircle cx='1.6' cy='-7.8' r='1.7'/%3E%3Ccircle cx='6.7' cy='-4.4' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+    --ny-fw-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23f3e6c4' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M15.0 0.0 L34.0 0.0'/%3E%3Ccircle cx='42.0' cy='0.0' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M13.5 6.5 L30.6 14.8'/%3E%3Ccircle cx='37.8' cy='18.2' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M9.4 11.7 L21.2 26.6'/%3E%3Ccircle cx='26.2' cy='32.8' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M3.3 14.6 L7.6 33.1'/%3E%3Ccircle cx='9.3' cy='40.9' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-3.3 14.6 L-7.6 33.1'/%3E%3Ccircle cx='-9.3' cy='40.9' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-9.4 11.7 L-21.2 26.6'/%3E%3Ccircle cx='-26.2' cy='32.8' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-13.5 6.5 L-30.6 14.8'/%3E%3Ccircle cx='-37.8' cy='18.2' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-15.0 0.0 L-34.0 0.0'/%3E%3Ccircle cx='-42.0' cy='0.0' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-13.5 -6.5 L-30.6 -14.8'/%3E%3Ccircle cx='-37.8' cy='-18.2' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-9.4 -11.7 L-21.2 -26.6'/%3E%3Ccircle cx='-26.2' cy='-32.8' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M-3.3 -14.6 L-7.6 -33.1'/%3E%3Ccircle cx='-9.3' cy='-40.9' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M3.3 -14.6 L7.6 -33.1'/%3E%3Ccircle cx='9.3' cy='-40.9' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M9.4 -11.7 L21.2 -26.6'/%3E%3Ccircle cx='26.2' cy='-32.8' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3Cpath d='M13.5 -6.5 L30.6 -14.8'/%3E%3Ccircle cx='37.8' cy='-18.2' r='2.6' fill='%23f3e6c4' stroke='none'/%3E%3C/g%3E%3Cg fill='%23e9c46a'%3E%3Ccircle cx='7.8' cy='1.6' r='1.7'/%3E%3Ccircle cx='4.4' cy='6.7' r='1.7'/%3E%3Ccircle cx='-1.6' cy='7.8' r='1.7'/%3E%3Ccircle cx='-6.7' cy='4.4' r='1.7'/%3E%3Ccircle cx='-7.8' cy='-1.6' r='1.7'/%3E%3Ccircle cx='-4.4' cy='-6.7' r='1.7'/%3E%3Ccircle cx='1.6' cy='-7.8' r='1.7'/%3E%3Ccircle cx='6.7' cy='-4.4' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+    --ny-fw-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23e8a9b8' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M15.0 0.0 L34.0 0.0'/%3E%3Ccircle cx='42.0' cy='0.0' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M13.5 6.5 L30.6 14.8'/%3E%3Ccircle cx='37.8' cy='18.2' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M9.4 11.7 L21.2 26.6'/%3E%3Ccircle cx='26.2' cy='32.8' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M3.3 14.6 L7.6 33.1'/%3E%3Ccircle cx='9.3' cy='40.9' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-3.3 14.6 L-7.6 33.1'/%3E%3Ccircle cx='-9.3' cy='40.9' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-9.4 11.7 L-21.2 26.6'/%3E%3Ccircle cx='-26.2' cy='32.8' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-13.5 6.5 L-30.6 14.8'/%3E%3Ccircle cx='-37.8' cy='18.2' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-15.0 0.0 L-34.0 0.0'/%3E%3Ccircle cx='-42.0' cy='0.0' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-13.5 -6.5 L-30.6 -14.8'/%3E%3Ccircle cx='-37.8' cy='-18.2' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-9.4 -11.7 L-21.2 -26.6'/%3E%3Ccircle cx='-26.2' cy='-32.8' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M-3.3 -14.6 L-7.6 -33.1'/%3E%3Ccircle cx='-9.3' cy='-40.9' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M3.3 -14.6 L7.6 -33.1'/%3E%3Ccircle cx='9.3' cy='-40.9' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M9.4 -11.7 L21.2 -26.6'/%3E%3Ccircle cx='26.2' cy='-32.8' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3Cpath d='M13.5 -6.5 L30.6 -14.8'/%3E%3Ccircle cx='37.8' cy='-18.2' r='2.6' fill='%23e8a9b8' stroke='none'/%3E%3C/g%3E%3Cg fill='%23f3e6c4'%3E%3Ccircle cx='7.8' cy='1.6' r='1.7'/%3E%3Ccircle cx='4.4' cy='6.7' r='1.7'/%3E%3Ccircle cx='-1.6' cy='7.8' r='1.7'/%3E%3Ccircle cx='-6.7' cy='4.4' r='1.7'/%3E%3Ccircle cx='-7.8' cy='-1.6' r='1.7'/%3E%3Ccircle cx='-4.4' cy='-6.7' r='1.7'/%3E%3Ccircle cx='1.6' cy='-7.8' r='1.7'/%3E%3Ccircle cx='6.7' cy='-4.4' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ---- 라이트 「새해 아침 해돋이」: 연한 하늘 → 크림·살구, 주황 해 ---- */
+  :root.ny.ny-light {
+    --bg: #fbefe0; --on-bg: #2a2530; --on-bg-2: #5a3f27; --shadow: #22263a;
+    --ny-sky: linear-gradient(180deg, #e4eef3 0%, #f6efe4 45%, #fde6cc 100%);
+    --ny-dot: rgba(196,146,58,.17);
+    --ny-hill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E %3Cpath d='M0 26 C40 14 70 12 110 24 C150 36 180 10 230 12 C280 14 300 30 340 24 C370 20 390 16 400 18 V60 H0 Z' fill='%23f2d3b4'/%3E %3Cpath d='M0 40 C50 30 90 34 140 40 C190 46 230 30 280 32 C330 34 360 44 400 38 V60 H0 Z' fill='%23eac09c'/%3E %3C/svg%3E");
+    --ny-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z' fill='%23d9a441'/%3E%3C/svg%3E");
+    --ny-accent: #b8432b;
+    color-scheme: light;
+  }
+  /* ---- 다크 「제야의 밤」: 남색 밤하늘, 천천히 피는 금·크림·연분홍 불꽃, 작은 별 ---- */
+  :root.ny.ny-dark {
+    --bg: #121a35; --on-bg: #eef2f8; --on-bg-2: #c3cbe0; --shadow: rgba(4,8,22,.62);
+    --ny-sky: linear-gradient(180deg, #0f1730 0%, #18213f 60%, #262645 100%);
+    --ny-dot: rgba(233,214,160,.05);
+    --ny-hill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E %3Cpath d='M0 26 C40 14 70 12 110 24 C150 36 180 10 230 12 C280 14 300 30 340 24 C370 20 390 16 400 18 V60 H0 Z' fill='%23151d3b'/%3E %3Cpath d='M0 40 C50 30 90 34 140 40 C190 46 230 30 280 32 C330 34 360 44 400 38 V60 H0 Z' fill='%230c1229'/%3E %3C/svg%3E");
+    --ny-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z' fill='%23f3e6c4'/%3E%3C/svg%3E");
+    --ny-accent: #b23c31;
+    color-scheme: dark;
+  }
+  html.ny body::before { display: none; }
+
+  /* ---- 장식 층 (뒤쪽, 터치 통과) ---- */
+  html.ny #ny-deco {
+    display: block !important; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background: radial-gradient(var(--ny-dot) 1.6px, transparent 2px) 0 0 / 18px 18px, var(--ny-sky);
+  }
+  html.ny #ny-deco > * { position: absolute; display: block; pointer-events: none; }
+  /* 해: 산 너머로 9초에 걸쳐 한 번 떠오르고 멈춤 */
+  html.ny .ny-sun {
+    right: -8vw; bottom: 3vh; width: min(62vw, 440px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #f5ad66 0 48%, rgba(245,173,102,.24) 49% 62%, rgba(245,173,102,.1) 63% 78%, transparent 79%);
+    animation: ny-rise 9s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes ny-rise { from { transform: translateY(30vh); } }
+  html.ny .ny-hill { left: 0; right: 0; bottom: 0; height: 17vh; background: var(--ny-hill) center bottom / 100% 100% no-repeat; }
+  /* 반짝이(라이트 금빛)·별(다크 크림): 천천히 숨쉬듯 */
+  html.ny .ny-st {
+    left: var(--x); top: var(--y); width: var(--s); height: var(--s); opacity: .7;
+    background: var(--ny-star) center / 100% 100% no-repeat;
+    animation: ny-twinkle var(--d) ease-in-out var(--dl) infinite;
+  }
+  @keyframes ny-twinkle { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
+  html.ny.ny-light #ny-deco .ny-st:nth-of-type(n+7) { display: none; }   /* 라이트는 반짝이 6개만 */
+  /* 불꽃(다크만): 3초에 걸쳐 피고, 4초에 걸쳐 사라짐 — 번쩍임 없음, 최대 불투명도 .7 */
+  html.ny .ny-fw {
+    left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: 0;
+    background: var(--ny-fw-gold) center / 100% 100% no-repeat;
+    animation: ny-bloom 13s cubic-bezier(.25,.6,.35,1) var(--dl) infinite;
+  }
+  html.ny .ny-fw.c { background-image: var(--ny-fw-cream); }
+  html.ny .ny-fw.p { background-image: var(--ny-fw-pink); }
+  @keyframes ny-bloom {
+    0% { opacity: 0; transform: scale(.3) rotate(0deg); }
+    23% { opacity: .7; transform: scale(1) rotate(8deg); }
+    40% { opacity: .5; transform: scale(1.06) translateY(4px) rotate(10deg); }
+    54%, 100% { opacity: 0; transform: scale(1.1) translateY(10px) rotate(12deg); }
+  }
+  html.ny.ny-light #ny-deco .ny-fw, html.ny.ny-dark #ny-deco .ny-sun { display: none; }
+
+  /* ---- 쉬오에게 양털 모자(색동 띠 + 동글 뿔) — 마스코트 그림과 같은 좌표로 겹침 ---- */
+  html.ny .logo { position: relative; }
+  html.ny .logo::after {
+    content: ""; position: absolute; left: 0; top: 0; width: clamp(250px, 46vw, 470px); aspect-ratio: 640 / 210; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 210'%3E%3Cg transform='translate(6 22) scale(1.32)'%3E %3Cdefs%3E%3CclipPath id='nb'%3E%3Cpath d='M17 50 C40 39 80 37 103 47 C105 52 104 57 101 60 C78 51 42 52 20 62 C16 58 15 54 17 50 Z'/%3E%3C/clipPath%3E%3C/defs%3E %3Cg fill='%2322263a' stroke='%2322263a' stroke-width='9'%3E%3Ccircle cx='28' cy='42' r='10'/%3E%3Ccircle cx='38' cy='32' r='11'/%3E%3Ccircle cx='51' cy='25' r='12'/%3E%3Ccircle cx='66' cy='25' r='12'/%3E%3Ccircle cx='80' cy='31' r='11'/%3E%3Ccircle cx='91' cy='41' r='10'/%3E%3Ccircle cx='60' cy='38' r='18'/%3E%3Ccircle cx='44' cy='40' r='12'/%3E%3Ccircle cx='76' cy='40' r='12'/%3E%3C/g%3E %3Cg fill='%23fbf4e6'%3E%3Ccircle cx='28' cy='42' r='10'/%3E%3Ccircle cx='38' cy='32' r='11'/%3E%3Ccircle cx='51' cy='25' r='12'/%3E%3Ccircle cx='66' cy='25' r='12'/%3E%3Ccircle cx='80' cy='31' r='11'/%3E%3Ccircle cx='91' cy='41' r='10'/%3E%3Ccircle cx='60' cy='38' r='18'/%3E%3Ccircle cx='44' cy='40' r='12'/%3E%3Ccircle cx='76' cy='40' r='12'/%3E%3C/g%3E %3Cpath d='M40 30 q4 -4 8 0 M58 22 q4 -4 8 0 M72 32 q4 -4 8 0 M50 40 q4 -4 8 0 M64 42 q4 -4 8 0' fill='none' stroke='%23e3d6bf' stroke-width='2.6' stroke-linecap='round'/%3E %3Cg clip-path='url(%23nb)'%3E%3Crect x='12' y='30' width='12' height='40' fill='%23d0644f'/%3E%3Crect x='24' y='30' width='12' height='40' fill='%23f0c25a'/%3E%3Crect x='36' y='30' width='12' height='40' fill='%2374b08c'/%3E%3Crect x='48' y='30' width='12' height='40' fill='%236f97c8'/%3E%3Crect x='60' y='30' width='12' height='40' fill='%23e4a3b4'/%3E%3Crect x='72' y='30' width='12' height='40' fill='%23fbf4e6'/%3E%3Crect x='84' y='30' width='12' height='40' fill='%23d0644f'/%3E%3Crect x='96' y='30' width='12' height='40' fill='%23f0c25a'/%3E%3C/g%3E %3Cpath d='M17 50 C40 39 80 37 103 47 C105 52 104 57 101 60 C78 51 42 52 20 62 C16 58 15 54 17 50 Z' fill='none' stroke='%2322263a' stroke-width='4.5' stroke-linejoin='round'/%3E %3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath d='M36 31 C27 21 13 24 13 35 C13 43 23 44 25 38 C26 34 21 32 19 35' stroke='%2322263a' stroke-width='10'/%3E%3Cpath d='M84 31 C93 21 107 24 107 35 C107 43 97 44 95 38 C94 34 99 32 101 35' stroke='%2322263a' stroke-width='10'/%3E %3Cpath d='M36 31 C27 21 13 24 13 35 C13 43 23 44 25 38 C26 34 21 32 19 35' stroke='%23dcbc8e' stroke-width='4.6'/%3E%3Cpath d='M84 31 C93 21 107 24 107 35 C107 43 97 44 95 38 C94 34 99 32 101 35' stroke='%23dcbc8e' stroke-width='4.6'/%3E %3C/g%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  html.ny .hello, html.ny .sec { position: relative; }
+  html.ny .sec { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }   /* 폭 320에서 「놀/까?」 끊김 방지 */
+  html.ny .sec small { white-space: nowrap; }
+  html.ny .hello { --mw: 84px; --mh: 82px; --hf: 22px; }
+  html.ny .end { --mw: 84px; --mh: 82px; --pl: 14px; }
+  html.ny .sec { --mw: 46px; --mh: 45px; }
+  html.ny .notice { --mw: 96px; --mh: 93px; }
+  html.ny .hello::before, html.ny .end::before, html.ny .sec::before, html.ny .notice::before {
+    content: ""; position: absolute; z-index: 1; left: var(--pl, 0px); top: calc(50% - var(--mh) / 2); width: var(--mw); height: var(--mh);
+    background: var(--ny-cap) center / 100% 100% no-repeat; pointer-events: none;
+    transform-origin: 50% 92%; animation: breathe 3.6s ease-in-out infinite;
+  }
+  html.ny .notice::before { top: 4px; }
+
+  /* ---- 인사 말풍선: 새해 인사 (원래 문구는 글자 크기 0) ---- */
+  html.ny .hello .bubble p { font-size: 0; line-height: 0; flex: 0 1 auto; min-width: 0; }
+  html.ny .hello .bubble p::before, html.ny .hello .bubble p::after {
+    display: block; font: 400 var(--hf)/1.3 "Jua", "Noto Sans KR", sans-serif;
+    word-break: keep-all; overflow-wrap: break-word; text-wrap: balance;
+  }
+  html.ny .hello .bubble p::before { content: "새해 복 많이 받아!"; color: var(--ny-accent); }
+  html.ny .hello .bubble p::after { content: "2027년에도 쉬엄쉬엄 놀다 가!"; color: var(--ink); }
+
+  /* ---- 게임 카드: 스티커 3가지 번갈아 (금색 2027 리본 · 아기 양 · 매듭), NEW 도장은 복주머니 ---- */
+  html.ny .game::before {
+    content: ""; position: absolute; z-index: 3; right: -12px; top: -17px; width: 56px; height: 35px; pointer-events: none;
+    background: var(--ny-tag) center / 100% 100% no-repeat; transform: rotate(8deg);
+    filter: drop-shadow(2px 3px 0 var(--shadow));
+  }
+  html.ny .game:nth-child(3n+2)::before { background-image: var(--ny-sheep); width: 54px; height: 41px; top: -19px; transform: rotate(-6deg); }
+  html.ny .game:nth-child(3n)::before { background-image: var(--ny-knot); width: 34px; height: 48px; right: -6px; top: -20px; transform: rotate(5deg); }
+  html.ny .game:first-child::after {
+    background: var(--ny-pouch) center / 100% 100% no-repeat; padding-top: 30%; transform: rotate(-8deg);
+  }
+
+  /* ---- 화면 크기별 ---- */
+  @media (max-width: 639px) {
+    html.ny .hello { --mw: 66px; --mh: 64px; --hf: 19px; }
+    html.ny .notice { --mw: 64px; --mh: 62px; }
+    html.ny .game::before { width: 44px; height: 28px; right: -9px; top: -14px; }
+    html.ny .game:nth-child(3n+2)::before { width: 44px; height: 33px; top: -15px; }
+    html.ny .game:nth-child(3n)::before { width: 28px; height: 40px; right: -5px; top: -17px; }
+    html.ny .ny-hill { height: 12vh; }
+    html.ny .ny-sun { width: 70vw; right: -14vw; bottom: 1vh; }
+  }
+  @media (max-width: 379px) { html.ny .hello { --hf: 17px; } }
+  @media (max-width: 339px) { html.ny .notice::before { display: none; } }
+  @media (min-width: 640px) and (max-width: 899px) {
+    html.ny .end { --mw: 92px; --mh: 90px; }
+  }
+  @media (min-width: 900px) {
+    html.ny .hello { --mw: 120px; --mh: 117px; --hf: 28px; }
+    html.ny .end { --mw: 110px; --mh: 107px; --pl: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.ny .ny-fw { opacity: .5; transform: none; }
+    html.ny .ny-st { opacity: .6; }
+  }
+</style>
+<script id="ny-gate">
+(function () {
+    // 새해 테마: 한국시간 2026-12-31 00:00 ~ 2027-01-04 00:00 에만 켜짐. 일반(라이트) = 새해 아침 해돋이, 다크 = 제야의 밤.
+    // 라이트/다크는 사이트 설정(data-theme)과 기기 설정(prefers-color-scheme)을 따라가고, 바뀌면 바로 반영.
+    // PREVIEW: 시안 페이지 전용(날짜 무시, ?mode=light|dark 로 강제 보기). 루트 index.html 에서는 false.
+    // NY_OVERRIDES_XMAS: 크리스마스 테마(xmas-gate, 이 덩어리보다 앞에 있음)와 동시에 켜지면 새해가 우선 — xmas 클래스를 뗀다.
+    // ?ny=0 이면 끔.
+    var PREVIEW = false;
+    var NY_OVERRIDES_XMAS = true;
+    var START = Date.parse('2026-12-31T00:00:00+09:00'), END = Date.parse('2027-01-04T00:00:00+09:00');
+    var q = location.search, now = Date.now();
+    var on = PREVIEW || (now >= START && now < END);
+    if (/[?&]ny=0/.test(q)) on = false;
+    if (!on) return;
+    var d = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    var force = PREVIEW && (q.match(/[?&]mode=(light|dark)/) || [])[1];
+    if (force) d.setAttribute('data-theme', force);
+    d.classList.add('ny');
+    function apply() {
+      if (NY_OVERRIDES_XMAS && (d.classList.contains('xmas') || d.classList.contains('xmas-b'))) d.classList.remove('xmas', 'xmas-b');
+      var t = d.getAttribute('data-theme');
+      var dark = t === 'dark' || (t !== 'light' && !!(mq && mq.matches));
+      d.classList.toggle('ny-dark', dark);
+      d.classList.toggle('ny-light', !dark);
+      var ms = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < ms.length; i++) ms[i].setAttribute('content', /dark/.test(ms[i].getAttribute('media') || '') ? '#0f1730' : '#e4eef3');
+    }
+    apply();
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+    if (window.MutationObserver) new MutationObserver(apply).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
 </head>
 <body>
+<div class="ny-deco" id="ny-deco" aria-hidden="true" hidden><b class="ny-sun"></b><i class="ny-st" style="--x:9%;--y:8vh;--s:10px;--d:6s;--dl:0s"></i><i class="ny-st" style="--x:50%;--y:37vh;--s:14px;--d:7.5s;--dl:-1.3s"></i><i class="ny-st" style="--x:91%;--y:4vh;--s:8px;--d:5.5s;--dl:-2.6s"></i><i class="ny-st" style="--x:38%;--y:33vh;--s:12px;--d:8s;--dl:-3.9s"></i><i class="ny-st" style="--x:79%;--y:62vh;--s:16px;--d:6.5s;--dl:-5.2s"></i><i class="ny-st" style="--x:26%;--y:29vh;--s:9px;--d:7s;--dl:-6.5s"></i><i class="ny-st" style="--x:67%;--y:58vh;--s:10px;--d:6s;--dl:-1.8s"></i><i class="ny-st" style="--x:14%;--y:25vh;--s:14px;--d:7.5s;--dl:-1.6s"></i><i class="ny-st" style="--x:55%;--y:54vh;--s:8px;--d:5.5s;--dl:-4.9s"></i><i class="ny-st" style="--x:2%;--y:21vh;--s:12px;--d:8s;--dl:-3.7s"></i><i class="ny-st" style="--x:43%;--y:50vh;--s:16px;--d:6.5s;--dl:0s"></i><i class="ny-st" style="--x:84%;--y:17vh;--s:9px;--d:7s;--dl:-0.3s"></i><em class="ny-fw g" style="--x:18%;--y:16vh;--s:min(150px, 38vw);--dl:0s"></em><em class="ny-fw p" style="--x:74%;--y:12vh;--s:min(120px, 31vw);--dl:-4.3s"></em><em class="ny-fw c" style="--x:50%;--y:34vh;--s:min(170px, 44vw);--dl:-8.6s"></em><em class="ny-fw g" style="--x:86%;--y:44vh;--s:min(110px, 28vw);--dl:-2.2s"></em><em class="ny-fw p" style="--x:12%;--y:52vh;--s:min(120px, 31vw);--dl:-6.5s"></em><em class="ny-fw c" style="--x:62%;--y:66vh;--s:min(100px, 26vw);--dl:-10.8s"></em><b class="ny-hill"></b></div>
 <div class="xmas-snow" id="xmas-deco" aria-hidden="true" hidden><i style="--x:12.5%;--y:27vh;--s:12px;--d:34s;--dl:0s"></i><i style="--x:49.5%;--y:80vh;--s:16px;--d:41s;--dl:-7.3s"></i><i style="--x:86.5%;--y:43vh;--s:10px;--d:29s;--dl:-14.6s"></i><i style="--x:26.5%;--y:6vh;--s:14px;--d:38s;--dl:-21.9s"></i><i style="--x:63.5%;--y:59vh;--s:18px;--d:45s;--dl:-29.2s"></i><i style="--x:3.5%;--y:22vh;--s:11px;--d:32s;--dl:-4.5s"></i><i style="--x:40.5%;--y:75vh;--s:15px;--d:36s;--dl:-7.8s"></i><i style="--x:77.5%;--y:38vh;--s:13px;--d:43s;--dl:-8.1s"></i><i style="--x:17.5%;--y:91vh;--s:12px;--d:34s;--dl:-24.4s"></i><i style="--x:54.5%;--y:54vh;--s:16px;--d:41s;--dl:-24.7s"></i><i style="--x:91.5%;--y:17vh;--s:10px;--d:29s;--dl:-15s"></i><i style="--x:31.5%;--y:70vh;--s:14px;--d:38s;--dl:-4.3s"></i><i style="--x:68.5%;--y:33vh;--s:18px;--d:45s;--dl:-42.6s"></i><i style="--x:8.5%;--y:86vh;--s:11px;--d:32s;--dl:-30.9s"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m-sleepy" viewBox="-6 -10 132 128"><path d="M60 30 L64 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="61.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 61.5 5.5)"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><path d="M36 66 Q44 74 52 66" fill="none" stroke="#22263a" stroke-width="4.5" stroke-linecap="round"/><path d="M36 66 l-3 -2.5" stroke="#22263a" stroke-width="3" stroke-linecap="round"/><path d="M68 66 Q76 74 84 66" fill="none" stroke="#22263a" stroke-width="4.5" stroke-linecap="round"/><path d="M84 66 l3 -2.5" stroke="#22263a" stroke-width="3" stroke-linecap="round"/><ellipse cx="31" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M55 80 Q60 84 65 80" fill="none" stroke="#22263a" stroke-width="3.5" stroke-linecap="round"/><rect x="16" y="88" width="88" height="26" rx="12" fill="#67cba8" stroke="#22263a" stroke-width="4.5"/><path d="M24 101 H96" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity=".9"/><ellipse cx="30" cy="90" rx="9" ry="7.5" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="90" cy="90" rx="9" ry="7.5" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/></symbol><symbol id="m-hype" viewBox="-6 -10 132 128"><ellipse cx="14" cy="54" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(-38 14 54)"/><ellipse cx="106" cy="54" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(38 106 54)"/><path d="M60 30 L72 13" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="71.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 71.5 5.5)"/><ellipse cx="42" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="78" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><ellipse cx="31" cy="80" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="80" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M37 61 L49 67.5 L37 74" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 61 L71 67.5 L83 74" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 78 Q60 100 71 78 Z" fill="#22263a" stroke="#22263a" stroke-width="3" stroke-linejoin="round"/><path d="M53.5 87 Q60 83.5 66.5 87 Q64 93.5 60 93.8 Q56 93.5 53.5 87 Z" fill="#f2795e"/></symbol><symbol id="m-wave" viewBox="-6 -10 132 128"><ellipse cx="108" cy="58" rx="7.5" ry="13" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(32 108 58)"/><path d="M60 30 L62 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="58.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 58.5 5.5)"/><ellipse cx="42" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><ellipse cx="78" cy="106" rx="10" ry="6" fill="#fffaf0" stroke="#22263a" stroke-width="4.5"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><ellipse cx="31" cy="81" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="81" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><circle cx="45" cy="68" r="6.5" fill="#22263a"/><circle cx="47" cy="65.6" r="2.2" fill="#fff"/><circle cx="75" cy="68" r="6.5" fill="#22263a"/><circle cx="77" cy="65.6" r="2.2" fill="#fff"/><path d="M52 79 Q60 88 68 79" fill="none" stroke="#22263a" stroke-width="4" stroke-linecap="round"/><ellipse cx="17" cy="92" rx="7" ry="10" fill="#fffaf0" stroke="#22263a" stroke-width="4.5" transform="rotate(20 17 92)"/><path d="M112 34 q5 -4 8 -1 M104 30 q3 -6 8 -6" fill="none" stroke="#22263a" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="m-face" viewBox="-6 -10 132 128"><path d="M60 30 L64 12" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="9" r="10" fill="#f2795e" stroke="#22263a" stroke-width="4.5"/><ellipse cx="61.5" cy="5.5" rx="3.2" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-30 61.5 5.5)"/><path d="M14 84 C14 48 36 26 60 26 C84 26 106 48 106 84 C106 102 88 108 60 108 C32 108 14 102 14 84 Z" fill="#fffaf0" stroke="#22263a" stroke-width="5" stroke-linejoin="round"/><path d="M22 92 C30 102 46 104 60 104 C74 104 90 102 98 92 C92 100 76 102 60 102 C44 102 28 100 22 92 Z" fill="#f1e6cf"/><ellipse cx="36" cy="46" rx="8" ry="4.5" fill="#fff" transform="rotate(-35 36 46)"/><path d="M36 70 Q44 60 52 70" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><path d="M68 70 Q76 60 84 70" fill="none" stroke="#22263a" stroke-width="5" stroke-linecap="round"/><ellipse cx="31" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><ellipse cx="89" cy="82" rx="7.5" ry="4.2" fill="#f6a08c" opacity=".8"/><path d="M53 80 Q60 87 67 80" fill="none" stroke="#22263a" stroke-width="4" stroke-linecap="round"/></symbol></svg>
 <main>
