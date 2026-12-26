@@ -25,6 +25,9 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 - 한국어 줄바꿈(사용자 규칙 2026-12-11): 낱말 중간에서 끊기면 안 된다. 모든 글에 `word-break:keep-all; overflow-wrap:break-word`, 제목·버튼에 `text-wrap:balance`. 한 줄이어야 하는 제목은 `font-size:min(20px,5.2vw)`처럼 폭에 맞춰 줄인다. 폰 폭 320·360·390px에서도 스크린샷으로 확인.
 - 실제 Safari는 확인할 수 없음을 보고에 명시한다.
 
+## 홈에 적용할 때 꼭 남길 것
+- 루트 `index.html` `<head>`의 검색 등록·공유용 줄: `google-site-verification`, `naver-site-verification` meta, `<link rel="canonical">`, `description`, og/twitter meta (홍보실 요청 2026-12-26 — 지우면 검색 등록 확인이 풀림). 디자인을 새로 적용할 때 head를 통째로 바꾸지 말고 이 줄들을 그대로 옮긴다.
+
 ## 하지 않는 것
 - 게임 코드(`games/`, `lab/games/`), `lib/`, `admin/` 동작 코드 수정. 시안 단계에서는 루트 `index.html`도 수정하지 않는다(적용은 사용자가 시안을 고른 뒤 팀장이 지시).
 - git commit/push(팀장 담당).
