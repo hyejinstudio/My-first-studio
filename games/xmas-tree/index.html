@@ -142,7 +142,18 @@
   #cardBtns .row { display: flex; gap: 8px; }
   #cardBtns .row .pb { flex: 1; font-size: 16px; padding: 0 8px; }
   #cSave { height: 52px; font-size: 20px; }
-  #cAgain { align-self: center; }
+  #cAgain { align-self: center; padding: 0 6px; }
+  /* 다른 미니게임도 해 보기(보조): 주 버튼보다 덜, 「←」보다는 잘 보이게 */
+  .more { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px;
+    border: 2px solid var(--on-bg-2); background: rgba(243,239,230,.10); color: var(--on-bg); text-decoration: none; font-family: var(--jua); font-size: 15px;
+    white-space: nowrap; text-wrap: balance; -webkit-tap-highlight-color: transparent; }
+  .more svg { width: 20px; height: 20px; flex: none; }
+  .more:active { transform: translate(1px, 2px); }
+  #cardBtns .row2 { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 339px) { .more { font-size: 14px; padding: 0 10px; } .more svg { display: none; } }
+  #aMore { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); background: rgba(14,24,48,.82); }
+  #aMore:active { transform: translate(-50%, 2px); }
+  #app.land #aMore { position: static; transform: none; order: 0; }
   #app.land #cardOv { flex-direction: row; }
   #app.land #cardBtns { width: 240px; }
 
@@ -240,7 +251,7 @@
       <p id="cardHint" hidden>이미지를 길게 눌러 저장하세요</p>
       <button class="pb sun" id="cSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span id="cSaveT">이미지 저장</span></button>
       <div class="row"><button class="pb" id="cAll" type="button">모두의 트리 보기</button><button class="pb" id="cBack" type="button">트리로</button></div>
-      <button class="linkb" id="cAgain" type="button">다시 꾸미기</button>
+      <div class="row2"><button class="linkb" id="cAgain" type="button">다시 꾸미기</button><a class="more" id="cMore" href="../../" title="쉬엄쉬엄 오락실에 짧은 미니게임이 더 있어요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M7.5 12.5h3M9 11v3"/><circle cx="15" cy="11.5" r="1" fill="currentColor"/><circle cx="17" cy="13.5" r="1" fill="currentColor"/></svg><span>다른 미니게임도 해 보기</span></a></div>
     </div>
   </div>
 
@@ -277,6 +288,7 @@
     <span id="pageNo">1 / 1</span>
     <button class="ib" id="pNext" type="button" aria-label="다음 양말"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
     <span style="flex:1"></span>
+    <a class="more" id="aMore" href="../../" title="쉬엄쉬엄 오락실에 짧은 미니게임이 더 있어요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M7.5 12.5h3M9 11v3"/><circle cx="15" cy="11.5" r="1" fill="currentColor"/><circle cx="17" cy="13.5" r="1" fill="currentColor"/></svg><span>다른 미니게임도 해 보기</span></a>
     <button class="pb" id="pMix" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.6 0 2.6-1.6 3.4-3.5M13 9.5C13.9 8.2 14.9 7 16.5 7H20M17.5 4.5L20 7l-2.5 2.5M17.5 14.5L20 17l-2.5 2.5"/></svg>다른 양말 보기</button>
   </footer>
   <div id="allMsg" hidden></div>
@@ -1700,7 +1712,7 @@ const Sound = (function () {
       var s2 = clamp(Math.min(sW * 0.075, sH2 * 0.14), 40, 110);
       L.sw = { s: s2, y: L.y0 + 0.95 * L.T, x: s2 * 0.8 };
     }
-    var aTop = view === 'all' ? ($('allTop').offsetHeight || 52) : topH, aBot = view === 'all' ? ($('allBot').offsetHeight || 64) : 64;
+    var aTop = view === 'all' ? ($('allTop').offsetHeight || 52) : topH, aBot = (view === 'all' ? ($('allBot').offsetHeight || 64) : 64) + (L.land ? 0 : 52);   // 세로: 아래 바 위 「다른 미니게임」 줄
     var aH = H - aTop - aBot;
     A.T = Math.max(60, Math.min(aH * 0.92, W / 0.80)); A.cx = W / 2; A.y0 = aTop + (aH - 0.97 * A.T) * 0.5; A.wide = A.T >= 560; A.top = aTop; A.bot = H - aBot;
     A.N = A.wide ? 30 : 21;
@@ -2340,6 +2352,7 @@ const Sound = (function () {
   $('bMine').addEventListener('click', function () { Sound.unlock(); Sound.play('uiTap'); exitAll(); });
   $('pPrev').addEventListener('click', function () { Sound.unlock(); allPage(-1); });
   $('pNext').addEventListener('click', function () { Sound.unlock(); allPage(1); });
+  ['cMore', 'aMore'].forEach(function (id) { $(id).addEventListener('click', function () { Sound.unlock(); Sound.play('uiTap'); }); });
   $('pMix').addEventListener('click', function () { Sound.unlock(); Sound.play('uiTap'); if (ALL.state !== 'loading') allLoad('mix'); });
   function pageCount() { var n = ALL.mode === 'mix' ? ALL.items.length : Math.max(ALL.total, ALL.items.length); return Math.max(1, Math.ceil(n / A.N)); }
   function pageItems() { return ALL.items.slice(ALL.page * A.N, ALL.page * A.N + A.N); }
