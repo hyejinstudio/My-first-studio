@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>찾기 퍼즐 테마 시안 3종</title>
+<style>
+  /* 시안 전용 페이지. 글꼴: 숫자는 저장소 안 CactusDigits, 한글은 시스템 글꼴 */
+  @font-face { font-family: "CactusDigits"; src: url("../../lab/games/cloud-sweeper/fonts/cactus-digits-800.woff2") format("woff2");
+    font-weight: 800; font-style: normal; font-display: block; unicode-range: U+002B-002F, U+0030-0039; }
+  :root { --page: #ecebe6; --page-ink: #2b2a28; --num: "CactusDigits", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --ko: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --page: #1b1b1d; --page-ink: #ecebe6; } }
+  html.dark { --page: #1b1b1d; --page-ink: #ecebe6; }
+  html.light { --page: #ecebe6; --page-ink: #2b2a28; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--page-ink); font-family: var(--ko);
+    word-break: keep-all; overflow-wrap: break-word; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  h1, h2, h3, button { text-wrap: balance; }
+  .intro { max-width: 390px; margin: 0 auto; padding: 24px 16px 8px; }
+  .intro h1 { font-size: min(22px, 5.6vw); margin: 0 0 6px; }
+  .intro p { margin: 0; font-size: 14px; line-height: 1.55; opacity: .8; }
+  .modes { display: flex; gap: 8px; margin-top: 12px; }
+  .modes button { font: inherit; font-size: 14px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid currentColor;
+    background: transparent; color: inherit; cursor: pointer; }
+  section.opt { margin: 20px auto 8px; width: 390px; max-width: 100%; }
+  .label { padding: 0 16px 8px; font-size: 15px; font-weight: 700; }
+  .label small { font-weight: 400; opacity: .7; margin-left: 6px; }
+
+  /* ===== 폰 화면 (390×844) ===== */
+  .phone { position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; padding: 14px 0 20px; user-select: none; -webkit-user-select: none; }
+  .topbar { width: 362px; height: 52px; display: flex; align-items: center; gap: 8px; }
+  .ibtn { width: 44px; height: 44px; border-radius: 14px; background: var(--chip); color: var(--ink); display: grid; place-items: center; flex: none;
+    box-shadow: 0 2px 0 var(--chip-edge); }
+  .ibtn svg { width: 22px; height: 22px; }
+  .title { flex: 1; font-size: min(19px, 5vw); font-weight: 800; letter-spacing: -.02em; white-space: nowrap; text-align: center; }
+  .status { width: 362px; height: 40px; margin-top: 8px; display: flex; gap: 8px; }
+  .chip { flex: 1; border-radius: 12px; background: var(--chip); display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 14px; color: var(--ink-2); box-shadow: 0 2px 0 var(--chip-edge); }
+  .chip b { font-family: var(--num); font-weight: 800; font-size: 18px; color: var(--ink); }
+  .chip canvas { width: 24px; height: 24px; }
+  .board { margin-top: 10px; padding: 10px; border-radius: 18px; background: var(--frame); box-shadow: 0 3px 0 var(--frame-edge); }
+  .board canvas { display: block; width: 342px; height: 456px; }
+  .switch { margin-top: 12px; width: 362px; height: 56px; border-radius: 18px; background: var(--chip); padding: 5px; display: flex; gap: 5px;
+    box-shadow: 0 2px 0 var(--chip-edge); }
+  .seg { flex: 1; border-radius: 13px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink-2); }
+  .seg.on { background: var(--seg-on); color: var(--seg-on-ink); box-shadow: 0 2px 0 var(--seg-on-edge); }
+  .seg canvas { width: 26px; height: 26px; }
+  .fail { margin-top: 12px; width: 362px; display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 16px;
+    background: var(--chip); border: 1.5px dashed var(--ink-3); }
+  .fail canvas { width: 90px; height: 120px; border-radius: 8px; flex: none; }
+  .fail p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .fail p strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 16px 0; }
+  .swatches span { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(127,127,127,.4); }
+  .swatches i { font-style: normal; font-size: 12px; opacity: .7; width: 100%; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>찾기 퍼즐 새 테마 시안 3종</h1>
+  <p>지뢰찾기 규칙 그대로, 겉모습만 바꾼 정적 시안입니다. 판은 9×12, 숨은 것 18개. 아래 화면은 게임 중간 장면이고, 맨 아래 작은 판은 실패했을 때 모습입니다.</p>
+  <div class="modes"><button data-m="light" type="button">밝은 화면</button><button data-m="dark" type="button">어두운 화면</button><button data-m="" type="button">기기 설정</button></div>
+</div>
+<div id="opts"></div>
+
+<script>
+(function () {
+'use strict';
+var COLS = 9, ROWS = 12, MINES = 18, CELL = 38;
+
+/* ---------- 판 데이터: 시드 고정으로 매번 같은 장면 ---------- */
+function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+function makeBoard() {
+  for (var seed = 1; seed < 5000; seed++) {
+    var r = rng(seed), mine = [], i, n = COLS * ROWS;
+    for (i = 0; i < n; i++) mine.push(false);
+    var start = 5 * COLS + 4, placed = 0;
+    while (placed < MINES) {
+      var k = Math.floor(r() * n), kr = Math.floor(k / COLS), kc = k % COLS;
+      if (mine[k] || (Math.abs(kr - 5) <= 1 && Math.abs(kc - 4) <= 1)) continue;
+      mine[k] = true; placed++;
+    }
+    var num = [];
+    for (i = 0; i < n; i++) num.push(count(mine, i));
+    var open = []; for (i = 0; i < n; i++) open.push(false);
+    var q = [start]; open[start] = true;
+    while (q.length) { var c = q.shift(); if (num[c] === 0) nb(c).forEach(function (j) { if (!open[j] && !mine[j]) { open[j] = true; q.push(j); } }); }
+    var seen = {}, size = 0;
+    for (i = 0; i < n; i++) if (open[i]) { size++; seen[num[i]] = true; }
+    if (size < 34 || size > 52 || !seen[1] || !seen[2] || !seen[3] || !seen[4]) continue;
+    // 표시 2개: 열린 칸에 붙은 숨은 칸
+    var flags = [];
+    for (i = 0; i < n && flags.length < 2; i++) if (mine[i] && nb(i).some(function (j) { return open[j]; })) flags.push(i);
+    if (flags.length < 2) continue;
+    return { mine: mine, num: num, open: open, flags: flags, seed: seed };
+  }
+}
+function nb(i) { var r = Math.floor(i / COLS), c = i % COLS, out = [];
+  for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) { if (!dr && !dc) continue;
+    var rr = r + dr, cc = c + dc; if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) out.push(rr * COLS + cc); }
+  return out; }
+function count(mine, i) { return nb(i).filter(function (j) { return mine[j]; }).length; }
+
+/* ---------- 공통 그리기 도구 ---------- */
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function hash(a, b) { var h = (a * 374761393 + b * 668265263) >>> 0; h = (h ^ (h >>> 13)) * 1274126177 >>> 0; return (h % 1000) / 1000; }
+function setupCanvas(cv, w, h) { var d = 2; cv.width = w * d; cv.height = h * d; var ctx = cv.getContext('2d'); ctx.scale(d, d); return ctx; }
+function numText(ctx, n, x, y, s, color, outline) {
+  ctx.font = '800 ' + Math.round(s * 0.56) + 'px CactusDigits, system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (outline) { ctx.lineWidth = 3; ctx.strokeStyle = outline; ctx.lineJoin = 'round'; ctx.strokeText(String(n), x + s / 2, y + s / 2 + 1); }
+  ctx.fillStyle = color; ctx.fillText(String(n), x + s / 2, y + s / 2 + 1);
+}
+
+/* =====================================================================
+   테마 1. 별 지도 — 가림천을 걷어 별을 찾고, 빛을 삼키는 '소용돌이'를 피한다
+   ===================================================================== */
+var T1 = {
+  key: 'star', name: '별빛 지도', title: '별빛 지도', counterLabel: '소용돌이',
+  pal: {
+    light: { bg: '#e9ebf3', chip: '#ffffff', chipEdge: '#c9cde0', frame: '#3a4272', frameEdge: '#272d52', ink: '#262b47', ink2: '#4a5070', ink3: '#9aa0bd',
+      closed: '#4a5389', closedHi: '#5b65a0', closedLo: '#363e6c', open: '#f8f4e8', openLine: '#e4dcc4', star: '#d6c28a',
+      n: ['', '#2f6fb8', '#2f8a5a', '#c0503a', '#7b4bb0'], pin: '#e0a73a', pinInk: '#7a4e12', hole: '#5a3f8f', holeLo: '#2a1d48', boom: '#f6d9cf',
+      segOn: '#3a4272', segOnInk: '#ffffff', segOnEdge: '#272d52' },
+    dark: { bg: '#0e1326', chip: '#1b2240', chipEdge: '#0a0e1c', frame: '#232b52', frameEdge: '#0a0e1c', ink: '#eceaf6', ink2: '#b9bdd8', ink3: '#4a5278',
+      closed: '#323b6e', closedHi: '#414b86', closedLo: '#232a52', open: '#161c36', openLine: '#232b4e', star: '#8c8664',
+      n: ['', '#7fb4f0', '#7fd3a3', '#f29a86', '#c4a3f0'], pin: '#f0c25e', pinInk: '#5a3a08', hole: '#9b7fe0', holeLo: '#120c26', boom: '#4a2230',
+      segOn: '#f0c25e', segOnInk: '#1a1630', segOnEdge: '#a8822c' }
+  },
+  closed: function (ctx, x, y, s, P, r, c) {
+    rr(ctx, x + 1.5, y + 1.5, s - 3, s - 3, 8); ctx.fillStyle = P.closedLo; ctx.fill();
+    rr(ctx, x + 1.5, y + 1.5, s - 3, s - 5, 8); ctx.fillStyle = P.closed; ctx.fill();
+    // 가림천 결: 작은 반짝 점 1~2개
+    ctx.fillStyle = P.closedHi;
+    var a = hash(r, c), b = hash(c + 7, r + 3);
+    ctx.beginPath(); ctx.arc(x + 8 + a * (s - 16), y + 8 + b * (s - 18), 1.6, 0, 7); ctx.fill();
+    if (a > .5) { ctx.beginPath(); ctx.arc(x + 8 + b * (s - 16), y + 10 + a * (s - 20), 1.1, 0, 7); ctx.fill(); }
+  },
+  open: function (ctx, x, y, s, P, r, c) {
+    ctx.fillStyle = P.open; ctx.fillRect(x, y, s, s);
+    ctx.strokeStyle = P.openLine; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, s - 1, s - 1);
+  },
+  openDecor: function (ctx, x, y, s, P, r, c) {
+    // 빈 칸에는 작은 별 하나 (지도 위 별)
+    var a = hash(r * 3, c * 5);
+    if (a < .55) { ctx.fillStyle = P.star; star4(ctx, x + 9 + a * 30 % (s - 18), y + 9 + hash(c, r) * (s - 18), 2.6); }
+  },
+  num: function (ctx, n, x, y, s, P) { numText(ctx, n, x, y, s, P.n[n]); },
+  mark: function (ctx, x, y, s, P) {
+    // 관측 핀: 금색 동그란 머리 + 짧은 바늘 + 바닥 고리
+    var cx = x + s / 2, cy = y + s / 2;
+    ctx.strokeStyle = P.pin; ctx.lineWidth = 1.6; ctx.setLineDash([2.5, 2.5]);
+    ctx.beginPath(); ctx.arc(cx, cy + 6, 9, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = P.pinInk; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy - 2); ctx.lineTo(cx, cy + 7); ctx.stroke();
+    ctx.fillStyle = P.pin; ctx.beginPath(); ctx.arc(cx, cy - 6, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.arc(cx - 2, cy - 8, 1.8, 0, 7); ctx.fill();
+  },
+  hidden: function (ctx, x, y, s, P, boom) {
+    if (boom) { ctx.fillStyle = P.boom; ctx.fillRect(x, y, s, s); }
+    var cx = x + s / 2, cy = y + s / 2;
+    ctx.fillStyle = P.holeLo; ctx.beginPath(); ctx.arc(cx, cy, s * .3, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.hole; ctx.lineWidth = Math.max(1.2, s * .055); ctx.lineCap = 'round';
+    for (var k = 0; k < 3; k++) { ctx.beginPath();
+      for (var t = 0; t <= 1; t += .04) { var ang = k * 2.09 + t * 3.4, rad = s * (.06 + t * .26);
+        var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad; if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+      ctx.stroke(); }
+    ctx.fillStyle = P.hole; ctx.beginPath(); ctx.arc(cx, cy, s * .05, 0, 7); ctx.fill();
+  },
+  icon: { open: 'openIcon', mark: 'markIcon' },
+  failText: '<strong>실패하면</strong>소용돌이 칸에서 별빛이 안쪽으로 빨려 들며 판이 한 번 어두워졌다가(600ms) 모든 소용돌이가 드러남.',
+  winText: '성공: 열린 별들이 금색 선으로 이어져 별자리가 그려짐.'
+};
+function star4(ctx, x, y, r) { ctx.beginPath(); ctx.moveTo(x, y - r * 2); ctx.quadraticCurveTo(x, y, x + r * 2, y); ctx.quadraticCurveTo(x, y, x, y + r * 2);
+  ctx.quadraticCurveTo(x, y, x - r * 2, y); ctx.quadraticCurveTo(x, y, x, y - r * 2); ctx.fill(); }
+
+/* =====================================================================
+   테마 2. 다락방 상자 — 상자를 열어 정리, 낮잠 자는 생쥐 상자는 건드리지 않기
+   ===================================================================== */
+var T2 = {
+  key: 'attic', name: '다락방 정리', title: '다락방 정리', counterLabel: '생쥐',
+  pal: {
+    light: { bg: '#f3ebdf', chip: '#fffaf2', chipEdge: '#dccbb2', frame: '#8a6242', frameEdge: '#664730', ink: '#3d2b1e', ink2: '#6b5140', ink3: '#b8a08a',
+      closed: '#d6a56b', closedHi: '#e4bb85', closedLo: '#a97a45', tape: '#ecd7ae', tapeLine: '#c9a978',
+      open: '#f6ead6', plank: '#e6d3b4', nail: '#cdb48e',
+      n: ['', '#2e6aa8', '#3c7d43', '#b4492e', '#7a4aa0'], note: '#f5d76e', noteEdge: '#c9a93c', noteInk: '#5a4210',
+      mouse: '#a9a4a6', mouseLo: '#86818a', ear: '#e9b3b3', boom: '#f7d4c6',
+      segOn: '#8a6242', segOnInk: '#fffaf2', segOnEdge: '#664730' },
+    dark: { bg: '#1f1914', chip: '#2c241d', chipEdge: '#120e0a', frame: '#4a3726', frameEdge: '#120e0a', ink: '#f3e6d3', ink2: '#cbb89f', ink3: '#5e4c3c',
+      closed: '#a87d4e', closedHi: '#ba9061', closedLo: '#7a5833', tape: '#c8b28a', tapeLine: '#9c8560',
+      open: '#3a2f25', plank: '#2f261e', nail: '#54473a',
+      n: ['', '#8fbdf0', '#95d39a', '#f2a088', '#c9a6ee'], note: '#e8c95e', noteEdge: '#9c8130', noteInk: '#3e2c06',
+      mouse: '#bdb7ba', mouseLo: '#8e8890', ear: '#e3a9a9', boom: '#5a3026',
+      segOn: '#e8c95e', segOnInk: '#2a1f10', segOnEdge: '#9c8130' }
+  },
+  closed: function (ctx, x, y, s, P, r, c) {
+    // 크라프트 상자 윗면: 몸통 + 아래 그림자 + 가운데 테이프 + 날개 접힌 선
+    rr(ctx, x + 1.5, y + 1.5, s - 3, s - 3, 5); ctx.fillStyle = P.closedLo; ctx.fill();
+    rr(ctx, x + 1.5, y + 1.5, s - 3, s - 6, 5); ctx.fillStyle = P.closed; ctx.fill();
+    ctx.fillStyle = P.closedHi; ctx.fillRect(x + 5, y + 4, s - 10, 2);
+    var vertical = hash(r, c) > .5;
+    ctx.fillStyle = P.tape;
+    if (vertical) ctx.fillRect(x + s / 2 - 4, y + 2, 8, s - 7); else ctx.fillRect(x + 2, y + (s - 4) / 2 - 4, s - 4, 8);
+    ctx.strokeStyle = P.tapeLine; ctx.lineWidth = 1; ctx.beginPath();
+    if (vertical) { ctx.moveTo(x + s / 2, y + 4); ctx.lineTo(x + s / 2, y + s - 7); } else { ctx.moveTo(x + 4, y + (s - 4) / 2); ctx.lineTo(x + s - 4, y + (s - 4) / 2); }
+    ctx.stroke();
+  },
+  open: function (ctx, x, y, s, P, r, c) {
+    // 나무 마루: 칸마다 판자 2줄
+    ctx.fillStyle = P.open; ctx.fillRect(x, y, s, s);
+    ctx.strokeStyle = P.plank; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x, y + s / 2); ctx.lineTo(x + s, y + s / 2); ctx.moveTo(x, y + s - .5); ctx.lineTo(x + s, y + s - .5);
+    var off = (r % 2) ? s * .3 : s * .7; ctx.moveTo(x + off, y + s / 2); ctx.lineTo(x + off, y + s); ctx.stroke();
+  },
+  openDecor: function (ctx, x, y, s, P, r, c) {
+    if (hash(r + 11, c) < .25) { ctx.fillStyle = P.nail; ctx.beginPath(); ctx.arc(x + 6, y + s / 2 + 5, 1.4, 0, 7); ctx.fill(); }
+  },
+  num: function (ctx, n, x, y, s, P) { numText(ctx, n, x, y, s, P.n[n]); },
+  mark: function (ctx, x, y, s, P) {
+    // 노란 '쉿' 쪽지: 살짝 기울인 메모지 + 위 테이프
+    ctx.save(); ctx.translate(x + s / 2, y + s / 2 - 1); ctx.rotate(-0.12);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(-11, -10, 24, 23);
+    ctx.fillStyle = P.note; ctx.fillRect(-12, -12, 24, 23);
+    ctx.fillStyle = P.noteEdge; ctx.fillRect(-12, 9, 24, 2);
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-5, -15, 10, 5);
+    ctx.fillStyle = P.noteInk; ctx.font = '700 12px system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('쉿', 0, -1);
+    ctx.restore();
+  },
+  hidden: function (ctx, x, y, s, P, boom) {
+    if (boom) { ctx.fillStyle = P.boom; ctx.fillRect(x, y, s, s); }
+    // 동그랗게 말고 자는 생쥐 (옆모습, 꼬리 말림)
+    var cx = x + s / 2, cy = y + s / 2 + s * .06, u = s / 38;
+    ctx.strokeStyle = P.mouseLo; ctx.lineWidth = 1.6 * u; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + 10 * u, cy + 6 * u); ctx.quadraticCurveTo(cx + 17 * u, cy + 8 * u, cx + 14 * u, cy - 1 * u); ctx.stroke();
+    ctx.fillStyle = P.mouse; ctx.beginPath(); ctx.ellipse(cx + 1 * u, cy + 1 * u, 12 * u, 8.5 * u, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx - 9 * u, cy + 2 * u, 6 * u, 5.5 * u, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = P.ear; ctx.beginPath(); ctx.arc(cx - 7 * u, cy - 4 * u, 3.6 * u, 0, 7); ctx.fill();
+    ctx.fillStyle = P.mouseLo; ctx.beginPath(); ctx.arc(cx - 14.5 * u, cy + 3 * u, 1.3 * u, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.mouseLo; ctx.lineWidth = 1.2 * u; ctx.beginPath(); ctx.arc(cx - 10 * u, cy + 1 * u, 1.8 * u, 0.2, Math.PI - .2); ctx.stroke();
+    if (!boom) { ctx.fillStyle = P.mouseLo; ctx.font = '700 ' + Math.round(7 * u) + 'px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('z', cx + 6 * u, cy - 10 * u); }
+  },
+  failText: '<strong>실패하면</strong>깬 생쥐가 쪼르르 뛰어나가고, 남은 상자들이 순서대로 살짝 들썩(칸마다 30ms 차이)한 뒤 다른 생쥐들도 보임.',
+  winText: '성공: 작은 창문 햇살이 판을 비스듬히 지나가고 「정리 끝」 도장.'
+};
+
+/* =====================================================================
+   테마 3. 연잎 연못 — 연잎을 젖혀 맑은 물을 찾고, 졸고 있는 메기는 깨우지 않기
+   ===================================================================== */
+var T3 = {
+  key: 'pond', name: '연잎 연못', title: '연잎 연못', counterLabel: '메기',
+  pal: {
+    light: { bg: '#e2efe9', chip: '#f8fcfa', chipEdge: '#bcd6cb', frame: '#2f6f6a', frameEdge: '#1f4f4b', ink: '#1d3d3a', ink2: '#3f615d', ink3: '#93b5ad',
+      water: '#9ccfc8', closed: '#6fae7c', closedHi: '#8cc596', closedLo: '#4c8a5c', vein: '#5c9c6b',
+      open: '#d6eeea', ripple: '#bfe1dc', pebble: '#c7d9d2',
+      n: ['', '#22629e', '#2c7a4a', '#b5452f', '#73479c'], reed: '#7a5a3a', reedHead: '#8b5a2e', reedLeaf: '#6e9c4e',
+      fish: '#7c7a86', fishLo: '#5d5b68', whisker: '#4a4856', boom: '#f6d6cd',
+      segOn: '#2f6f6a', segOnInk: '#f8fcfa', segOnEdge: '#1f4f4b' },
+    dark: { bg: '#0f2322', chip: '#183331', chipEdge: '#081413', frame: '#16403d', frameEdge: '#081413', ink: '#def3ee', ink2: '#a8cbc4', ink3: '#3e625d',
+      water: '#123634', closed: '#4f8f60', closedHi: '#62a273', closedLo: '#33663f', vein: '#3f7d4f',
+      open: '#173f3c', ripple: '#1e4b48', pebble: '#244f4b',
+      n: ['', '#88bdf0', '#8fd6a6', '#f2a08a', '#c7a6ee'], reed: '#b08a5e', reedHead: '#c08a52', reedLeaf: '#89b86a',
+      fish: '#a7a4b2', fishLo: '#807d8c', whisker: '#d0cdd8', boom: '#4d2a28',
+      segOn: '#8fd6a6', segOnInk: '#0f2322', segOnEdge: '#4c8a5c' }
+  },
+  bgFill: function (ctx, w, h, P) { ctx.fillStyle = P.water; ctx.fillRect(0, 0, w, h); },
+  closed: function (ctx, x, y, s, P, r, c) {
+    // 연잎: 원 + 쐐기 홈 + 잎맥, 칸마다 홈 방향 조금씩 다름
+    var cx = x + s / 2, cy = y + s / 2, R = s / 2 - 2, a0 = hash(r, c) * 6.28, gap = .42;
+    ctx.fillStyle = P.closedLo; ctx.beginPath(); ctx.moveTo(cx, cy + 1.5); ctx.arc(cx, cy + 1.5, R, a0 + gap / 2, a0 - gap / 2 + 6.283); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = P.closed; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy - .5, R, a0 + gap / 2, a0 - gap / 2 + 6.283); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = P.vein; ctx.lineWidth = 1; ctx.beginPath();
+    for (var k = 1; k < 6; k++) { var a = a0 + gap / 2 + k * (6.283 - gap) / 6; ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R * .8, cy + Math.sin(a) * R * .8); }
+    ctx.stroke();
+    ctx.fillStyle = P.closedHi; ctx.beginPath(); ctx.arc(cx - R * .35, cy - R * .4, 2.2, 0, 7); ctx.fill();
+  },
+  open: function (ctx, x, y, s, P, r, c) {
+    ctx.fillStyle = P.open; ctx.fillRect(x, y, s, s);
+  },
+  openDecor: function (ctx, x, y, s, P, r, c) {
+    var a = hash(r + 5, c * 2);
+    ctx.strokeStyle = P.ripple; ctx.lineWidth = 1.2;
+    if (a < .35) { ctx.beginPath(); ctx.arc(x + s * .3 + a * 20, y + s * .7, 5, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+    else if (a < .5) { ctx.fillStyle = P.pebble; ctx.beginPath(); ctx.ellipse(x + s * .75, y + s * .78, 3.5, 2.3, .3, 0, 7); ctx.fill(); }
+  },
+  num: function (ctx, n, x, y, s, P) { numText(ctx, n, x, y, s, P.n[n]); },
+  mark: function (ctx, x, y, s, P) {
+    // 부들(갈대 표지): 막대 + 갈색 이삭 + 잎 하나, 물에 꽂힌 물결
+    var cx = x + s / 2, by = y + s - 7;
+    ctx.strokeStyle = P.ripple; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(cx, by, 9, 2.6, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = P.reedLeaf; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx, by); ctx.quadraticCurveTo(cx + 9, by - 10, cx + 10, by - 18); ctx.stroke();
+    ctx.strokeStyle = P.reed; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 1, by); ctx.lineTo(cx - 1, y + 5); ctx.stroke();
+    ctx.fillStyle = P.reedHead; rr(ctx, cx - 4.5, y + 9, 7, 13, 3.5); ctx.fill();
+  },
+  hidden: function (ctx, x, y, s, P, boom) {
+    if (boom) { ctx.fillStyle = P.boom; ctx.fillRect(x, y, s, s); }
+    // 정면에서 본 졸린 메기 얼굴: 넓적한 머리 + 감은 눈 + 수염 4가닥
+    var cx = x + s / 2, cy = y + s / 2 + s * .04, u = s / 38;
+    ctx.fillStyle = P.fishLo; ctx.beginPath(); ctx.ellipse(cx, cy + 1.5 * u, 13 * u, 9.5 * u, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = P.fish; ctx.beginPath(); ctx.ellipse(cx, cy, 13 * u, 9 * u, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = P.whisker; ctx.lineWidth = 1.3 * u; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx - 5.5 * u, cy - 2 * u, 2.2 * u, .3, Math.PI - .3); ctx.moveTo(cx + 7.7 * u, cy - 1.4 * u); ctx.arc(cx + 5.5 * u, cy - 2 * u, 2.2 * u, .3, Math.PI - .3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 4 * u, cy + 4 * u); ctx.quadraticCurveTo(cx - 12 * u, cy + 6 * u, cx - 16 * u, cy + 2 * u);
+    ctx.moveTo(cx - 3 * u, cy + 5 * u); ctx.quadraticCurveTo(cx - 9 * u, cy + 11 * u, cx - 14 * u, cy + 10 * u);
+    ctx.moveTo(cx + 4 * u, cy + 4 * u); ctx.quadraticCurveTo(cx + 12 * u, cy + 6 * u, cx + 16 * u, cy + 2 * u);
+    ctx.moveTo(cx + 3 * u, cy + 5 * u); ctx.quadraticCurveTo(cx + 9 * u, cy + 11 * u, cx + 14 * u, cy + 10 * u); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 3 * u, cy + 3.5 * u); ctx.lineTo(cx + 3 * u, cy + 3.5 * u); ctx.stroke();
+  },
+  failText: '<strong>실패하면</strong>메기가 첨벙 — 그 칸에서 물결 고리 2개가 판 전체로 퍼지고(700ms) 다른 메기들이 수면에 떠오름.',
+  winText: '성공: 열린 물 위 몇 곳에 연꽃이 차례로 피어남.'
+};
+T1.bgFill = function (ctx, w, h, P) { ctx.fillStyle = P.open; ctx.fillRect(0, 0, w, h); };
+T2.bgFill = function (ctx, w, h, P) { ctx.fillStyle = P.open; ctx.fillRect(0, 0, w, h); };
+
+/* ---------- 판 그리기 ---------- */
+function drawBoard(cv, T, P, B, s, fail) {
+  var ctx = setupCanvas(cv, COLS * s, ROWS * s), i, r, c, x, y, mini = s < 20;
+  ctx.scale(s / CELL, s / CELL); s = CELL; var w = COLS * s, h = ROWS * s;
+  T.bgFill(ctx, w, h, P);
+  var boomIdx = -1;
+  if (fail) { for (i = 0; i < B.mine.length; i++) if (B.mine[i] && !B.flags.includes(i) && nb(i).some(function (j) { return B.open[j]; })) { boomIdx = i; break; } }
+  // 1) 열린 칸 바닥
+  for (i = 0; i < COLS * ROWS; i++) { r = Math.floor(i / COLS); c = i % COLS; x = c * s; y = r * s;
+    var shown = B.open[i] || (fail && B.mine[i]);
+    if (shown) T.open(ctx, x, y, s, P, r, c); }
+  // 2) 닫힌 칸 / 내용
+  for (i = 0; i < COLS * ROWS; i++) { r = Math.floor(i / COLS); c = i % COLS; x = c * s; y = r * s;
+    if (B.open[i]) { if (B.num[i] > 0) T.num(ctx, B.num[i], x, y, s, P); else if (!mini) T.openDecor(ctx, x, y, s, P, r, c); }
+    else if (fail && B.mine[i]) { if (B.flags.includes(i)) T.mark(ctx, x, y, s, P); else T.hidden(ctx, x, y, s, P, i === boomIdx); }
+    else { T.closed(ctx, x, y, s, P, r, c); if (B.flags.includes(i)) T.mark(ctx, x, y, s, P); }
+  }
+  if (fail && boomIdx >= 0) { x = (boomIdx % COLS) * s; y = Math.floor(boomIdx / COLS) * s;
+    ctx.strokeStyle = P.n[3]; ctx.lineWidth = 4; ctx.strokeRect(x + 2, y + 2, s - 4, s - 4); }
+}
+function drawIcon(cv, size, fn) { var ctx = setupCanvas(cv, size, size); ctx.save(); ctx.scale(size / CELL, size / CELL); fn(ctx); ctx.restore(); }
+
+function chev() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; }
+function again() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>'; }
+function clock() { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 3h4"/></svg>'; }
+
+var THEMES = [T1, T2, T3], BOARD = makeBoard(), host = document.getElementById('opts');
+
+function mode() { var c = document.documentElement.className; if (c === 'dark' || c === 'light') return c;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+
+function build() {
+  host.innerHTML = '';
+  var m = mode();
+  THEMES.forEach(function (T, idx) {
+    var P = T.pal[m], sec = document.createElement('section'); sec.className = 'opt'; sec.id = 'theme-' + (idx + 1);
+    sec.innerHTML = '<div class="label">시안 ' + (idx + 1) + '. ' + T.name + '<small>' + (m === 'dark' ? '어두운 화면' : '밝은 화면') + '</small></div>' +
+      '<div class="phone" style="--bg:' + P.bg + ';--chip:' + P.chip + ';--chip-edge:' + P.chipEdge + ';--frame:' + P.frame + ';--frame-edge:' + P.frameEdge +
+      ';--ink:' + P.ink + ';--ink-2:' + P.ink2 + ';--ink-3:' + P.ink3 + ';--seg-on:' + P.segOn + ';--seg-on-ink:' + P.segOnInk + ';--seg-on-edge:' + P.segOnEdge + '">' +
+        '<div class="topbar"><div class="ibtn" aria-label="목록으로">' + chev() + '</div><div class="title">' + T.title + '</div><div class="ibtn" aria-label="새 판">' + again() + '</div></div>' +
+        '<div class="status"><div class="chip"><canvas class="ic-hidden"></canvas>' + T.counterLabel + ' <b>16</b></div><div class="chip">' + clock() + '<b>0:47</b></div><div class="chip">최고 <b>1:32</b></div></div>' +
+        '<div class="board"><canvas class="main"></canvas></div>' +
+        '<div class="switch"><div class="seg on"><canvas class="ic-open"></canvas>열기</div><div class="seg"><canvas class="ic-mark"></canvas>표시</div></div>' +
+        '<div class="fail"><canvas class="mini"></canvas><p>' + T.failText + '<br>' + T.winText + '</p></div>' +
+      '</div>' +
+      '<div class="swatches"><i>밝은 / 어두운 팔레트</i>' + ['bg', 'closed', 'open', 'frame', 'ink'].map(function (k) { return '<span title="light ' + k + ' ' + T.pal.light[k] + '" style="background:' + T.pal.light[k] + '"></span>'; }).join('') +
+        '<span style="border:0;width:10px"></span>' + ['bg', 'closed', 'open', 'frame', 'ink'].map(function (k) { return '<span title="dark ' + k + ' ' + T.pal.dark[k] + '" style="background:' + T.pal.dark[k] + '"></span>'; }).join('') + '</div>';
+    host.appendChild(sec);
+    drawBoard(sec.querySelector('canvas.main'), T, P, BOARD, CELL, false);
+    drawBoard(sec.querySelector('canvas.mini'), T, P, BOARD, 10, true);
+    drawIcon(sec.querySelector('.ic-hidden'), 24, function (ctx) { T.hidden(ctx, 0, 0, CELL, P, false); });
+    drawIcon(sec.querySelector('.ic-open'), 26, function (ctx) { T.open(ctx, 0, 0, CELL, P, 0, 0); T.num(ctx, 1, 0, 0, CELL, P); });
+    drawIcon(sec.querySelector('.ic-mark'), 26, function (ctx) { T.closed(ctx, 0, 0, CELL, P, 0, 1); T.mark(ctx, 0, 0, CELL, P); });
+  });
+  document.body.dataset.ready = '1';
+}
+document.querySelectorAll('.modes button').forEach(function (b) { b.addEventListener('click', function () { document.documentElement.className = b.dataset.m; build(); }); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', build);
+document.fonts.load('800 20px CactusDigits').then(build, build);
+})();
+</script>
+</body>
+</html>
