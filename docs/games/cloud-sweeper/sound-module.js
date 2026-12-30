@@ -1,4 +1,4 @@
-/* ===== 쉬오 구름찾기 (cloud-sweeper) Sound module =====
+/* ===== 다락방 정리 (cloud-sweeper) Sound module =====
  * Web Audio API 실시간 합성. 외부 파일/의존성 없음.
  * AudioContext 미지원·생성 실패 시 모든 호출은 조용히 무시된다(게임은 소리 없이 정상 진행).
  * 톤: 비 오기 전 맑은 오후, 차분하고 귀엽게. G 장조 5음 음계(G A B D E), sine 마림바·작은 종·'톡' 물방울 팝,
@@ -191,25 +191,17 @@ const Sound = (function () {
     lose: function (t) {
       if (throttled('lose', t, 1)) return;
       duck(t, 1.8);
-      try {
-        var o1 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-        var vib = ctx.createOscillator(), vg = ctx.createGain();
-        o1.type = 'triangle'; o1.frequency.value = 330;
-        o1.frequency.setValueAtTime(330, t); o1.frequency.exponentialRampToValueAtTime(250, t + 0.5);
-        vib.type = 'sine'; vib.frequency.value = 7; vg.gain.value = 6; vib.connect(vg); vg.connect(o1.frequency);
-        lp.type = 'lowpass'; lp.Q.value = 3; lp.frequency.value = 500;
-        lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(1500, t + 0.08); lp.frequency.exponentialRampToValueAtTime(700, t + 0.55);
-        g.gain.value = 0;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.11, t + 0.03);
-        g.gain.setValueAtTime(0.11, t + 0.3);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
-        o1.connect(lp); lp.connect(g); g.connect(sfxBus);
-        o1.start(t); vib.start(t); o1.stop(t + 0.62); vib.stop(t + 0.62);
-      } catch (e) {}
-      // 빗소리: 부드러운 쏴(bandpass 4.5→3kHz, Q 0.5) 1.3초 + 물방울 9개
-      noise(t + 0.35, 1.3, 0.025, 'bandpass', 4500, 3000, 0.5, 0.25);
-      for (var i = 0; i < 9; i++) drop(rnd(1600, 2600), t + 0.4 + i * 0.12 + rnd(0, 0.05), 0.022 * (1 - i * 0.07));
+      // 다락방: 깬 생쥐 '찍찍찍'(짧게 위로 튀는 sine 3번, 조금씩 높아짐) → 쪼르르 발소리(작은 '톡톡' 10개, 점점 작게)
+      for (var k = 0; k < 3; k++) {
+        var t0 = t + [0, 0.13, 0.23][k], f = 2300 * (1 + k * 0.06);
+        tone('sine', f * 0.8, f * 1.35, t0, 0.075, 0.06, 0.004, null, 0.03);
+        tone('sine', f * 2.7, 0, t0 + 0.005, 0.02, 0.008, 0.002);
+      }
+      for (var i = 0; i < 10; i++) {
+        var tt = t + 0.4 + i * 0.05 + rnd(0, 0.012), v = 0.035 * (1 - i * 0.075);
+        noise(tt, 0.014, v, 'bandpass', rnd(2600, 3600), 0, 2.5, 0.001);
+        tone('sine', rnd(900, 1100), 0, tt, 0.02, v * 0.5, 0.001);
+      }
     },
     // 이김: 짧은 팡파르 1.3초 — 마림바 G5 A5 B5 D6(70ms) + Gadd9 화음 + 종 G6
     win: function (t) {

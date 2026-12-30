@@ -1,4 +1,6 @@
-# 쉬오 구름찾기 (cloud-sweeper) — 사운드 명세
+# 다락방 정리 (cloud-sweeper, 옛 쉬오 구름찾기) — 사운드 명세
+
+> v2 (2026-12-30): 테마가 다락방으로 바뀌어 `lose`만 교체 — '뿌~'+빗소리 대신 생쥐 **'찍찍찍'**(위로 튀는 sine 2.3kHz대 3번, 0/130/230ms, 각 75ms) + **쪼르르 발소리**(밴드패스 노이즈 '톡' 10개, 400ms부터 50ms 간격, 점점 작게). 나머지 소리·호출 지점은 그대로(우산 = 쉿 쪽지 꽂기/떼기). 실제 청취 미검증.
 
 모든 소리는 Web Audio API로 실시간 합성한다(음원 파일 없음). 코드는 `docs/games/cloud-sweeper/sound-module.js`에 있다. Developer가 `lab/games/cloud-sweeper/index.html`의 독립 `<script>` 블록에 그대로 붙여 넣는다(`_test` 부분이 들어가도 해롭지 않다). 기존 모듈(`swio-maze`, `air-hockey`)과 같은 구조다.
 

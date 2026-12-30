@@ -25,19 +25,19 @@
   :root {
     --bg: #f4f1ea; --panel: #ffffff; --ink: #1f2430; --muted: #6b7280;
     --line: #e7e2d8; --accent: #e4572e;
-    --tile-block: #fdebe3; --tile-snake: #e4f0d6; --tile-bunny: #dbe6e3; --tile-mole: #e3e9d9; --tile-bungeo: #e4ebf1; --tile-parrot: #e8efe6; --tile-company: #ebe7f0; --tile-cactus: #f6e8c6; --tile-graft: #f3dccb; --tile-bap: #f6deb0; --tile-block2: #fdebe3; --tile-hockey: #d9ecfb; --tile-cloudsw: #e6eef8;
+    --tile-block: #fdebe3; --tile-snake: #e4f0d6; --tile-bunny: #dbe6e3; --tile-mole: #e3e9d9; --tile-bungeo: #e4ebf1; --tile-parrot: #e8efe6; --tile-company: #ebe7f0; --tile-cactus: #f6e8c6; --tile-graft: #f3dccb; --tile-bap: #f6deb0; --tile-block2: #fdebe3; --tile-hockey: #d9ecfb; --tile-cloudsw: #f3e4cc;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #12141a; --panel: #1b1e27; --ink: #eceef3; --muted: #9aa1ae;
       --line: #262a35; --accent: #ff7a50;
-      --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f; --tile-block2: #2a1f1b; --tile-hockey: #cbdff0; --tile-cloudsw: #1a2433;
+      --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f; --tile-block2: #2a1f1b; --tile-hockey: #cbdff0; --tile-cloudsw: #2a2018;
     }
   }
   :root[data-theme="dark"] {
     --bg: #12141a; --panel: #1b1e27; --ink: #eceef3; --muted: #9aa1ae;
     --line: #262a35; --accent: #ff7a50;
-    --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f; --tile-block2: #2a1f1b; --tile-hockey: #cbdff0; --tile-cloudsw: #1a2433;
+    --tile-block: #2a1f1b; --tile-snake: #18241c; --tile-bunny: #16242a; --tile-mole: #18201b; --tile-bungeo: #1a2129; --tile-parrot: #18211c; --tile-company: #1d1b26; --tile-cactus: #2a2513; --tile-graft: #2c1e17; --tile-bap: #32250f; --tile-block2: #2a1f1b; --tile-hockey: #cbdff0; --tile-cloudsw: #2a2018;
   }
   * { box-sizing: border-box; }
   html { overflow-x: hidden; }
@@ -139,27 +139,26 @@
 
   <!-- 개발진: 출시 전 게임 카드를 맨 앞에 추가. 출시되면 카드를 루트 index.html로 옮긴다 -->
   <div class="grid">
-    <a class="game" href="games/cloud-sweeper/" aria-label="쉬오 구름찾기 — 숨은 먹구름 피해 칸 열기">
+    <a class="game" href="games/cloud-sweeper/" aria-label="다락방 정리 — 낮잠 자는 생쥐 피해 상자 열기">
       <div class="art" style="--tile: var(--tile-cloudsw)">
         <svg viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="4" y="8" width="56" height="44" rx="8" fill="#fff6e6" stroke="#22263a" stroke-width="2.4"/>
-          <g stroke="#22263a" stroke-width="1.8">
-            <rect x="10.5" y="14.5" width="13" height="13" rx="3.5" fill="#22263a"/><rect x="9" y="13" width="13" height="13" rx="3.5" fill="#d9ecfb"/>
-            <rect x="40.5" y="14.5" width="13" height="13" rx="3.5" fill="#22263a"/><rect x="39" y="13" width="13" height="13" rx="3.5" fill="#d9ecfb"/>
-            <rect x="10.5" y="32.5" width="13" height="13" rx="3.5" fill="#22263a"/><rect x="9" y="31" width="13" height="13" rx="3.5" fill="#d9ecfb"/>
-            <rect x="25.5" y="32.5" width="13" height="13" rx="3.5" fill="#22263a"/><rect x="24" y="31" width="13" height="13" rx="3.5" fill="#d9ecfb"/>
+          <rect x="4" y="8" width="56" height="46" rx="6" fill="#8a6242" stroke="#3d2b1e" stroke-width="2.4"/>
+          <rect x="8" y="12" width="48" height="38" rx="2" fill="#f6ead6"/>
+          <path d="M8 21.5 H56 M8 31 H56 M8 40.5 H56 M22 21.5 V31 M40 31 V40.5 M28 40.5 V50" stroke="#e6d3b4" stroke-width="1.2"/>
+          <g>
+            <rect x="9" y="13" width="15" height="14" rx="3" fill="#a97a45"/><rect x="9" y="13" width="15" height="12" rx="3" fill="#d6a56b"/><rect x="14.5" y="13" width="4" height="12" fill="#ecd7ae"/>
+            <rect x="40" y="13" width="15" height="14" rx="3" fill="#a97a45"/><rect x="40" y="13" width="15" height="12" rx="3" fill="#d6a56b"/><rect x="40" y="17" width="15" height="4" fill="#ecd7ae"/>
+            <rect x="9" y="34" width="15" height="14" rx="3" fill="#a97a45"/><rect x="9" y="34" width="15" height="12" rx="3" fill="#d6a56b"/><rect x="9" y="38" width="15" height="4" fill="#ecd7ae"/>
           </g>
-          <text x="30.5" y="24.5" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="12" fill="#1f6f78">2</text>
-          <g transform="rotate(-12 45.5 19.5)">
-            <path d="M39.5 20 A6 6 0 0 1 51.5 20 Q49.5 18.4 47.5 20 Q45.5 18.4 43.5 20 Q41.5 18.4 39.5 20 Z" fill="#f2795e" stroke="#22263a" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M45.5 19.5 V25 Q45.5 26.4 44.2 26.4 Q43.2 26.4 43.2 25.4" fill="none" stroke="#22263a" stroke-width="1.3" stroke-linecap="round"/>
-          </g>
-          <path d="M40 50 Q38 50 38 47.5 Q38 45 40.5 45 Q41 41.5 44.5 41.5 Q46.5 41.5 47.5 43 Q48.5 41 51 41.5 Q54 42 54 45 Q56.5 45 56.5 47.5 Q56.5 50 54 50 Z" fill="#8d9bb8" stroke="#22263a" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M44 46.5 q1 1 2 0 M49 46.5 q1 1 2 0" fill="none" stroke="#22263a" stroke-width="1.1" stroke-linecap="round"/>
+          <text x="32" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="11" fill="#3c7d43">2</text>
+          <g transform="rotate(-8 47.5 20)"><rect x="41.5" y="14" width="12" height="11.5" fill="#f5d76e" stroke="#3d2b1e" stroke-width="1"/><rect x="45" y="12.6" width="5" height="2.6" fill="#fff" opacity=".8"/><path d="M44 19 h7 M44 21.6 h4.5" stroke="#5a4210" stroke-width="1.2" stroke-linecap="round"/></g>
+          <path d="M52 46 q4 1 3.4 -3.6" fill="none" stroke="#86818a" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="45" cy="45" rx="7" ry="4.8" fill="#a9a4a6"/><ellipse cx="39.5" cy="45.6" rx="3.8" ry="3.4" fill="#a9a4a6"/><circle cx="41" cy="42" r="2.2" fill="#e9b3b3"/>
+          <path d="M37.6 45.4 q1 .9 2 0" fill="none" stroke="#86818a" stroke-width="1" stroke-linecap="round"/>
         </svg>
       </div>
-      <h2>쉬오 구름찾기</h2>
-      <p>숨은 먹구름 피해 칸 열기</p>
+      <h2>다락방 정리</h2>
+      <p>낮잠 자는 생쥐 피해 상자 열기</p>
     </a>
     <a class="game" href="games/air-hockey/" aria-label="쉬오 바람하키 — 먹구름을 이기며 올라가는 바람하키">
       <div class="art" style="--tile: var(--tile-hockey)">
